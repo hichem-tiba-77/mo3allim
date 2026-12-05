@@ -100,14 +100,14 @@ export default function CoursesCatalogPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
             <div className="lg:col-span-7 space-y-5">
               <RevealHeadline
-                className="text-[clamp(2.6rem,5.4vw,5rem)] text-[#13213D]"
+                className="text-[clamp(2.6rem,5.4vw,5rem)] text-[#002655]"
                 lines={[
                   { text: "All studio tracks," },
                   { text: "built for AI craft", accent: true, italic: true },
                 ]}
               />
               <RevealBlock delay={0.1}>
-                <p className="text-[16px] md:text-[18px] leading-[1.6] text-[#4A5672] max-w-[540px]">
+                <p className="text-[16px] md:text-[18px] leading-[1.6] text-[#4B5D78] max-w-[540px]">
                   Every cohort is capped for real code reviews, eval critiques,
                   and calm mentorship. Filter by level or match against your
                   saved IT stack.
@@ -119,14 +119,14 @@ export default function CoursesCatalogPage() {
               {user?.role === "teacher" && (
                 <Link
                   href="/studio/teacher"
-                  className="px-5 py-2.5 rounded-full bg-[#1E4AA0] text-[#F7F2E7] text-[14px] font-medium hover:bg-[#13213D] transition-colors"
+                  className="px-5 py-2.5 rounded-full bg-[#037A4E] text-[#F1F7F4] text-[14px] font-medium hover:bg-[#002655] transition-colors"
                 >
                   + Publish new course
                 </Link>
               )}
               <Link
                 href="/profile"
-                className="px-5 py-2.5 rounded-full border border-[#13213D]/20 bg-[#F7F2E7] hover:bg-[#E9DFCC] text-[14px] font-medium transition-colors"
+                className="px-5 py-2.5 rounded-full border border-[#002655]/20 bg-[#F1F7F4] hover:bg-[#DCEEE6] text-[14px] font-medium transition-colors"
               >
                 {user ? "View my profile" : "Sign in for recommendations"}
               </Link>
@@ -134,7 +134,7 @@ export default function CoursesCatalogPage() {
           </div>
 
           {/* Filters Bar */}
-          <div className="paper-surface rounded-2xl p-4 md:p-5 border border-[#13213D]/12 mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="paper-surface rounded-2xl p-4 md:p-5 border border-[#002655]/12 mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
               {(["all", "beginner", "intermediate", "advanced"] as const).map(
                 (lvl) => (
@@ -144,8 +144,8 @@ export default function CoursesCatalogPage() {
                     onClick={() => setLevelFilter(lvl)}
                     className={`px-4 py-1.5 rounded-full text-[13px] font-medium capitalize transition-colors cursor-pointer ${
                       levelFilter === lvl
-                        ? "bg-[#13213D] text-[#F7F2E7]"
-                        : "bg-[#F7F2E7] text-[#4A5672] hover:bg-[#E9DFCC]"
+                        ? "bg-[#002655] text-[#F1F7F4]"
+                        : "bg-[#F1F7F4] text-[#4B5D78] hover:bg-[#DCEEE6]"
                     }`}
                   >
                     {lvl}
@@ -159,8 +159,8 @@ export default function CoursesCatalogPage() {
                   onClick={() => setOnlyRecommended((v) => !v)}
                   className={`px-4 py-1.5 rounded-full text-[13px] font-medium transition-colors cursor-pointer ${
                     onlyRecommended
-                      ? "bg-[#F4B63F] text-[#13213D]"
-                      : "bg-[#F7F2E7] text-[#1E4AA0] border border-[#1E4AA0]/25"
+                      ? "bg-[#F2B711] text-[#002655]"
+                      : "bg-[#F1F7F4] text-[#037A4E] border border-[#037A4E]/25"
                   }`}
                 >
                   Matched to my goals
@@ -173,12 +173,12 @@ export default function CoursesCatalogPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search AI agents, RAG, Laravel..."
-              className="w-full md:w-[280px] rounded-full border border-[#13213D]/18 bg-[#F7F2E7] px-4 py-2 text-[14px] text-[#13213D]"
+              className="w-full md:w-[280px] rounded-full border border-[#002655]/18 bg-[#F1F7F4] px-4 py-2 text-[14px] text-[#002655]"
             />
           </div>
 
           {feedback && (
-            <div className="mb-8 p-4 rounded-xl bg-[#F4B63F]/35 border border-[#F4B63F] text-[14px] text-[#13213D]">
+            <div className="mb-8 p-4 rounded-xl bg-[#F2B711]/35 border border-[#F2B711] text-[14px] text-[#002655]">
               {feedback}
             </div>
           )}
@@ -187,26 +187,26 @@ export default function CoursesCatalogPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {filteredCourses.map((course, idx) => {
               const isEnrolled = enrolledIds.includes(course.id);
-              const stampColors = ["#1E4AA0", "#E2683C", "#F4B63F", "#13213D"];
+              const stampColors = ["#037A4E", "#E5533D", "#F2B711", "#002655"];
               const stampColor = stampColors[idx % stampColors.length];
 
               return (
                 <article
                   key={course.id}
-                  className="paper-surface rounded-2xl p-6 border border-[#13213D]/12 shadow-[0_14px_38px_rgba(19,33,61,0.07)] flex flex-col justify-between"
+                  className="paper-surface rounded-2xl p-6 border border-[#002655]/12 shadow-[0_14px_38px_rgba(0,38,85,0.07)] flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-4 mb-5">
                       <div>
-                        <span className="font-mono-data text-[12px] text-[#4A5672]">
+                        <span className="font-mono-data text-[12px] text-[#4B5D78]">
                           Track {course.track_number ?? `0${idx + 1}`} ·{" "}
                           <span className="capitalize">{course.level}</span>
                         </span>
-                        <h2 className="font-display text-[26px] leading-tight text-[#13213D] mt-1">
+                        <h2 className="font-display text-[26px] leading-tight text-[#002655] mt-1">
                           {course.title}
                         </h2>
                         {course.subtitle && (
-                          <p className="font-handwriting text-[22px] text-[#1E4AA0] leading-snug mt-0.5">
+                          <p className="font-handwriting text-[22px] text-[#037A4E] leading-snug mt-0.5">
                             {course.subtitle}
                           </p>
                         )}
@@ -218,7 +218,7 @@ export default function CoursesCatalogPage() {
                       />
                     </div>
 
-                    <p className="text-[15px] leading-[1.6] text-[#4A5672] mb-5">
+                    <p className="text-[15px] leading-[1.6] text-[#4B5D78] mb-5">
                       {course.description}
                     </p>
 
@@ -227,7 +227,7 @@ export default function CoursesCatalogPage() {
                         {course.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-2.5 py-0.5 rounded-full bg-[#E9DFCC] text-[#13213D] text-[12px]"
+                            className="px-2.5 py-0.5 rounded-full bg-[#DCEEE6] text-[#002655] text-[12px]"
                           >
                             {tag}
                           </span>
@@ -236,8 +236,8 @@ export default function CoursesCatalogPage() {
                     )}
                   </div>
 
-                  <div className="pt-4 border-t border-[#13213D]/12 flex items-center justify-between gap-3">
-                    <div className="text-[12px] text-[#4A5672]">
+                  <div className="pt-4 border-t border-[#002655]/12 flex items-center justify-between gap-3">
+                    <div className="text-[12px] text-[#4B5D78]">
                       <span className="font-mono-data block">
                         {course.learners_count ?? 0}/{course.max_seats} seats
                       </span>
@@ -247,7 +247,7 @@ export default function CoursesCatalogPage() {
                     <div className="flex items-center gap-2">
                       <Link
                         href={`/courses/${course.id}`}
-                        className="px-4 py-2.5 rounded-full border border-[#13213D]/20 bg-[#F7F2E7] hover:bg-[#E9DFCC] text-[#13213D] text-[13px] font-medium transition-colors"
+                        className="px-4 py-2.5 rounded-full border border-[#002655]/20 bg-[#F1F7F4] hover:bg-[#DCEEE6] text-[#002655] text-[13px] font-medium transition-colors"
                       >
                         Watch videos
                       </Link>
@@ -255,7 +255,7 @@ export default function CoursesCatalogPage() {
                         type="button"
                         disabled={isEnrolled}
                         onClick={() => handleEnroll(course.id)}
-                        className="px-5 py-2.5 rounded-full bg-[#1E4AA0] hover:bg-[#13213D] text-[#F7F2E7] text-[13px] font-medium transition-colors cursor-pointer disabled:opacity-45"
+                        className="px-5 py-2.5 rounded-full bg-[#037A4E] hover:bg-[#002655] text-[#F1F7F4] text-[13px] font-medium transition-colors cursor-pointer disabled:opacity-45"
                       >
                         {isEnrolled
                           ? "Enrolled"

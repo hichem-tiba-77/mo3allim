@@ -14,7 +14,7 @@ export function QuizPanel({ courseId }: { courseId: number }) {
   }, [courseId]);
 
   if (error) return <p className="text-[14px] text-[#B4441E]">⚠️ {error}</p>;
-  if (questions.length === 0) return <p className="text-[14px] text-[#4A5672]">Mazal ma kayen hta QCM f had le cours.</p>;
+  if (questions.length === 0) return <p className="text-[14px] text-[#4B5D78]">No quiz for this course yet.</p>;
 
   return (
     <div className="space-y-5">
@@ -49,8 +49,8 @@ function QuestionCard({ q, index }: { q: QuizQuestion; index: number }) {
   };
 
   return (
-    <div className="rounded-xl border border-[#13213D]/12 bg-[#FFFAF0] p-4">
-      <p dir="auto" className="font-medium text-[15px] text-[#13213D]">
+    <div className="rounded-xl border border-[#002655]/12 bg-[#FFFFFF] p-4">
+      <p dir="auto" className="font-medium text-[15px] text-[#002655]">
         {index + 1}. {q.question}
       </p>
       <div className="mt-3 grid gap-2">
@@ -59,7 +59,7 @@ function QuestionCard({ q, index }: { q: QuizQuestion; index: number }) {
             key={oi}
             dir="auto"
             className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-[14px] cursor-pointer transition-colors ${
-              choice === oi ? "border-[#1E4AA0] bg-[#1E4AA0]/8" : "border-[#13213D]/12 hover:bg-[#F7F2E7]"
+              choice === oi ? "border-[#037A4E] bg-[#037A4E]/8" : "border-[#002655]/12 hover:bg-[#F1F7F4]"
             }`}
           >
             <input
@@ -78,29 +78,29 @@ function QuestionCard({ q, index }: { q: QuizQuestion; index: number }) {
           type="button"
           onClick={submit}
           disabled={choice === null || loading || !!done}
-          className="px-4 py-2 rounded-full bg-[#13213D] text-[#F7F2E7] text-[13px] disabled:opacity-40 cursor-pointer hover:bg-[#1E4AA0]"
+          className="px-4 py-2 rounded-full bg-[#002655] text-[#F1F7F4] text-[13px] disabled:opacity-40 cursor-pointer hover:bg-[#037A4E]"
         >
-          {loading ? "Ostad ycorrigi..." : attempt === 0 ? "Check" : "Try again"}
+          {loading ? "Checking..." : attempt === 0 ? "Check" : "Try again"}
         </button>
-        {attempt > 0 && <span className="font-mono-data text-[12px] text-[#4A5672]">attempt {attempt}</span>}
+        {attempt > 0 && <span className="font-mono-data text-[12px] text-[#4B5D78]">attempt {attempt}</span>}
       </div>
       {error && <p className="mt-2 text-[13px] text-[#B4441E]">⚠️ {error}</p>}
       {grade && (
         <div
           className={`mt-3 rounded-lg p-3 text-[14px] border ${
-            grade.correct ? "bg-[#2E8B57]/10 border-[#2E8B57]/40" : "bg-[#F4B63F]/15 border-[#F4B63F]/60"
+            grade.correct ? "bg-[#03925D]/10 border-[#03925D]/40" : "bg-[#F2B711]/15 border-[#F2B711]/60"
           }`}
         >
-          <p className="font-medium">{grade.correct ? "✅ Sa7a!" : "❌ Machi hadi"}</p>
+          <p className="font-medium">{grade.correct ? "✅ Correct!" : "❌ Not this one"}</p>
           <AiText text={grade.feedback} className="mt-1" />
-          {grade.hint && <AiText text={`💡 ${grade.hint}`} className="mt-2 text-[#4A5672]" />}
+          {grade.hint && <AiText text={`💡 ${grade.hint}`} className="mt-2 text-[#4B5D78]" />}
           {grade.misconception && (
-            <p className="mt-2 text-[12px] font-mono-data text-[#1E4AA0]">
-              🧠 Ostad saved &ldquo;{grade.misconception}&rdquo; to your Daily Review
+            <p className="mt-2 text-[12px] font-mono-data text-[#037A4E]">
+              🧠 Saved &ldquo;{grade.misconception}&rdquo; to your Daily Review
             </p>
           )}
           {grade.correct_answer_revealed && grade.correct_answer && !grade.correct && (
-            <AiText text={`✔️ El jawab: **${grade.correct_answer}**`} className="mt-2" />
+            <AiText text={`✔️ Answer: **${grade.correct_answer}**`} className="mt-2" />
           )}
         </div>
       )}

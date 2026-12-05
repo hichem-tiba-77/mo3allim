@@ -5,7 +5,7 @@ import { ai, ChatTurn, TeachbackResult } from "@/lib/ai";
 import { ChatBox } from "@/components/ai/ChatBox";
 
 /**
- * "Fahhemni nta": the student teaches the lesson to Sami, a fake beginner played by the AI.
+ * "Teach it back": the student teaches the lesson to Sami, a fake beginner played by the AI.
  * Sami asks naive questions; "Evaluate me" scores the explanation against the lesson
  * and stores the gaps/misconceptions in the student's memory (Daily Review).
  */
@@ -25,7 +25,7 @@ export function TeachBack({
   const [round, setRound] = useState(0);
 
   const studentTurns = history.filter((t) => t.role === "user").length;
-  const opener = `Salam! Ana Sami, L1, ma na3ref walou 3la "${lessonTitle ?? "had la leçon"}" 😅. Fahhemni nta b Darija, kifach t3awnek lmouhim?`;
+  const opener = `Hey! I'm Sami, a first-year student and I know nothing about "${lessonTitle ?? "this lesson"}" 😅. Can you explain it to me? What is it for?`;
 
   const evaluate = async () => {
     if (!videoId) return;
@@ -46,15 +46,15 @@ export function TeachBack({
   };
 
   if (result) {
-    const color = result.score >= 75 ? "#2E8B57" : result.score >= 45 ? "#F4B63F" : "#E2683C";
+    const color = result.score >= 75 ? "#03925D" : result.score >= 45 ? "#F2B711" : "#E5533D";
     return (
       <div className="space-y-4 max-h-[560px] overflow-y-auto pr-1">
         <div className="flex items-center gap-4">
           <div
-            className="h-20 w-20 shrink-0 rounded-full flex items-center justify-center font-display text-[26px] text-[#13213D]"
-            style={{ background: `conic-gradient(${color} ${result.score * 3.6}deg, #E9DFCC 0deg)` }}
+            className="h-20 w-20 shrink-0 rounded-full flex items-center justify-center font-display text-[26px] text-[#002655]"
+            style={{ background: `conic-gradient(${color} ${result.score * 3.6}deg, #DCEEE6 0deg)` }}
           >
-            <span className="h-[62px] w-[62px] rounded-full bg-[#FFFAF0] flex items-center justify-center">
+            <span className="h-[62px] w-[62px] rounded-full bg-[#FFFFFF] flex items-center justify-center">
               {result.score}
             </span>
           </div>
@@ -64,30 +64,30 @@ export function TeachBack({
         </div>
 
         {result.understood.length > 0 && (
-          <Block title="✅ Fhamtha mlih" items={result.understood.map((u) => ({ t: u }))} />
+          <Block title="✅ You explained well" items={result.understood.map((u) => ({ t: u }))} />
         )}
         {result.gaps.length > 0 && (
-          <Block title="🕳️ Ma fahhamtnich 3la..." items={result.gaps.map((g) => ({ t: g.concept, d: g.why }))} />
+          <Block title="🕳️ You did not explain..." items={result.gaps.map((g) => ({ t: g.concept, d: g.why }))} />
         )}
         {result.misconceptions.length > 0 && (
           <Block
-            title="⚠️ Hadi ghalta"
+            title="⚠️ Not correct"
             items={result.misconceptions.map((m) => ({ t: m.concept, d: m.note }))}
             warn
           />
         )}
-        <p dir="auto" className="rounded-lg bg-[#1E4AA0]/8 border border-[#1E4AA0]/20 p-3 text-[14px]">
+        <p dir="auto" className="rounded-lg bg-[#037A4E]/8 border border-[#037A4E]/20 p-3 text-[14px]">
           👉 {result.advice}
         </p>
         {(result.gaps.length > 0 || result.misconceptions.length > 0) && (
-          <p className="text-[12px] font-mono-data text-[#1E4AA0]">
-            🧠 Ostad saved these to your Daily Review.
+          <p className="text-[12px] font-mono-data text-[#037A4E]">
+            🧠 Saved these to your Daily Review.
           </p>
         )}
         <button
           type="button"
           onClick={restart}
-          className="px-4 py-2 rounded-full bg-[#13213D] text-[#F7F2E7] text-[13px] cursor-pointer hover:bg-[#1E4AA0]"
+          className="px-4 py-2 rounded-full bg-[#002655] text-[#F1F7F4] text-[13px] cursor-pointer hover:bg-[#037A4E]"
         >
           ↻ Teach Sami again
         </button>
@@ -97,8 +97,8 @@ export function TeachBack({
 
   return (
     <div>
-      <p className="font-mono-data text-[12px] text-[#1E4AA0] mb-2">
-        Fahhemni nta · explain the lesson to Sami, he knows nothing
+      <p className="font-mono-data text-[12px] text-[#037A4E] mb-2">
+        Teach it back · explain the lesson to Sami, who knows nothing about it
       </p>
       <ChatBox
         key={`${videoId}-${round}`}
@@ -107,8 +107,8 @@ export function TeachBack({
         resetKey={`${videoId}-${round}`}
         opener={opener}
         onHistory={setHistory}
-        loadingText="Sami yfakker..."
-        placeholder="Fahhem Sami b Darija..."
+        loadingText="Sami is thinking..."
+        placeholder="Explain it to Sami in your own words..."
         className="h-[400px]"
       />
       <div className="mt-3 flex items-center gap-3">
@@ -116,11 +116,11 @@ export function TeachBack({
           type="button"
           onClick={evaluate}
           disabled={studentTurns < 1 || loading || !videoId}
-          className="px-4 py-2 rounded-full bg-[#1E4AA0] text-[#F7F2E7] text-[13px] disabled:opacity-40 cursor-pointer hover:bg-[#13213D]"
+          className="px-4 py-2 rounded-full bg-[#037A4E] text-[#F1F7F4] text-[13px] disabled:opacity-40 cursor-pointer hover:bg-[#002655]"
         >
-          {loading ? "Ostad y9ayyem..." : "🎯 Evaluate me"}
+          {loading ? "Evaluating..." : "🎯 Evaluate me"}
         </button>
-        <span className="text-[12px] text-[#4A5672]">
+        <span className="text-[12px] text-[#4B5D78]">
           {studentTurns < 2 ? "Explain at least 2 times for a fair score" : `${studentTurns} explanations`}
         </span>
       </div>
@@ -133,7 +133,7 @@ function Block({ title, items, warn }: { title: string; items: { t: string; d?: 
   return (
     <div
       className={`rounded-xl border p-3 ${
-        warn ? "border-[#E2683C]/40 bg-[#E2683C]/8" : "border-[#13213D]/12 bg-[#FFFAF0]"
+        warn ? "border-[#E5533D]/40 bg-[#E5533D]/8" : "border-[#002655]/12 bg-[#FFFFFF]"
       }`}
     >
       <p className="font-medium text-[14px] mb-1">{title}</p>
@@ -141,7 +141,7 @@ function Block({ title, items, warn }: { title: string; items: { t: string; d?: 
         {items.map((i, k) => (
           <li key={k} dir="auto">
             <span className="font-medium">{i.t}</span>
-            {i.d && <span className="text-[#4A5672]"> — {i.d}</span>}
+            {i.d && <span className="text-[#4B5D78]"> — {i.d}</span>}
           </li>
         ))}
       </ul>

@@ -95,7 +95,7 @@ async function call<T>(path: string, options: RequestInit = {}): Promise<T> {
     },
   });
   const data = await res.json().catch(() => ({}));
-  if (res.status === 401) throw new Error("Connecte-toi d'abord (login) bach testa3mel l'AI.");
+  if (res.status === 401) throw new Error("Please sign in to use the AI tutor.");
   if (!res.ok || data.ok === false) {
     throw new Error(
       data.error ||

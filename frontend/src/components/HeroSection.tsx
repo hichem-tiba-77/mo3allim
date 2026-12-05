@@ -111,14 +111,14 @@ function TideWaveLine({
         <path
           ref={backPathRef}
           fill="none"
-          stroke="#8FB0DD"
+          stroke="#7FDDBE"
           strokeWidth="1.5"
           strokeLinecap="round"
         />
         <path
           ref={frontPathRef}
           fill="none"
-          stroke="#1E4AA0"
+          stroke="#037A4E"
           strokeWidth="2"
           strokeLinecap="round"
         />
@@ -185,7 +185,7 @@ export function HeroSection() {
       {!prefersReduced && (
         <motion.div
           aria-hidden="true"
-          className="absolute inset-0 bg-[#C9D4E4] pointer-events-none z-20"
+          className="absolute inset-0 bg-[#CFE3DA] pointer-events-none z-20"
           initial={{ opacity: 0.85 }}
           animate={{ opacity: 0 }}
           transition={{ duration: 2.4, delay: 0.25, ease: EXPO_EASE }}
@@ -206,7 +206,7 @@ export function HeroSection() {
           >
             <div
               aria-hidden="true"
-              className="font-display text-[clamp(5.2rem,10.4vw,10.5rem)] leading-[0.9] tracking-[-0.04em] text-[#13213D] flex"
+              className="font-display text-[clamp(5.2rem,10.4vw,10.5rem)] leading-[0.9] tracking-[-0.04em] text-[#002655] flex"
             >
               {leftLetters.map((char, idx) => (
                 <span key={idx} className="inline-block overflow-hidden pb-2">
@@ -246,10 +246,10 @@ export function HeroSection() {
                 <motion.div
                   initial={
                     prefersReduced
-                      ? { y: 0, scale: 1, backgroundColor: "#F4B63F" }
-                      : { y: "150%", scale: 0.7, backgroundColor: "#E2683C" }
+                      ? { y: 0, scale: 1, backgroundColor: "#F2B711" }
+                      : { y: "150%", scale: 0.7, backgroundColor: "#E5533D" }
                   }
-                  animate={{ y: 0, scale: 1, backgroundColor: "#F4B63F" }}
+                  animate={{ y: 0, scale: 1, backgroundColor: "#F2B711" }}
                   transition={{ duration: 2.4, delay: 0.2, ease: EXPO_EASE }}
                   className="w-full h-full rounded-full relative flex items-center justify-center shadow-[0_12px_36px_rgba(244,182,63,0.35)]"
                 >
@@ -270,7 +270,7 @@ export function HeroSection() {
                           y1="2"
                           x2="60"
                           y2="10"
-                          stroke="#F4B63F"
+                          stroke="#F2B711"
                           strokeWidth="1.6"
                           strokeLinecap="round"
                           transform={`rotate(${deg} 60 60)`}
@@ -291,11 +291,11 @@ export function HeroSection() {
                       y1="10"
                       x2="40"
                       y2="20"
-                      stroke="#13213D"
+                      stroke="#002655"
                       strokeWidth="2.6"
                       strokeLinecap="round"
                     />
-                    <circle cx="40" cy="8" r="4" fill="#1E4AA0" />
+                    <circle cx="40" cy="8" r="4" fill="#037A4E" />
                     {/* Bot head */}
                     <rect
                       x="18"
@@ -303,8 +303,8 @@ export function HeroSection() {
                       width="44"
                       height="34"
                       rx="12"
-                      fill="#FFFAF0"
-                      stroke="#13213D"
+                      fill="#FFFFFF"
+                      stroke="#002655"
                       strokeWidth="2.6"
                     />
                     {/* Side ears / nodes */}
@@ -314,7 +314,7 @@ export function HeroSection() {
                       width="6"
                       height="12"
                       rx="3"
-                      fill="#1E4AA0"
+                      fill="#037A4E"
                     />
                     <rect
                       x="62"
@@ -322,7 +322,7 @@ export function HeroSection() {
                       width="6"
                       height="12"
                       rx="3"
-                      fill="#1E4AA0"
+                      fill="#037A4E"
                     />
                     {/* Visor */}
                     <rect
@@ -331,22 +331,22 @@ export function HeroSection() {
                       width="32"
                       height="18"
                       rx="7"
-                      fill="#13213D"
+                      fill="#002655"
                     />
                     {/* Glowing eyes */}
-                    <circle cx="33" cy="36" r="3" fill="#F4B63F" />
-                    <circle cx="47" cy="36" r="3" fill="#F4B63F" />
+                    <circle cx="33" cy="36" r="3" fill="#F2B711" />
+                    <circle cx="47" cy="36" r="3" fill="#F2B711" />
                     {/* Smile / wave */}
                     <path
                       d="M34 49C36.5 51 43.5 51 46 49"
-                      stroke="#1E4AA0"
+                      stroke="#037A4E"
                       strokeWidth="2.2"
                       strokeLinecap="round"
                     />
                     {/* Graduation / neural sparkle */}
                     <path
                       d="M58 14L59.8 18.2L64 20L59.8 21.8L58 26L56.2 21.8L52 20L56.2 18.2L58 14Z"
-                      fill="#E2683C"
+                      fill="#E5533D"
                     />
                   </svg>
                 </motion.div>
@@ -362,7 +362,7 @@ export function HeroSection() {
                 }
                 animate={{ clipPath: "inset(0 0 0 0)" }}
                 transition={{ duration: 1.8, delay: 0.35, ease: EXPO_EASE }}
-                className="absolute -inset-3 rounded-t-[999px] border border-[#1E4AA0] pointer-events-none z-10"
+                className="absolute -inset-3 rounded-t-[999px] border border-[#037A4E] pointer-events-none z-10"
               />
 
               {/* Arched photo container */}
@@ -374,7 +374,7 @@ export function HeroSection() {
                 }
                 animate={{ clipPath: "inset(0 0 0 0)" }}
                 transition={{ duration: 1.6, delay: 0.55, ease: EXPO_EASE }}
-                className="relative w-full h-full rounded-t-[999px] overflow-hidden bg-[#E9DFCC] z-10 shadow-[0_24px_60px_rgba(19,33,61,0.08)]"
+                className="relative w-full h-full rounded-t-[999px] overflow-hidden bg-[#DCEEE6] z-10 shadow-[0_24px_60px_rgba(0,38,85,0.08)]"
               >
                 <motion.div
                   style={prefersReduced ? undefined : { y: innerPhotoY }}
@@ -387,7 +387,7 @@ export function HeroSection() {
                     <div
                       role="img"
                       aria-label={HERO_IMAGE.alt}
-                      className="w-full h-full bg-[#E9DFCC] flex items-center justify-center p-8 text-center text-[#4A5672] text-sm"
+                      className="w-full h-full bg-[#DCEEE6] flex items-center justify-center p-8 text-center text-[#4B5D78] text-sm"
                     >
                       {HERO_IMAGE.alt}
                     </div>
@@ -411,11 +411,11 @@ export function HeroSection() {
           >
             <div
               aria-hidden="true"
-              className="font-display text-[clamp(5.2rem,10.4vw,10.5rem)] leading-[0.9] tracking-[-0.04em] text-[#13213D] flex items-baseline"
+              className="font-display text-[clamp(5.2rem,10.4vw,10.5rem)] leading-[0.9] tracking-[-0.04em] text-[#002655] flex items-baseline"
             >
               <span className="inline-block overflow-hidden pb-2 mr-3 md:mr-4">
                 <motion.span
-                  className="inline-block text-[#1E4AA0]"
+                  className="inline-block text-[#037A4E]"
                   initial={
                     prefersReduced
                       ? { scale: 1, rotate: 0, opacity: 1 }
@@ -462,10 +462,10 @@ export function HeroSection() {
             className="md:col-span-4 order-1 md:order-1 flex items-center gap-6"
           >
             <div>
-              <p className="font-mono-data text-[13px] text-[#13213D]">
+              <p className="font-mono-data text-[13px] text-[#002655]">
                 AI Education Platform · Cohort 04
               </p>
-              <p className="font-mono-data text-[13px] text-[#4A5672] mt-0.5">
+              <p className="font-mono-data text-[13px] text-[#4B5D78] mt-0.5">
                 9 Live Tracks · Mentored Learning
               </p>
             </div>
@@ -477,7 +477,7 @@ export function HeroSection() {
             }
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.0, delay: 1.7, ease: EXPO_EASE }}
-            className="md:col-span-5 order-3 md:order-2 text-[17px] md:text-[19px] leading-[1.55] text-[#4A5672]"
+            className="md:col-span-5 order-3 md:order-2 text-[17px] md:text-[19px] leading-[1.55] text-[#4B5D78]"
           >
             An AI education studio built for deep mastery—learn LLM engineering,
             autonomous agents, and full-stack AI with live mentors.
@@ -507,13 +507,13 @@ export function HeroSection() {
                     d="M 52, 52 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"
                   />
                 </defs>
-                <text className="font-mono-data text-[8.3px] fill-[#13213D] tracking-[0.06em]">
+                <text className="font-mono-data text-[8.3px] fill-[#002655] tracking-[0.06em]">
                   <textPath href="#heroStampCircle">
                     Nine AI tracks · one desk · since 2021 · open year-round ·
                   </textPath>
                 </text>
               </svg>
-              <span className="absolute w-11 h-11 rounded-full bg-[#F4B63F] flex items-center justify-center text-[#13213D] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-125">
+              <span className="absolute w-11 h-11 rounded-full bg-[#F2B711] flex items-center justify-center text-[#002655] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-125">
                 <ArrowDown className="w-4 h-4" />
               </span>
             </a>

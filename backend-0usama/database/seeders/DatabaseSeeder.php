@@ -26,6 +26,15 @@ class DatabaseSeeder extends Seeder
             'name' => 'Prof. Yasmine', 'password' => Hash::make('password'),
             'role' => User::ROLE_TEACHER, 'has_completed_onboarding' => true,
         ]);
+        // Original team accounts (kept so existing logins keep working)
+        User::updateOrCreate(['email' => 'elena@lumenandslate.edu'], [
+            'name' => 'Elena M.', 'password' => Hash::make('password123'),
+            'role' => User::ROLE_TEACHER, 'has_completed_onboarding' => true,
+        ]);
+        User::updateOrCreate(['email' => 'student@lumenandslate.edu'], [
+            'name' => 'Alex Dev', 'password' => Hash::make('password123'),
+            'role' => User::ROLE_CLIENT, 'has_completed_onboarding' => false,
+        ]);
         User::updateOrCreate(['email' => 'student@demo.dz'], [
             'name' => 'Amine', 'password' => Hash::make('password'),
             'role' => User::ROLE_CLIENT, 'has_completed_onboarding' => false,

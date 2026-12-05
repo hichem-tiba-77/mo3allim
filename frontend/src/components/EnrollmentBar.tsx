@@ -203,10 +203,10 @@ export function EnrollmentBar({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ duration: 0.35, ease: EXPO_EASE }}
-              className="paper-surface absolute bottom-[calc(100%+14px)] left-0 right-0 md:right-auto md:w-[400px] rounded-2xl border border-[#13213D]/15 shadow-[0_20px_50px_rgba(19,33,61,0.16)] p-5 text-[#13213D]"
+              className="paper-surface absolute bottom-[calc(100%+14px)] left-0 right-0 md:right-auto md:w-[400px] rounded-2xl border border-[#002655]/15 shadow-[0_20px_50px_rgba(0,38,85,0.16)] p-5 text-[#002655]"
             >
               {selectedCourseName && (
-                <p className="text-xs text-[#1E4AA0] font-medium mb-2">
+                <p className="text-xs text-[#037A4E] font-medium mb-2">
                   Track selected: {selectedCourseName}
                 </p>
               )}
@@ -216,7 +216,7 @@ export function EnrollmentBar({
                   aria-label="Previous month"
                   disabled={monthCursor === 0}
                   onClick={() => setMonthCursor(0)}
-                  className="p-1.5 rounded-full hover:bg-[#E9DFCC] disabled:opacity-30 cursor-pointer"
+                  className="p-1.5 rounded-full hover:bg-[#DCEEE6] disabled:opacity-30 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -239,7 +239,7 @@ export function EnrollmentBar({
                   aria-label="Next month"
                   disabled={monthCursor === 1}
                   onClick={() => setMonthCursor(1)}
-                  className="p-1.5 rounded-full hover:bg-[#E9DFCC] disabled:opacity-30 cursor-pointer"
+                  className="p-1.5 rounded-full hover:bg-[#DCEEE6] disabled:opacity-30 cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -249,7 +249,7 @@ export function EnrollmentBar({
                 {WEEKDAYS.map((wd) => (
                   <span
                     key={wd}
-                    className="font-mono-data text-[11px] text-[#4A5672]"
+                    className="font-mono-data text-[11px] text-[#4B5D78]"
                   >
                     {wd}
                   </span>
@@ -283,8 +283,8 @@ export function EnrollmentBar({
                       onMouseEnter={() => setHoverDay(absDay)}
                       onMouseLeave={() => setHoverDay(null)}
                       className={`relative h-9 rounded-full font-mono-data text-[13px] flex items-center justify-center cursor-pointer transition-colors ${
-                        inRange ? "bg-[#8FB0DD]/25" : "hover:bg-[#E9DFCC]/70"
-                      } ${isStart || isEnd ? "text-[#F7F2E7]" : "text-[#13213D]"}`}
+                        inRange ? "bg-[#7FDDBE]/25" : "hover:bg-[#DCEEE6]/70"
+                      } ${isStart || isEnd ? "text-[#F1F7F4]" : "text-[#002655]"}`}
                     >
                       {isStart && (
                         <motion.span
@@ -294,7 +294,7 @@ export function EnrollmentBar({
                             stiffness: 380,
                             damping: 32,
                           }}
-                          className="absolute inset-0.5 rounded-full bg-[#1E4AA0]"
+                          className="absolute inset-0.5 rounded-full bg-[#037A4E]"
                         />
                       )}
                       {isEnd && (
@@ -305,7 +305,7 @@ export function EnrollmentBar({
                             stiffness: 380,
                             damping: 32,
                           }}
-                          className="absolute inset-0.5 rounded-full bg-[#1E4AA0]"
+                          className="absolute inset-0.5 rounded-full bg-[#037A4E]"
                         />
                       )}
                       <span className="relative z-10">{dayNum}</span>
@@ -314,11 +314,11 @@ export function EnrollmentBar({
                 })}
               </div>
 
-              <div className="mt-4 pt-3 border-t border-[#13213D]/10 flex items-center justify-between text-[13px]">
-                <span className="text-[#4A5672]">
+              <div className="mt-4 pt-3 border-t border-[#002655]/10 flex items-center justify-between text-[13px]">
+                <span className="text-[#4B5D78]">
                   {dayCount} {dayCount === 1 ? "day" : "days"} in studio
                 </span>
-                <span className="font-mono-data font-medium text-[#13213D]">
+                <span className="font-mono-data font-medium text-[#002655]">
                   from {totalTuition} DZD
                 </span>
               </div>
@@ -337,11 +337,11 @@ export function EnrollmentBar({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ duration: 0.35, ease: EXPO_EASE }}
-              className="paper-surface absolute bottom-[calc(100%+14px)] left-0 right-0 md:left-auto md:right-24 md:w-[290px] rounded-2xl border border-[#13213D]/15 shadow-[0_20px_50px_rgba(19,33,61,0.16)] p-5 text-[#13213D]"
+              className="paper-surface absolute bottom-[calc(100%+14px)] left-0 right-0 md:left-auto md:right-24 md:w-[290px] rounded-2xl border border-[#002655]/15 shadow-[0_20px_50px_rgba(0,38,85,0.16)] p-5 text-[#002655]"
             >
               <p className="font-display text-[18px] mb-4">Who’s joining?</p>
               <div className="flex items-center justify-between mb-4">
-                <span className="text-[14px] text-[#4A5672]">
+                <span className="text-[14px] text-[#4B5D78]">
                   Studio seats (max 4)
                 </span>
                 <div className="flex items-center gap-3">
@@ -351,7 +351,7 @@ export function EnrollmentBar({
                     whileTap={{ scale: 0.9 }}
                     disabled={learners <= 1}
                     onClick={() => updateLearners(-1)}
-                    className="w-8 h-8 rounded-full border border-[#13213D]/20 flex items-center justify-center hover:bg-[#E9DFCC] disabled:opacity-35 cursor-pointer"
+                    className="w-8 h-8 rounded-full border border-[#002655]/20 flex items-center justify-center hover:bg-[#DCEEE6] disabled:opacity-35 cursor-pointer"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </motion.button>
@@ -383,7 +383,7 @@ export function EnrollmentBar({
                     whileTap={{ scale: 0.9 }}
                     disabled={learners >= 4}
                     onClick={() => updateLearners(1)}
-                    className="w-8 h-8 rounded-full border border-[#13213D]/20 flex items-center justify-center hover:bg-[#E9DFCC] disabled:opacity-35 cursor-pointer"
+                    className="w-8 h-8 rounded-full border border-[#002655]/20 flex items-center justify-center hover:bg-[#DCEEE6] disabled:opacity-35 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </motion.button>
@@ -396,7 +396,7 @@ export function EnrollmentBar({
                   <div
                     key={slot}
                     className={`h-2 rounded-full transition-colors duration-300 ${
-                      slot <= learners ? "bg-[#1E4AA0]" : "bg-[#E9DFCC]"
+                      slot <= learners ? "bg-[#037A4E]" : "bg-[#DCEEE6]"
                     }`}
                   />
                 ))}
@@ -406,19 +406,19 @@ export function EnrollmentBar({
         </AnimatePresence>
 
         {/* Main Floating Bar */}
-        <div className="bg-[#F7F2E7] border border-[#13213D]/15 rounded-full shadow-[0_14px_40px_rgba(19,33,61,0.14)] p-1.5 pl-4 md:pl-6 flex items-center justify-between gap-2">
+        <div className="bg-[#F1F7F4] border border-[#002655]/15 rounded-full shadow-[0_14px_40px_rgba(0,38,85,0.14)] p-1.5 pl-4 md:pl-6 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 md:gap-4 min-w-0">
             <button
               type="button"
               onClick={() =>
                 setActivePopover(activePopover === "dates" ? null : "dates")
               }
-              className="text-left py-1.5 px-2 rounded-full hover:bg-[#E9DFCC]/70 transition-colors cursor-pointer truncate"
+              className="text-left py-1.5 px-2 rounded-full hover:bg-[#DCEEE6]/70 transition-colors cursor-pointer truncate"
             >
-              <span className="block text-[11px] text-[#4A5672] leading-tight">
+              <span className="block text-[11px] text-[#4B5D78] leading-tight">
                 Start
               </span>
-              <span className="font-mono-data text-[13px] font-medium text-[#13213D]">
+              <span className="font-mono-data text-[13px] font-medium text-[#002655]">
                 {formatShortDate(startInfo.monthIndex, startInfo.day)}
               </span>
             </button>
@@ -430,7 +430,7 @@ export function EnrollmentBar({
               viewBox="0 0 18 8"
               fill="none"
               aria-hidden="true"
-              className="hidden sm:block shrink-0 text-[#4A5672]"
+              className="hidden sm:block shrink-0 text-[#4B5D78]"
             >
               <path
                 d="M1 4C3.5 1.5 6.5 6.5 9 4C11.5 1.5 14 4 16.5 4M14 1.5L17 4L14 6.5"
@@ -446,19 +446,19 @@ export function EnrollmentBar({
               onClick={() =>
                 setActivePopover(activePopover === "dates" ? null : "dates")
               }
-              className="text-left py-1.5 px-2 rounded-full hover:bg-[#E9DFCC]/70 transition-colors cursor-pointer truncate"
+              className="text-left py-1.5 px-2 rounded-full hover:bg-[#DCEEE6]/70 transition-colors cursor-pointer truncate"
             >
-              <span className="block text-[11px] text-[#4A5672] leading-tight">
+              <span className="block text-[11px] text-[#4B5D78] leading-tight">
                 Finish
               </span>
-              <span className="font-mono-data text-[13px] font-medium text-[#13213D]">
+              <span className="font-mono-data text-[13px] font-medium text-[#002655]">
                 {formatShortDate(endInfo.monthIndex, endInfo.day)}
               </span>
             </button>
 
             <span
               aria-hidden="true"
-              className="hidden md:block h-6 w-px bg-[#13213D]/15"
+              className="hidden md:block h-6 w-px bg-[#002655]/15"
             />
 
             <button
@@ -468,12 +468,12 @@ export function EnrollmentBar({
                   activePopover === "learners" ? null : "learners"
                 )
               }
-              className="hidden md:block text-left py-1.5 px-2 rounded-full hover:bg-[#E9DFCC]/70 transition-colors cursor-pointer"
+              className="hidden md:block text-left py-1.5 px-2 rounded-full hover:bg-[#DCEEE6]/70 transition-colors cursor-pointer"
             >
-              <span className="block text-[11px] text-[#4A5672] leading-tight">
+              <span className="block text-[11px] text-[#4B5D78] leading-tight">
                 Learners
               </span>
-              <span className="font-mono-data text-[13px] font-medium text-[#13213D]">
+              <span className="font-mono-data text-[13px] font-medium text-[#002655]">
                 {learners} {learners === 1 ? "seat" : "seats"}
               </span>
             </button>
@@ -482,8 +482,8 @@ export function EnrollmentBar({
           <MagneticButton
             strength={0.25}
             onClick={handleCheck}
-            fillClassName="bg-[#1E4AA0]"
-            className="shrink-0 rounded-full bg-[#F4B63F] text-[#13213D] hover:text-[#F7F2E7] px-4 md:px-6 py-3 text-[13px] md:text-[14px] font-medium transition-colors duration-300"
+            fillClassName="bg-[#037A4E]"
+            className="shrink-0 rounded-full bg-[#F2B711] text-[#002655] hover:text-[#F1F7F4] px-4 md:px-6 py-3 text-[13px] md:text-[14px] font-medium transition-colors duration-300"
           >
             <AnimatePresence mode="wait">
               {checkState === "idle" && (

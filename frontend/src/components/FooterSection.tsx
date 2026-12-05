@@ -36,7 +36,7 @@ export function FooterSection({ footerRef, onOpenEnroll }: FooterSectionProps) {
   return (
     <footer
       ref={footerRef}
-      className="relative bg-[#0D1C3B] text-[#F7F2E7] rounded-t-[28px] overflow-hidden pt-20 md:pt-28"
+      className="relative bg-[#001A3D] text-[#F1F7F4] rounded-t-[28px] overflow-hidden pt-20 md:pt-28"
     >
       {/* 34 Twinkling Stars */}
       <div
@@ -46,7 +46,7 @@ export function FooterSection({ footerRef, onOpenEnroll }: FooterSectionProps) {
         {stars.map((s, idx) => (
           <span
             key={idx}
-            className="absolute rounded-full bg-[#F7F2E7] animate-twinkle"
+            className="absolute rounded-full bg-[#F1F7F4] animate-twinkle"
             style={
               {
                 left: s.left,
@@ -66,15 +66,15 @@ export function FooterSection({ footerRef, onOpenEnroll }: FooterSectionProps) {
         aria-hidden="true"
         className="absolute top-12 right-8 md:top-16 md:right-16 w-14 h-14 rounded-full pointer-events-none"
         style={{
-          boxShadow: "inset -10px 6px 0 0 #F4B63F",
+          boxShadow: "inset -10px 6px 0 0 #F2B711",
         }}
       />
 
       <div className="relative z-10 mx-auto max-w-[1360px] px-5 md:px-10">
         {/* Top CTA row */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-12 pb-16 border-b border-[#8FB0DD]/20">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-12 pb-16 border-b border-[#7FDDBE]/20">
           <RevealHeadline
-            className="text-[clamp(2.6rem,5.4vw,5rem)] text-[#F7F2E7]"
+            className="text-[clamp(2.6rem,5.4vw,5rem)] text-[#F1F7F4]"
             lines={[
               { text: "Come for the AI," },
               { text: "stay for the craft.", accent: false, italic: true },
@@ -85,8 +85,8 @@ export function FooterSection({ footerRef, onOpenEnroll }: FooterSectionProps) {
             <MagneticButton
               strength={0.4}
               onClick={onOpenEnroll}
-              fillClassName="bg-[#F7F2E7]"
-              className="w-[180px] h-[180px] md:w-[208px] md:h-[208px] rounded-full bg-[#F4B63F] text-[#13213D] font-display text-[22px] leading-tight px-6 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-110"
+              fillClassName="bg-[#F1F7F4]"
+              className="w-[180px] h-[180px] md:w-[208px] md:h-[208px] rounded-full bg-[#F2B711] text-[#002655] font-display text-[22px] leading-tight px-6 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-110"
             >
               Reserve your seat
             </MagneticButton>
@@ -96,28 +96,28 @@ export function FooterSection({ footerRef, onOpenEnroll }: FooterSectionProps) {
         {/* 4 Contact / Navigation Columns */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-14 text-[15px]">
           <div>
-            <p className="text-[#8FB0DD] text-[13px] mb-2">Write to us</p>
+            <p className="text-[#7FDDBE] text-[13px] mb-2">Write to us</p>
             <a
               href="mailto:hello@lumenandslate.edu"
-              className="link-sweep text-[#F7F2E7]"
+              className="link-sweep text-[#F1F7F4]"
             >
               hello@lumenandslate.edu
             </a>
           </div>
 
           <div>
-            <p className="text-[#8FB0DD] text-[13px] mb-2">Call Elena</p>
+            <p className="text-[#7FDDBE] text-[13px] mb-2">Call Elena</p>
             <a
               href="tel:+351283190442"
-              className="link-sweep font-mono-data text-[#F7F2E7]"
+              className="link-sweep font-mono-data text-[#F1F7F4]"
             >
               +351 283 190 442
             </a>
           </div>
 
           <div>
-            <p className="text-[#8FB0DD] text-[13px] mb-2">Find the studio</p>
-            <p className="text-[#F7F2E7]/90 leading-relaxed">
+            <p className="text-[#7FDDBE] text-[13px] mb-2">Find the studio</p>
+            <p className="text-[#F1F7F4]/90 leading-relaxed">
               Rua do Farol 9, 7630-174
               <br />
               Luz Velha, Portugal
@@ -125,7 +125,7 @@ export function FooterSection({ footerRef, onOpenEnroll }: FooterSectionProps) {
           </div>
 
           <div>
-            <p className="text-[#8FB0DD] text-[13px] mb-2">Elsewhere</p>
+            <p className="text-[#7FDDBE] text-[13px] mb-2">Elsewhere</p>
             <div className="flex flex-col items-start gap-1.5">
               <a href="#courses" className="link-sweep">
                 Syllabus
@@ -156,7 +156,7 @@ export function FooterSection({ footerRef, onOpenEnroll }: FooterSectionProps) {
               >
                 <motion.span
                   className={`inline-block ${
-                    ch === "&" ? "text-[#F4B63F]" : "text-[#F7F2E7]"
+                    ch === "&" ? "text-[#F2B711]" : "text-[#F1F7F4]"
                   }`}
                   initial={
                     prefersReduced ? { y: 0 } : { y: "105%" }
@@ -187,7 +187,7 @@ export function FooterSection({ footerRef, onOpenEnroll }: FooterSectionProps) {
         >
           <path
             d="M0,30 Q150,5 300,30 T600,30 T900,30 T1200,30 L1200,60 L0,60 Z"
-            fill="#8FB0DD"
+            fill="#7FDDBE"
           />
         </svg>
         <svg
@@ -197,7 +197,7 @@ export function FooterSection({ footerRef, onOpenEnroll }: FooterSectionProps) {
         >
           <path
             d="M0,30 Q150,55 300,30 T600,30 T900,30 T1200,30 L1200,60 L0,60 Z"
-            fill="#1E4AA0"
+            fill="#037A4E"
           />
         </svg>
         <svg
@@ -207,29 +207,29 @@ export function FooterSection({ footerRef, onOpenEnroll }: FooterSectionProps) {
         >
           <path
             d="M0,25 Q150,0 300,25 T600,25 T900,25 T1200,25 L1200,60 L0,60 Z"
-            fill="#0A1630"
+            fill="#00132E"
           />
         </svg>
       </div>
 
       {/* Bottom Bar */}
-      <div className="bg-[#0A1630] px-5 md:px-10 py-6">
-        <div className="mx-auto max-w-[1360px] flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#8FB0DD]">
+      <div className="bg-[#00132E] px-5 md:px-10 py-6">
+        <div className="mx-auto max-w-[1360px] flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#7FDDBE]">
           <p>© 2027 Lumen &amp; Slate. Nine AI tracks, one shared desk.</p>
-          <a href="#top" className="link-sweep text-[#F7F2E7]">
+          <a href="#top" className="link-sweep text-[#F1F7F4]">
             Back to sunrise ↑
           </a>
         </div>
         <div
           data-credit="onepaste"
-          className="mx-auto max-w-[1360px] mt-3 text-[12px] text-[#8FB0DD]/75 text-center sm:text-left"
+          className="mx-auto max-w-[1360px] mt-3 text-[12px] text-[#7FDDBE]/75 text-center sm:text-left"
         >
           Design :{" "}
           <a
             href="https://onepaste.dev/?utm_source=credit&utm_medium=footer&utm_campaign=alder-tide"
             target="_blank"
             rel="noopener noreferrer"
-            className="no-underline hover:no-underline text-[#8FB0DD]/75"
+            className="no-underline hover:no-underline text-[#7FDDBE]/75"
           >
             onepaste
           </a>

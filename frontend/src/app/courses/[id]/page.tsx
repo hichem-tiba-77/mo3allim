@@ -75,12 +75,12 @@ function CourseVideoStudioContent() {
             <div>
               <Link
                 href="/courses"
-                className="link-sweep text-[14px] text-[#1E4AA0] font-medium"
+                className="link-sweep text-[14px] text-[#037A4E] font-medium"
               >
                 ← Back to all courses
               </Link>
               <RevealHeadline
-                className="text-[clamp(2.2rem,4.5vw,4rem)] text-[#13213D] mt-3"
+                className="text-[clamp(2.2rem,4.5vw,4rem)] text-[#002655] mt-3"
                 lines={[
                   { text: course?.title ?? "Studio Video Track" },
                   {
@@ -92,7 +92,7 @@ function CourseVideoStudioContent() {
               />
             </div>
 
-            <div className="font-mono-data text-[13px] text-[#4A5672] bg-[#F7F2E7] px-4 py-2 rounded-full border border-[#13213D]/12">
+            <div className="font-mono-data text-[13px] text-[#4B5D78] bg-[#F1F7F4] px-4 py-2 rounded-full border border-[#002655]/12">
               {videos.length} lessons · Mentor:{" "}
               {course?.teacher?.name ?? "Elena M."}
             </div>
@@ -100,7 +100,7 @@ function CourseVideoStudioContent() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Video Player Card */}
-            <div className="lg:col-span-7 paper-surface rounded-2xl p-4 md:p-6 border border-[#13213D]/14 shadow-[0_18px_48px_rgba(19,33,61,0.08)]">
+            <div className="lg:col-span-7 paper-surface rounded-2xl p-4 md:p-6 border border-[#002655]/14 shadow-[0_18px_48px_rgba(0,38,85,0.08)]">
               <SmartVideo
                 src={activeVideo.video_url}
                 courseId={Number(courseId)}
@@ -112,10 +112,10 @@ function CourseVideoStudioContent() {
               />
 
               <div className="mt-5 flex flex-wrap items-baseline justify-between gap-3">
-                <h2 className="font-display text-[26px] text-[#13213D]">
+                <h2 className="font-display text-[26px] text-[#002655]">
                   {activeVideo.title}
                 </h2>
-                <span className="font-mono-data text-[13px] text-[#1E4AA0]">
+                <span className="font-mono-data text-[13px] text-[#037A4E]">
                   {formatDuration(activeVideo.duration_seconds)}
                 </span>
               </div>
@@ -123,13 +123,13 @@ function CourseVideoStudioContent() {
               {(activeVideo.content || activeVideo.description) && (
                 <p
                   dir="auto"
-                  className="mt-3 text-[16px] leading-[1.7] text-[#4A5672] whitespace-pre-line"
+                  className="mt-3 text-[16px] leading-[1.7] text-[#4B5D78] whitespace-pre-line"
                 >
                   {activeVideo.content || activeVideo.description}
                 </p>
               )}
 
-              <p className="font-handwriting text-[23px] text-[#1E4AA0] mt-4">
+              <p className="font-handwriting text-[23px] text-[#037A4E] mt-4">
                 Lesson notes &amp; transcript are indexed for your AI study
                 mentor.
               </p>
@@ -145,8 +145,8 @@ function CourseVideoStudioContent() {
               tab={aiTab}
               onTabChange={setAiTab}
             />
-            <aside className="paper-surface rounded-2xl p-5 md:p-6 border border-[#13213D]/14 space-y-3">
-              <h3 className="font-display text-[22px] text-[#13213D] mb-2">
+            <aside className="paper-surface rounded-2xl p-5 md:p-6 border border-[#002655]/14 space-y-3">
+              <h3 className="font-display text-[22px] text-[#002655] mb-2">
                 Studio playlist
               </h3>
 
@@ -159,8 +159,8 @@ function CourseVideoStudioContent() {
                     onClick={() => setActiveIdx(idx)}
                     className={`w-full text-left p-3.5 rounded-xl border transition-colors cursor-pointer ${
                       isActive
-                        ? "bg-[#1E4AA0] text-[#F7F2E7] border-[#1E4AA0]"
-                        : "bg-[#F7F2E7] text-[#13213D] border-[#13213D]/12 hover:bg-[#E9DFCC]"
+                        ? "bg-[#037A4E] text-[#F1F7F4] border-[#037A4E]"
+                        : "bg-[#F1F7F4] text-[#002655] border-[#002655]/12 hover:bg-[#DCEEE6]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -185,7 +185,7 @@ export default function CourseVideoStudioPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F4F0E6] flex items-center justify-center font-mono-data text-[14px] text-[#13213D]">
+        <div className="min-h-screen bg-[#F7FAF9] flex items-center justify-center font-mono-data text-[14px] text-[#002655]">
           Loading studio video...
         </div>
       }

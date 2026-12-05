@@ -47,7 +47,7 @@ export default function RootLayout({
       lang="en"
       className={`${youngSerif.variable} ${figtree.variable} ${caveat.variable} ${dmMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-[#F4F0E6] text-[#13213D] selection:bg-[#F4B63F] selection:text-[#13213D]">
+      <body className="min-h-full flex flex-col bg-[#F7FAF9] text-[#002655] selection:bg-[#F2B711] selection:text-[#002655]">
         <Providers>{children}</Providers>
       </body>
     </html>

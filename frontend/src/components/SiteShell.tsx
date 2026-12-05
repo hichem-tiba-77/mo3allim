@@ -18,7 +18,7 @@ export function SiteShell({ children, onOpenEnroll }: SiteShellProps) {
   const backgroundColor = useTransform(
     scrollYProgress,
     [0, 0.3, 0.6, 0.85, 1],
-    ["#F4F0E6", "#F8F2E1", "#F8EAD4", "#F5DCC8", "#F1D2C4"]
+    ["#F7FAF9", "#F5FAF8", "#F0F7F3", "#EBF5F0", "#E6F2EC"]
   );
   const footerRef = useRef<HTMLElement>(null);
 
@@ -37,7 +37,7 @@ export function SiteShell({ children, onOpenEnroll }: SiteShellProps) {
   return (
     <motion.div
       style={{ backgroundColor }}
-      className="min-h-screen w-full text-[#13213D] flex flex-col"
+      className="min-h-screen w-full text-[#002655] flex flex-col"
     >
       <Navbar onOpenEnroll={handleEnrollClick} />
       <main className="flex-1">{children}</main>

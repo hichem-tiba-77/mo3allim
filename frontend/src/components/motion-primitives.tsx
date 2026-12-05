@@ -35,7 +35,7 @@ export function RevealHeadline({
         {lines.map((line, i) => (
           <span key={i} className="block overflow-hidden pb-[0.06em]">
             <motion.span
-              className={`block ${line.accent ? "text-[#1E4AA0]" : "text-inherit"} ${
+              className={`block ${line.accent ? "text-[#037A4E]" : "text-inherit"} ${
                 line.italic ? "italic" : ""
               }`}
               initial={
@@ -108,7 +108,7 @@ export function MagneticButton({
   onClick,
   strength = 0.25,
   className = "",
-  fillClassName = "bg-[#1E4AA0]",
+  fillClassName = "bg-[#037A4E]",
   ariaLabel,
   type = "button",
 }: MagneticButtonProps) {
@@ -180,7 +180,7 @@ export function EditorialImage({
       <div
         role="img"
         aria-label={alt}
-        className={`bg-[#E9DFCC] flex flex-col items-center justify-center p-6 text-center ${className}`}
+        className={`bg-[#DCEEE6] flex flex-col items-center justify-center p-6 text-center ${className}`}
       >
         <svg
           width="48"
@@ -190,27 +190,27 @@ export function EditorialImage({
           aria-hidden="true"
           className="mb-3 opacity-70"
         >
-          <circle cx="24" cy="18" r="7" fill="#F4B63F" />
+          <circle cx="24" cy="18" r="7" fill="#F2B711" />
           <path
             d="M8 32C12 29 16 29 20 32C24 35 28 35 32 32C36 29 38 30 40 31"
-            stroke="#1E4AA0"
+            stroke="#037A4E"
             strokeWidth="2"
             strokeLinecap="round"
           />
           <path
             d="M10 38C14 35 18 35 22 38C26 41 30 41 34 38C36 36.5 38 36.5 39 37"
-            stroke="#8FB0DD"
+            stroke="#7FDDBE"
             strokeWidth="1.5"
             strokeLinecap="round"
           />
         </svg>
-        <span className="text-xs text-[#4A5672] max-w-[180px]">{alt}</span>
+        <span className="text-xs text-[#4B5D78] max-w-[180px]">{alt}</span>
       </div>
     );
   }
 
   return (
-    <div className={`overflow-hidden bg-[#E9DFCC] ${className}`}>
+    <div className={`overflow-hidden bg-[#DCEEE6] ${className}`}>
       <img
         src={src}
         alt={alt}
@@ -235,10 +235,10 @@ export function PerforatedStamp({
 }) {
   return (
     <div
-      className={`inline-flex flex-col items-center justify-center stamp-perforated text-[#FFFAF0] select-none ${className}`}
+      className={`inline-flex flex-col items-center justify-center stamp-perforated text-[#FFFFFF] select-none ${className}`}
       style={{ backgroundColor: color }}
     >
-      <div className="px-2.5 py-2 flex flex-col items-center justify-center border border-[#FFFAF0]/35 min-w-[56px]">
+      <div className="px-2.5 py-2 flex flex-col items-center justify-center border border-[#FFFFFF]/35 min-w-[56px]">
         <span className="font-mono-data text-[13px] font-medium leading-none">
           {label}
         </span>

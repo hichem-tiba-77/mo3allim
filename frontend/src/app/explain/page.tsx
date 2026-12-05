@@ -34,10 +34,10 @@ export default function ExplainPage() {
     <SiteShell>
       <section className="pt-32 pb-24 px-5 md:px-10">
         <div className="mx-auto max-w-[920px]">
-          <p className="font-mono-data text-[12px] text-[#1E4AA0]">AI · Explain in Darija</p>
-          <h1 className="font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-tight">Fhemni b Darija</h1>
-          <p className="text-[16px] text-[#4A5672] mt-2">
-            Colli doc b l&apos;English, cours b le Français, wla error message, w Ostad yfahmhoulek b Darija.
+          <p className="font-mono-data text-[12px] text-[#037A4E]">AI · Explain it simply</p>
+          <h1 className="font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-tight">Explain it simply</h1>
+          <p className="text-[16px] text-[#4B5D78] mt-2">
+            Paste documentation, a French course paragraph, or an error message. The AI tutor breaks it down step by step and points you to the right course.
           </p>
 
           <textarea
@@ -46,33 +46,33 @@ export default function ExplainPage() {
             onChange={(e) => setText(e.target.value)}
             rows={9}
             placeholder="Paste documentation, an error message, a terminal output..."
-            className="mt-6 w-full rounded-2xl border border-[#13213D]/20 bg-[#FFFAF0] p-4 text-[15px] font-mono-data outline-none focus:border-[#1E4AA0]"
+            className="mt-6 w-full rounded-2xl border border-[#002655]/20 bg-[#FFFFFF] p-4 text-[15px] font-mono-data outline-none focus:border-[#037A4E]"
           />
           <div className="mt-3 flex flex-wrap gap-3">
             <button
               type="button"
               onClick={explain}
               disabled={loading || !text.trim()}
-              className="px-5 py-2.5 rounded-full bg-[#1E4AA0] text-[#F7F2E7] text-[15px] disabled:opacity-50 cursor-pointer hover:bg-[#13213D]"
+              className="px-5 py-2.5 rounded-full bg-[#037A4E] text-[#F1F7F4] text-[15px] disabled:opacity-50 cursor-pointer hover:bg-[#002655]"
             >
-              {loading ? "Ostad y9ra..." : "✨ Explain in Darija"}
+              {loading ? "Reading..." : "✨ Explain it"}
             </button>
             <button
               type="button"
               onClick={() => setText(EXAMPLE)}
-              className="px-5 py-2.5 rounded-full border border-[#13213D]/20 text-[15px] cursor-pointer hover:bg-[#E9DFCC]"
+              className="px-5 py-2.5 rounded-full border border-[#002655]/20 text-[15px] cursor-pointer hover:bg-[#DCEEE6]"
             >
               Try a Docker error
             </button>
           </div>
 
           {error && (
-            <p className="mt-4 rounded-xl bg-[#E2683C]/10 border border-[#E2683C]/40 text-[#B4441E] text-[14px] p-3">
+            <p className="mt-4 rounded-xl bg-[#E5533D]/10 border border-[#E5533D]/40 text-[#B4441E] text-[14px] p-3">
               ⚠️ {error}
             </p>
           )}
           {answer && (
-            <div className="mt-6 paper-surface rounded-2xl p-6 border border-[#13213D]/14 text-[15px]">
+            <div className="mt-6 paper-surface rounded-2xl p-6 border border-[#002655]/14 text-[15px]">
               <AiText text={answer} />
             </div>
           )}

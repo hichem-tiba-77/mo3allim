@@ -47,14 +47,14 @@ export function TeacherAiPanel({ courses }: { courses: ApiCourse[] }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <section className="paper-surface rounded-2xl p-6 border border-[#13213D]/14">
+      <section className="paper-surface rounded-2xl p-6 border border-[#002655]/14">
         <h2 className="font-display text-[26px]">Generate QCM with AI</h2>
-        <p className="text-[14px] text-[#4A5672] mt-1">Gemini reads your lessons and drafts questions. Review, then save.</p>
+        <p className="text-[14px] text-[#4B5D78] mt-1">Gemini reads your lessons and drafts questions. Review, then save.</p>
         <div className="mt-4 flex gap-2">
           <select
             value={courseId}
             onChange={(e) => setCourseId(Number(e.target.value))}
-            className="flex-1 rounded-full border border-[#13213D]/20 bg-[#FFFAF0] px-4 py-2 text-[14px]"
+            className="flex-1 rounded-full border border-[#002655]/20 bg-[#FFFFFF] px-4 py-2 text-[14px]"
           >
             {courses.map((c) => (
               <option key={c.id} value={c.id}>
@@ -66,7 +66,7 @@ export function TeacherAiPanel({ courses }: { courses: ApiCourse[] }) {
             type="button"
             onClick={generate}
             disabled={loading || courseId === ""}
-            className="px-4 py-2 rounded-full bg-[#1E4AA0] text-[#F7F2E7] text-[14px] disabled:opacity-40 cursor-pointer hover:bg-[#13213D]"
+            className="px-4 py-2 rounded-full bg-[#037A4E] text-[#F1F7F4] text-[14px] disabled:opacity-40 cursor-pointer hover:bg-[#002655]"
           >
             {loading ? "Generating..." : "✨ Generate"}
           </button>
@@ -75,19 +75,19 @@ export function TeacherAiPanel({ courses }: { courses: ApiCourse[] }) {
         {draft.length > 0 && (
           <div className="mt-4 space-y-3">
             {draft.map((q, i) => (
-              <div key={i} className="rounded-xl bg-[#FFFAF0] border border-[#13213D]/12 p-3 text-[14px]">
+              <div key={i} className="rounded-xl bg-[#FFFFFF] border border-[#002655]/12 p-3 text-[14px]">
                 <p dir="auto" className="font-medium">
                   {i + 1}. {q.question}
                 </p>
                 <ul className="mt-1 space-y-0.5">
                   {q.options.map((o, oi) => (
-                    <li key={oi} dir="auto" className={oi === q.correct_index ? "text-[#2E8B57] font-medium" : ""}>
+                    <li key={oi} dir="auto" className={oi === q.correct_index ? "text-[#03925D] font-medium" : ""}>
                       {oi === q.correct_index ? "✔" : "·"} {o}
                     </li>
                   ))}
                 </ul>
                 {q.explanation && (
-                  <p dir="auto" className="mt-1 text-[13px] text-[#4A5672]">
+                  <p dir="auto" className="mt-1 text-[13px] text-[#4B5D78]">
                     💡 {q.explanation}
                   </p>
                 )}
@@ -96,7 +96,7 @@ export function TeacherAiPanel({ courses }: { courses: ApiCourse[] }) {
             <button
               type="button"
               onClick={save}
-              className="px-5 py-2 rounded-full bg-[#13213D] text-[#F7F2E7] text-[14px] cursor-pointer hover:bg-[#1E4AA0]"
+              className="px-5 py-2 rounded-full bg-[#002655] text-[#F1F7F4] text-[14px] cursor-pointer hover:bg-[#037A4E]"
             >
               Save questions
             </button>
@@ -104,32 +104,32 @@ export function TeacherAiPanel({ courses }: { courses: ApiCourse[] }) {
         )}
       </section>
 
-      <section className="paper-surface rounded-2xl p-6 border border-[#13213D]/14">
+      <section className="paper-surface rounded-2xl p-6 border border-[#002655]/14">
         <div className="flex items-center justify-between">
           <h2 className="font-display text-[26px]">Where students get stuck</h2>
-          <button type="button" onClick={loadStats} className="text-[13px] text-[#1E4AA0] cursor-pointer">
+          <button type="button" onClick={loadStats} className="text-[13px] text-[#037A4E] cursor-pointer">
             ↻ Refresh
           </button>
         </div>
-        <p className="text-[14px] text-[#4A5672] mt-1">Questions asked to the AI tutor, per lesson.</p>
+        <p className="text-[14px] text-[#4B5D78] mt-1">Questions asked to the AI tutor, per lesson.</p>
         <div className="mt-4 space-y-4">
           {stats.filter((c) => c.total_questions > 0).length === 0 && (
-            <p className="text-[14px] text-[#4A5672]">No tutor questions yet.</p>
+            <p className="text-[14px] text-[#4B5D78]">No tutor questions yet.</p>
           )}
           {stats
             .filter((c) => c.total_questions > 0)
             .map((c) => (
               <div key={c.course_id}>
                 <p className="font-medium">
-                  {c.title} <span className="font-mono-data text-[12px] text-[#1E4AA0]">· {c.total_questions} questions</span>
+                  {c.title} <span className="font-mono-data text-[12px] text-[#037A4E]">· {c.total_questions} questions</span>
                 </p>
                 <table className="mt-2 w-full text-[13px]">
                   <tbody>
                     {c.sections.map((s) => (
-                      <tr key={s.section_title} className="border-t border-[#13213D]/10 align-top">
+                      <tr key={s.section_title} className="border-t border-[#002655]/10 align-top">
                         <td className="py-2 pr-2">{s.section_title}</td>
-                        <td className="py-2 pr-2 font-mono-data text-[#E2683C] whitespace-nowrap">{s.questions}×</td>
-                        <td className="py-2 text-[#4A5672]">
+                        <td className="py-2 pr-2 font-mono-data text-[#E5533D] whitespace-nowrap">{s.questions}×</td>
+                        <td className="py-2 text-[#4B5D78]">
                           {s.latest.map((q, i) => (
                             <div key={i} dir="auto">
                               &ldquo;{q}&rdquo;

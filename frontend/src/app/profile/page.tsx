@@ -102,14 +102,14 @@ export default function ProfilePage() {
         <div className="mx-auto max-w-[1160px] px-5 md:px-10">
           <div className="mb-12 space-y-4">
             <RevealHeadline
-              className="text-[clamp(2.6rem,5.4vw,5rem)] text-[#13213D]"
+              className="text-[clamp(2.6rem,5.4vw,5rem)] text-[#002655]"
               lines={[
                 { text: "Your studio" },
                 { text: "profile & roadmap", accent: true, italic: true },
               ]}
             />
             <RevealBlock delay={0.1}>
-              <p className="text-[16px] md:text-[18px] text-[#4A5672] max-w-[540px]">
+              <p className="text-[16px] md:text-[18px] text-[#4B5D78] max-w-[540px]">
                 Manage your IT background, AI learning goals, and enrolled or
                 published studio cohorts.
               </p>
@@ -117,18 +117,18 @@ export default function ProfilePage() {
           </div>
 
           {loading ? (
-            <div className="paper-surface rounded-2xl p-8 border border-[#13213D]/12 font-mono-data text-[14px]">
+            <div className="paper-surface rounded-2xl p-8 border border-[#002655]/12 font-mono-data text-[14px]">
               Loading studio profile...
             </div>
           ) : !user ? (
-            <div className="paper-surface rounded-2xl p-8 md:p-12 border border-[#13213D]/12 max-w-[620px] space-y-5">
-              <p className="font-handwriting text-[26px] text-[#1E4AA0]">
+            <div className="paper-surface rounded-2xl p-8 md:p-12 border border-[#002655]/12 max-w-[620px] space-y-5">
+              <p className="font-handwriting text-[26px] text-[#037A4E]">
                 Desk waiting for you
               </p>
-              <h2 className="font-display text-[30px] text-[#13213D]">
+              <h2 className="font-display text-[30px] text-[#002655]">
                 Sign in to view your profile
               </h2>
-              <p className="text-[15px] text-[#4A5672] leading-relaxed">
+              <p className="text-[15px] text-[#4B5D78] leading-relaxed">
                 Sign in as an IT student/developer to save your current skills
                 and AI learning goals, or as a teacher to publish new studio
                 tracks.
@@ -136,7 +136,7 @@ export default function ProfilePage() {
               <button
                 type="button"
                 onClick={openAuthModal}
-                className="px-6 py-3 rounded-full bg-[#1E4AA0] hover:bg-[#13213D] text-[#F7F2E7] text-[15px] font-medium cursor-pointer transition-colors"
+                className="px-6 py-3 rounded-full bg-[#037A4E] hover:bg-[#002655] text-[#F1F7F4] text-[15px] font-medium cursor-pointer transition-colors"
               >
                 Sign in or create account
               </button>
@@ -144,39 +144,39 @@ export default function ProfilePage() {
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left Summary Card */}
-              <aside className="lg:col-span-4 paper-surface rounded-2xl p-6 border border-[#13213D]/12 space-y-5">
+              <aside className="lg:col-span-4 paper-surface rounded-2xl p-6 border border-[#002655]/12 space-y-5">
                 <div>
-                  <span className="font-mono-data text-[12px] text-[#1E4AA0]">
+                  <span className="font-mono-data text-[12px] text-[#037A4E]">
                     {user.role === "teacher"
                       ? "Teacher / Mentor"
                       : "IT Student / Developer"}
                   </span>
                   <h2 className="font-display text-[28px] mt-1">{user.name}</h2>
-                  <p className="text-[14px] text-[#4A5672]">{user.email}</p>
+                  <p className="text-[14px] text-[#4B5D78]">{user.email}</p>
                 </div>
 
-                <div className="pt-4 border-t border-[#13213D]/12 flex flex-col gap-2.5">
+                <div className="pt-4 border-t border-[#002655]/12 flex flex-col gap-2.5">
                   <Link
                     href={
                       user.role === "teacher"
                         ? "/studio/teacher"
                         : "/studio/student"
                     }
-                    className="w-full text-center px-4 py-2.5 rounded-full bg-[#F4B63F] text-[#13213D] text-[14px] font-medium hover:bg-[#1E4AA0] hover:text-[#F7F2E7] transition-colors"
+                    className="w-full text-center px-4 py-2.5 rounded-full bg-[#F2B711] text-[#002655] text-[14px] font-medium hover:bg-[#037A4E] hover:text-[#F1F7F4] transition-colors"
                   >
                     Open {user.role === "teacher" ? "Teacher" : "Student"}{" "}
                     Studio
                   </Link>
                   <Link
                     href="/courses"
-                    className="w-full text-center px-4 py-2.5 rounded-full border border-[#13213D]/20 text-[14px] hover:bg-[#E9DFCC] transition-colors"
+                    className="w-full text-center px-4 py-2.5 rounded-full border border-[#002655]/20 text-[14px] hover:bg-[#DCEEE6] transition-colors"
                   >
                     Browse all courses
                   </Link>
                   <button
                     type="button"
                     onClick={logout}
-                    className="w-full px-4 py-2.5 rounded-full border border-[#E2683C]/40 text-[#E2683C] hover:bg-[#E2683C] hover:text-[#FFFAF0] text-[14px] cursor-pointer transition-colors"
+                    className="w-full px-4 py-2.5 rounded-full border border-[#E5533D]/40 text-[#E5533D] hover:bg-[#E5533D] hover:text-[#FFFFFF] text-[14px] cursor-pointer transition-colors"
                   >
                     Sign out
                   </button>
@@ -188,14 +188,14 @@ export default function ProfilePage() {
                 {user.role === "client" && (
                   <form
                     onSubmit={handleSaveProfile}
-                    className="paper-surface rounded-2xl p-6 md:p-8 border border-[#13213D]/12 space-y-6"
+                    className="paper-surface rounded-2xl p-6 md:p-8 border border-[#002655]/12 space-y-6"
                   >
                     <h2 className="font-display text-[26px]">
                       Your IT Skills &amp; AI Goals
                     </h2>
 
                     {savedNotice && (
-                      <div className="p-3.5 rounded-xl bg-[#F4B63F]/35 border border-[#F4B63F] text-[14px]">
+                      <div className="p-3.5 rounded-xl bg-[#F2B711]/35 border border-[#F2B711] text-[14px]">
                         {savedNotice}
                       </div>
                     )}
@@ -218,8 +218,8 @@ export default function ProfilePage() {
                               }
                               className={`px-3 py-1.5 rounded-full text-[13px] border cursor-pointer transition-colors ${
                                 active
-                                  ? "bg-[#1E4AA0] text-[#F7F2E7] border-[#1E4AA0]"
-                                  : "bg-[#F7F2E7] text-[#13213D] border-[#13213D]/15"
+                                  ? "bg-[#037A4E] text-[#F1F7F4] border-[#037A4E]"
+                                  : "bg-[#F1F7F4] text-[#002655] border-[#002655]/15"
                               }`}
                             >
                               {skill}
@@ -247,8 +247,8 @@ export default function ProfilePage() {
                               }
                               className={`px-3 py-1.5 rounded-full text-[13px] border cursor-pointer transition-colors ${
                                 active
-                                  ? "bg-[#F4B63F] text-[#13213D] border-[#13213D]/30 font-medium"
-                                  : "bg-[#F7F2E7] text-[#13213D] border-[#13213D]/15"
+                                  ? "bg-[#F2B711] text-[#002655] border-[#002655]/30 font-medium"
+                                  : "bg-[#F1F7F4] text-[#002655] border-[#002655]/15"
                               }`}
                             >
                               {goal}
@@ -270,7 +270,7 @@ export default function ProfilePage() {
                               | "senior"
                           )
                         }
-                        className="rounded-xl border border-[#13213D]/20 bg-[#F7F2E7] px-3 py-2 text-[14px]"
+                        className="rounded-xl border border-[#002655]/20 bg-[#F1F7F4] px-3 py-2 text-[14px]"
                       >
                         <option value="student">IT Student</option>
                         <option value="junior">Junior Dev</option>
@@ -282,7 +282,7 @@ export default function ProfilePage() {
                         type="text"
                         value={currentRole}
                         onChange={(e) => setCurrentRole(e.target.value)}
-                        className="rounded-xl border border-[#13213D]/20 bg-[#F7F2E7] px-3 py-2 text-[14px]"
+                        className="rounded-xl border border-[#002655]/20 bg-[#F1F7F4] px-3 py-2 text-[14px]"
                       />
 
                       <input
@@ -291,28 +291,28 @@ export default function ProfilePage() {
                         max={60}
                         value={weeklyHours}
                         onChange={(e) => setWeeklyHours(Number(e.target.value))}
-                        className="rounded-xl border border-[#13213D]/20 bg-[#F7F2E7] px-3 py-2 text-[14px] font-mono-data"
+                        className="rounded-xl border border-[#002655]/20 bg-[#F1F7F4] px-3 py-2 text-[14px] font-mono-data"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={saving}
-                      className="rounded-full bg-[#1E4AA0] hover:bg-[#13213D] text-[#F7F2E7] px-6 py-2.5 text-[14px] font-medium cursor-pointer disabled:opacity-50"
+                      className="rounded-full bg-[#037A4E] hover:bg-[#002655] text-[#F1F7F4] px-6 py-2.5 text-[14px] font-medium cursor-pointer disabled:opacity-50"
                     >
                       {saving ? "Saving..." : "Save roadmap changes"}
                     </button>
                   </form>
                 )}
 
-                <div className="paper-surface rounded-2xl p-6 md:p-8 border border-[#13213D]/12">
+                <div className="paper-surface rounded-2xl p-6 md:p-8 border border-[#002655]/12">
                   <h2 className="font-display text-[26px] mb-4">
                     {user.role === "teacher"
                       ? `Published Courses (${myCourses.length})`
                       : `Enrolled Courses (${myCourses.length})`}
                   </h2>
                   {myCourses.length === 0 ? (
-                    <p className="text-[15px] text-[#4A5672]">
+                    <p className="text-[15px] text-[#4B5D78]">
                       {user.role === "teacher"
                         ? "You haven’t published any courses yet. Head to Teacher Studio to create one."
                         : "You aren’t enrolled in any tracks yet. Explore /courses to join a cohort."}
@@ -322,19 +322,19 @@ export default function ProfilePage() {
                       {myCourses.map((c) => (
                         <div
                           key={c.id}
-                          className="p-4 rounded-xl bg-[#F7F2E7] border border-[#13213D]/10 flex items-center justify-between gap-4"
+                          className="p-4 rounded-xl bg-[#F1F7F4] border border-[#002655]/10 flex items-center justify-between gap-4"
                         >
                           <div>
                             <h3 className="font-display text-[20px]">
                               {c.title}
                             </h3>
-                            <p className="font-mono-data text-[12px] text-[#4A5672]">
+                            <p className="font-mono-data text-[12px] text-[#4B5D78]">
                               {c.duration_weeks} weeks · {c.level} · {c.price === 0 ? "Free" : `${c.price} DZD`}
                             </p>
                           </div>
                           <Link
                             href="/courses"
-                            className="link-sweep text-[14px] text-[#1E4AA0] font-medium"
+                            className="link-sweep text-[14px] text-[#037A4E] font-medium"
                           >
                             View track →
                           </Link>

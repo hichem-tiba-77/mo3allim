@@ -30,7 +30,7 @@ export function ChatBox({
   className = "",
   resetKey,
   onHistory,
-  loadingText = "Ostad ykhamem...",
+  loadingText = "Thinking...",
   opener,
 }: ChatBoxProps) {
   const initial: ChatTurn[] = opener ? [{ role: "model", text: opener }] : [];
@@ -77,7 +77,7 @@ export function ChatBox({
     <div className={`flex flex-col min-h-0 ${className}`}>
       <div className="flex-1 overflow-y-auto space-y-3 pr-1 min-h-[180px]">
         {greeting && history.length === initial.length && (
-          <div className="rounded-xl bg-[#F7F2E7] border border-[#13213D]/10 p-3 text-[14px] text-[#4A5672]">
+          <div className="rounded-xl bg-[#F1F7F4] border border-[#002655]/10 p-3 text-[14px] text-[#4B5D78]">
             <AiText text={greeting} />
           </div>
         )}
@@ -89,7 +89,7 @@ export function ChatBox({
                 type="button"
                 dir="auto"
                 onClick={() => send(s)}
-                className="text-[13px] px-3 py-1.5 rounded-full border border-[#1E4AA0]/30 text-[#1E4AA0] hover:bg-[#1E4AA0] hover:text-[#F7F2E7] transition-colors cursor-pointer"
+                className="text-[13px] px-3 py-1.5 rounded-full border border-[#037A4E]/30 text-[#037A4E] hover:bg-[#037A4E] hover:text-[#F1F7F4] transition-colors cursor-pointer"
               >
                 {s}
               </button>
@@ -101,8 +101,8 @@ export function ChatBox({
             <div
               className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[14px] ${
                 t.role === "user"
-                  ? "bg-[#1E4AA0] text-[#F7F2E7] rounded-br-sm"
-                  : "bg-[#FFFAF0] text-[#13213D] border border-[#13213D]/12 rounded-bl-sm"
+                  ? "bg-[#037A4E] text-[#F1F7F4] rounded-br-sm"
+                  : "bg-[#FFFFFF] text-[#002655] border border-[#002655]/12 rounded-bl-sm"
               }`}
             >
               <AiText text={t.text} />
@@ -110,10 +110,10 @@ export function ChatBox({
           </div>
         ))}
         {loading && (
-          <div className="text-[13px] text-[#4A5672] font-mono-data animate-pulse">{loadingText}</div>
+          <div className="text-[13px] text-[#4B5D78] font-mono-data animate-pulse">{loadingText}</div>
         )}
         {error && (
-          <div className="rounded-xl bg-[#E2683C]/10 border border-[#E2683C]/40 text-[#B4441E] text-[13px] p-3">
+          <div className="rounded-xl bg-[#E5533D]/10 border border-[#E5533D]/40 text-[#B4441E] text-[13px] p-3">
             ⚠️ {error}
           </div>
         )}
@@ -131,13 +131,13 @@ export function ChatBox({
           dir="auto"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder={placeholder ?? "Sa9si b Darija, Français wla English..."}
-          className="flex-1 min-w-0 rounded-full border border-[#13213D]/20 bg-[#FFFAF0] px-4 py-2.5 text-[14px] outline-none focus:border-[#1E4AA0]"
+          placeholder={placeholder ?? "Ask anything about this lesson..."}
+          className="flex-1 min-w-0 rounded-full border border-[#002655]/20 bg-[#FFFFFF] px-4 py-2.5 text-[14px] outline-none focus:border-[#037A4E]"
         />
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="px-4 py-2.5 rounded-full bg-[#13213D] text-[#F7F2E7] text-[14px] font-medium disabled:opacity-40 cursor-pointer hover:bg-[#1E4AA0] transition-colors"
+          className="px-4 py-2.5 rounded-full bg-[#002655] text-[#F1F7F4] text-[14px] font-medium disabled:opacity-40 cursor-pointer hover:bg-[#037A4E] transition-colors"
         >
           Send
         </button>

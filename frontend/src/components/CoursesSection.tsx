@@ -77,7 +77,7 @@ export function CoursesSection({
           {/* Left: Headline + Index */}
           <div className="lg:col-span-5 space-y-8">
             <RevealHeadline
-              className="text-[clamp(2.6rem,5.4vw,5rem)] text-[#13213D]"
+              className="text-[clamp(2.6rem,5.4vw,5rem)] text-[#002655]"
               lines={[
                 { text: "Nine AI tracks," },
                 { text: "sent home" },
@@ -86,7 +86,7 @@ export function CoursesSection({
             />
 
             <RevealBlock delay={0.1}>
-              <p className="text-[16px] md:text-[18px] leading-[1.6] text-[#4A5672] max-w-[440px]">
+              <p className="text-[16px] md:text-[18px] leading-[1.6] text-[#4B5D78] max-w-[440px]">
                 Every track explores a core pillar of applied AI. Drag a card
                 to shuffle the stack, or tap it to read the syllabus on the
                 back.
@@ -94,7 +94,7 @@ export function CoursesSection({
             </RevealBlock>
 
             {/* Course Index */}
-            <div className="divide-y divide-[#13213D]/12 border-y border-[#13213D]/12">
+            <div className="divide-y divide-[#002655]/12 border-y border-[#002655]/12">
               {COURSES.map((course, idx) => {
                 const isActive = activeIndex === idx;
                 return (
@@ -102,7 +102,7 @@ export function CoursesSection({
                     key={course.id}
                     type="button"
                     onClick={() => bringToFront(idx)}
-                    className="w-full py-3.5 px-2 flex items-center justify-between text-left hover:bg-[#E9DFCC]/45 transition-colors cursor-pointer group"
+                    className="w-full py-3.5 px-2 flex items-center justify-between text-left hover:bg-[#DCEEE6]/45 transition-colors cursor-pointer group"
                   >
                     <div className="flex items-center gap-3.5">
                       <span className="relative w-3 h-3 flex items-center justify-center">
@@ -114,18 +114,18 @@ export function CoursesSection({
                               stiffness: 350,
                               damping: 30,
                             }}
-                            className="w-2.5 h-2.5 rounded-full bg-[#F4B63F]"
+                            className="w-2.5 h-2.5 rounded-full bg-[#F2B711]"
                           />
                         )}
                       </span>
-                      <span className="font-mono-data text-[13px] text-[#4A5672]">
+                      <span className="font-mono-data text-[13px] text-[#4B5D78]">
                         {course.number}
                       </span>
-                      <span className="font-display text-[20px] text-[#13213D]">
+                      <span className="font-display text-[20px] text-[#002655]">
                         {course.subtitle}
                       </span>
                     </div>
-                    <span className="font-mono-data text-[13px] text-[#4A5672]">
+                    <span className="font-mono-data text-[13px] text-[#4B5D78]">
                       {course.price === 0 ? "Free" : `from ${course.price} DZD`}
                     </span>
                   </button>
@@ -133,7 +133,7 @@ export function CoursesSection({
               })}
             </div>
 
-            <p className="text-[14px] text-[#4A5672]">
+            <p className="text-[14px] text-[#4B5D78]">
               Four more foundational AI labs—evals, fine-tuning, voice, and
               safety—some tracks are free.
             </p>
@@ -210,7 +210,7 @@ export function CoursesSection({
                       {/* FRONT */}
                       <div
                         style={{ backfaceVisibility: "hidden" }}
-                        className="paper-surface absolute inset-0 rounded-xl p-3 md:p-4 shadow-[0_20px_50px_rgba(19,33,61,0.16)] border border-[#13213D]/12 flex flex-col"
+                        className="paper-surface absolute inset-0 rounded-xl p-3 md:p-4 shadow-[0_20px_50px_rgba(0,38,85,0.16)] border border-[#002655]/12 flex flex-col"
                       >
                         <div className="relative flex-1 rounded-lg overflow-hidden">
                           <EditorialImage
@@ -227,13 +227,13 @@ export function CoursesSection({
                           />
 
                           {/* Yellow numbered disc */}
-                          <span className="absolute top-4 left-4 w-10 h-10 rounded-full bg-[#F4B63F] text-[#13213D] font-mono-data text-[13px] font-medium flex items-center justify-center shadow-sm">
+                          <span className="absolute top-4 left-4 w-10 h-10 rounded-full bg-[#F2B711] text-[#002655] font-mono-data text-[13px] font-medium flex items-center justify-center shadow-sm">
                             {course.number}
                           </span>
 
                           {/* Greetings from + Course Title */}
-                          <div className="absolute bottom-5 left-5 right-5 text-[#FFFAF0]">
-                            <p className="font-handwriting text-[26px] md:text-[30px] leading-none text-[#F4B63F]">
+                          <div className="absolute bottom-5 left-5 right-5 text-[#FFFFFF]">
+                            <p className="font-handwriting text-[26px] md:text-[30px] leading-none text-[#F2B711]">
                               Greetings from
                             </p>
                             <h3 className="font-display text-[clamp(2.8rem,5.4vw,5rem)] leading-[0.95] tracking-[-0.03em] mt-1">
@@ -249,19 +249,19 @@ export function CoursesSection({
                           backfaceVisibility: "hidden",
                           transform: "rotateY(180deg)",
                         }}
-                        className="paper-surface absolute inset-0 rounded-xl p-5 md:p-7 shadow-[0_20px_50px_rgba(19,33,61,0.16)] border border-[#13213D]/12 grid grid-cols-1 md:grid-cols-12 gap-5"
+                        className="paper-surface absolute inset-0 rounded-xl p-5 md:p-7 shadow-[0_20px_50px_rgba(0,38,85,0.16)] border border-[#002655]/12 grid grid-cols-1 md:grid-cols-12 gap-5"
                       >
                         {/* Left half: Mentor note */}
-                        <div className="md:col-span-6 flex flex-col justify-between md:border-r md:border-[#13213D]/12 md:pr-5">
+                        <div className="md:col-span-6 flex flex-col justify-between md:border-r md:border-[#002655]/12 md:pr-5">
                           <div>
-                            <p className="font-mono-data text-[12px] text-[#4A5672] mb-3">
+                            <p className="font-mono-data text-[12px] text-[#4B5D78] mb-3">
                               Track {course.number} · {course.subtitle}
                             </p>
-                            <p className="font-handwriting text-[23px] md:text-[26px] leading-[1.25] text-[#1E4AA0]">
+                            <p className="font-handwriting text-[23px] md:text-[26px] leading-[1.25] text-[#037A4E]">
                               {course.note}
                             </p>
                           </div>
-                          <p className="font-handwriting text-[24px] text-[#1E4AA0] mt-3">
+                          <p className="font-handwriting text-[24px] text-[#037A4E] mt-3">
                             {course.mentor} x
                           </p>
                         </div>
@@ -272,12 +272,12 @@ export function CoursesSection({
                             {/* Postmark */}
                             <div
                               aria-hidden="true"
-                              className="w-16 h-16 rounded-full border border-[#13213D]/30 flex flex-col items-center justify-center text-center -rotate-12 -mr-4 mt-1"
+                              className="w-16 h-16 rounded-full border border-[#002655]/30 flex flex-col items-center justify-center text-center -rotate-12 -mr-4 mt-1"
                             >
-                              <span className="font-mono-data text-[8px] text-[#4A5672]">
+                              <span className="font-mono-data text-[8px] text-[#4B5D78]">
                                 LUMEN
                               </span>
-                              <span className="font-mono-data text-[8px] text-[#4A5672]">
+                              <span className="font-mono-data text-[8px] text-[#4B5D78]">
                                 2027
                               </span>
                             </div>
@@ -288,25 +288,25 @@ export function CoursesSection({
                             />
                           </div>
 
-                          <div className="space-y-2 my-3 text-[13px] text-[#13213D]">
-                            <div className="border-b border-[#13213D]/15 pb-1 flex justify-between">
-                              <span className="text-[#4A5672]">Track</span>
+                          <div className="space-y-2 my-3 text-[13px] text-[#002655]">
+                            <div className="border-b border-[#002655]/15 pb-1 flex justify-between">
+                              <span className="text-[#4B5D78]">Track</span>
                               <span className="font-medium">
                                 {course.subtitle}
                               </span>
                             </div>
-                            <div className="border-b border-[#13213D]/15 pb-1 flex justify-between">
-                              <span className="text-[#4A5672]">Cohort</span>
+                            <div className="border-b border-[#002655]/15 pb-1 flex justify-between">
+                              <span className="text-[#4B5D78]">Cohort</span>
                               <span className="font-mono-data">
                                 {course.duration} · {course.seats}
                               </span>
                             </div>
-                            <div className="border-b border-[#13213D]/15 pb-1 flex justify-between">
-                              <span className="text-[#4A5672]">Format</span>
+                            <div className="border-b border-[#002655]/15 pb-1 flex justify-between">
+                              <span className="text-[#4B5D78]">Format</span>
                               <span>{course.format}</span>
                             </div>
-                            <div className="border-b border-[#13213D]/15 pb-1 flex justify-between">
-                              <span className="text-[#4A5672]">Tuition</span>
+                            <div className="border-b border-[#002655]/15 pb-1 flex justify-between">
+                              <span className="text-[#4B5D78]">Tuition</span>
                               <span className="font-mono-data font-medium">
                                 {course.price === 0 ? "Free" : `${course.price} DZD`}
                               </span>
@@ -319,7 +319,7 @@ export function CoursesSection({
                               e.stopPropagation();
                               onSelectCourseForEnrollment(course.subtitle);
                             }}
-                            className="link-sweep self-start font-medium text-[14px] text-[#1E4AA0] cursor-pointer"
+                            className="link-sweep self-start font-medium text-[14px] text-[#037A4E] cursor-pointer"
                           >
                             Enroll in this course →
                           </button>
@@ -337,7 +337,7 @@ export function CoursesSection({
                 type="button"
                 aria-label="Previous course postcard"
                 onClick={cyclePrev}
-                className="group w-11 h-11 rounded-full border border-[#13213D]/20 bg-[#F7F2E7] hover:bg-[#13213D] hover:text-[#F7F2E7] flex items-center justify-center transition-colors cursor-pointer"
+                className="group w-11 h-11 rounded-full border border-[#002655]/20 bg-[#F1F7F4] hover:bg-[#002655] hover:text-[#F1F7F4] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1" />
               </button>
@@ -345,7 +345,7 @@ export function CoursesSection({
               <button
                 type="button"
                 onClick={() => setFlipped((f) => !f)}
-                className="px-5 py-2.5 rounded-full border border-[#13213D]/20 bg-[#F7F2E7] hover:bg-[#13213D] hover:text-[#F7F2E7] text-[14px] font-medium transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-full border border-[#002655]/20 bg-[#F1F7F4] hover:bg-[#002655] hover:text-[#F1F7F4] text-[14px] font-medium transition-colors cursor-pointer"
               >
                 {flipped ? "View cover" : "Read the back"}
               </button>
@@ -354,7 +354,7 @@ export function CoursesSection({
                 type="button"
                 aria-label="Next course postcard"
                 onClick={cycleNext}
-                className="group w-11 h-11 rounded-full border border-[#13213D]/20 bg-[#F7F2E7] hover:bg-[#13213D] hover:text-[#F7F2E7] flex items-center justify-center transition-colors cursor-pointer"
+                className="group w-11 h-11 rounded-full border border-[#002655]/20 bg-[#F1F7F4] hover:bg-[#002655] hover:text-[#F1F7F4] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </button>

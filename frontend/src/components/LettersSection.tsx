@@ -20,14 +20,14 @@ export function LettersSection() {
       <div className="mx-auto max-w-[1360px] px-5 md:px-10">
         <div className="max-w-[620px] mb-14 md:mb-20 space-y-5">
           <RevealHeadline
-            className="text-[clamp(2.6rem,5.4vw,5rem)] text-[#13213D]"
+            className="text-[clamp(2.6rem,5.4vw,5rem)] text-[#002655]"
             lines={[
               { text: "Notes from" },
               { text: "AI builders", accent: true, italic: true },
             ]}
           />
           <RevealBlock delay={0.1}>
-            <p className="text-[16px] md:text-[18px] leading-[1.6] text-[#4A5672]">
+            <p className="text-[16px] md:text-[18px] leading-[1.6] text-[#4B5D78]">
               Graduates leave a postcard on the studio table after shipping
               their AI capstone. We pin our favorites beside the critique wall.
             </p>
@@ -66,11 +66,11 @@ export function LettersSection() {
                 delay: idx * 0.12,
                 ease: EXPO_EASE,
               }}
-              className="paper-surface rounded-xl p-6 md:p-7 border border-[#13213D]/12 shadow-[0_18px_45px_rgba(19,33,61,0.1)] flex flex-col justify-between min-h-[290px]"
+              className="paper-surface rounded-xl p-6 md:p-7 border border-[#002655]/12 shadow-[0_18px_45px_rgba(0,38,85,0.1)] flex flex-col justify-between min-h-[290px]"
             >
               <div className="flex items-start justify-between gap-4 mb-6">
-                <div className="w-16 h-16 rounded-full border border-[#13213D]/25 flex items-center justify-center text-center -rotate-6 px-2">
-                  <span className="font-mono-data text-[9px] leading-tight text-[#4A5672]">
+                <div className="w-16 h-16 rounded-full border border-[#002655]/25 flex items-center justify-center text-center -rotate-6 px-2">
+                  <span className="font-mono-data text-[9px] leading-tight text-[#4B5D78]">
                     {letter.postmark}
                   </span>
                 </div>
@@ -81,15 +81,15 @@ export function LettersSection() {
                 />
               </div>
 
-              <p className="font-handwriting text-[24px] md:text-[26px] leading-[1.28] text-[#1E4AA0] mb-6">
+              <p className="font-handwriting text-[24px] md:text-[26px] leading-[1.28] text-[#037A4E] mb-6">
                 {letter.quote}
               </p>
 
-              <div className="pt-3 border-t border-[#13213D]/12 flex items-center justify-between text-[13px]">
-                <span className="font-medium text-[#13213D]">
+              <div className="pt-3 border-t border-[#002655]/12 flex items-center justify-between text-[13px]">
+                <span className="font-medium text-[#002655]">
                   {letter.author}
                 </span>
-                <span className="font-mono-data text-[#4A5672]">
+                <span className="font-mono-data text-[#4B5D78]">
                   {letter.city}
                 </span>
               </div>

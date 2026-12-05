@@ -55,8 +55,8 @@ export const COURSES: CoursePostcard[] = [
     seats: "12 seats",
     format: "Live studio & evals lab",
     price: 260,
-    tint: "rgba(30, 74, 160, 0.36)",
-    stampColor: "#1E4AA0",
+    tint: "rgba(3, 122, 78, 0.36)",
+    stampColor: "#037A4E",
     initialRotate: -2.5,
     image:
       "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=80",
@@ -74,7 +74,7 @@ export const COURSES: CoursePostcard[] = [
     format: "Morning seminars & UI lab",
     price: 210,
     tint: "rgba(226, 104, 60, 0.34)",
-    stampColor: "#E2683C",
+    stampColor: "#E5533D",
     initialRotate: 3.5,
     image:
       "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=80",
@@ -92,7 +92,7 @@ export const COURSES: CoursePostcard[] = [
     format: "Live code & benchmark lab",
     price: 320,
     tint: "rgba(244, 182, 63, 0.34)",
-    stampColor: "#F4B63F",
+    stampColor: "#F2B711",
     initialRotate: -5,
     image:
       "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80",
@@ -109,8 +109,8 @@ export const COURSES: CoursePostcard[] = [
     seats: "12 seats",
     format: "Pair programming & review",
     price: 230,
-    tint: "rgba(19, 33, 61, 0.38)",
-    stampColor: "#13213D",
+    tint: "rgba(0, 38, 85, 0.38)",
+    stampColor: "#002655",
     initialRotate: 4.5,
     image:
       "https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1000&q=80",
@@ -128,7 +128,7 @@ export const COURSES: CoursePostcard[] = [
     format: "1-on-1 mentorship & demo day",
     price: 410,
     tint: "rgba(143, 176, 221, 0.4)",
-    stampColor: "#1E4AA0",
+    stampColor: "#037A4E",
     initialRotate: -1.5,
     image:
       "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80",
@@ -147,7 +147,7 @@ export const LEARNING_MOMENTS: LearningMoment[] = [
     description:
       "One distilled AI paper or architecture breakdown lands on your desk before the noise begins. Read with your coffee, discuss at nine.",
     bgColor: "#DFE7EE",
-    sunColor: "#F4B63F",
+    sunColor: "#F2B711",
     image:
       "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=900&q=80",
     alt: "Morning coffee beside an open hardcover book in soft daylight",
@@ -160,7 +160,7 @@ export const LEARNING_MOMENTS: LearningMoment[] = [
     description:
       "Small tables of ten builders inspect model outputs, failure modes, and prompt traces together with AI mentors.",
     bgColor: "#F2ECDB",
-    sunColor: "#F4B63F",
+    sunColor: "#F2B711",
     image:
       "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=900&q=80",
     alt: "Focused learner sketching notes at a bright sunlit desk",
@@ -199,7 +199,7 @@ export const LEARNING_MOMENTS: LearningMoment[] = [
     description:
       "An applied AI researcher or product builder shares what actually worked in production, followed by open Q&A at dusk.",
     bgColor: "#EFB898",
-    sunColor: "#E2683C",
+    sunColor: "#E5533D",
     image:
       "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80",
     alt: "Warm evening gathering and discussion in a cozy studio room",
@@ -214,7 +214,7 @@ export const ALUMNI_LETTERS: AlumniLetter[] = [
     author: "Clara & Jonas",
     city: "Hamburg",
     postmark: "HAMBURG · 14 JUL",
-    stampColor: "#1E4AA0",
+    stampColor: "#037A4E",
     stampLabel: "01",
     rotate: -4,
     offsetY: 0,
@@ -226,7 +226,7 @@ export const ALUMNI_LETTERS: AlumniLetter[] = [
     author: "Amara",
     city: "London",
     postmark: "LONDON · 22 AUG",
-    stampColor: "#F4B63F",
+    stampColor: "#F2B711",
     stampLabel: "02",
     rotate: 3,
     offsetY: 36,
@@ -238,7 +238,7 @@ export const ALUMNI_LETTERS: AlumniLetter[] = [
     author: "The Okafors",
     city: "Lagos",
     postmark: "LAGOS · 09 SEP",
-    stampColor: "#E2683C",
+    stampColor: "#E5533D",
     stampLabel: "03",
     rotate: -2,
     offsetY: 0,

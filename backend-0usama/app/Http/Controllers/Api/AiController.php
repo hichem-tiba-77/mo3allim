@@ -187,7 +187,7 @@ class AiController extends Controller
     {
         $p = $user?->learnerProfile;
         if (! $p) {
-            return ['language' => 'darija_latin'];
+            return ['language' => 'en'];
         }
 
         return [
@@ -196,7 +196,7 @@ class AiController extends Controller
             'knows' => $p->skills_have,
             'goal' => $p->learning_goals,
             'hours_per_week' => $p->weekly_hours,
-            'language' => 'darija_latin',
+            'language' => 'en',
         ];
     }
 

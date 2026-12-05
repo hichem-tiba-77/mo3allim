@@ -111,24 +111,24 @@ export function OnboardingModal() {
           role="dialog"
           aria-modal="true"
           aria-label="First-login IT & AI skills onboarding"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#13213D]/45 overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#002655]/45 overflow-y-auto"
         >
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.4, ease: EXPO_EASE }}
-            className="paper-surface w-full max-w-[620px] rounded-2xl border border-[#13213D]/15 shadow-[0_24px_60px_rgba(19,33,61,0.22)] p-6 md:p-8 text-[#13213D] my-8"
+            className="paper-surface w-full max-w-[620px] rounded-2xl border border-[#002655]/15 shadow-[0_24px_60px_rgba(0,38,85,0.22)] p-6 md:p-8 text-[#002655] my-8"
           >
             <div className="flex items-start justify-between gap-4 mb-5">
               <div>
-                <p className="font-handwriting text-[24px] text-[#1E4AA0] leading-none">
+                <p className="font-handwriting text-[24px] text-[#037A4E] leading-none">
                   First-time studio setup
                 </p>
                 <h2 className="font-display text-[30px] md:text-[34px] leading-tight mt-1">
                   Tell us your stack &amp; AI goals
                 </h2>
-                <p className="text-[14px] text-[#4A5672] mt-1">
+                <p className="text-[14px] text-[#4B5D78] mt-1">
                   We save this to tailor your IT &amp; AI course roadmap.
                 </p>
               </div>
@@ -136,7 +136,7 @@ export function OnboardingModal() {
                 <button
                   type="button"
                   onClick={closeOnboardingModal}
-                  className="px-3 py-1 rounded-full bg-[#E9DFCC] text-[13px] cursor-pointer"
+                  className="px-3 py-1 rounded-full bg-[#DCEEE6] text-[13px] cursor-pointer"
                 >
                   Close
                 </button>
@@ -144,7 +144,7 @@ export function OnboardingModal() {
             </div>
 
             {error && (
-              <div className="mb-4 p-3 rounded-xl bg-[#E2683C]/15 border border-[#E2683C]/40 text-[13px]">
+              <div className="mb-4 p-3 rounded-xl bg-[#E5533D]/15 border border-[#E5533D]/40 text-[13px]">
                 {error}
               </div>
             )}
@@ -170,8 +170,8 @@ export function OnboardingModal() {
                         }
                         className={`px-3 py-1.5 rounded-full text-[13px] border transition-colors cursor-pointer ${
                           active
-                            ? "bg-[#1E4AA0] text-[#F7F2E7] border-[#1E4AA0]"
-                            : "bg-[#F7F2E7] text-[#13213D] border-[#13213D]/15 hover:bg-[#E9DFCC]"
+                            ? "bg-[#037A4E] text-[#F1F7F4] border-[#037A4E]"
+                            : "bg-[#F1F7F4] text-[#002655] border-[#002655]/15 hover:bg-[#DCEEE6]"
                         }`}
                       >
                         {skill}
@@ -185,7 +185,7 @@ export function OnboardingModal() {
                     value={customSkill}
                     onChange={(e) => setCustomSkill(e.target.value)}
                     placeholder="Add another skill (e.g. Rust, GraphQL)"
-                    className="flex-1 rounded-xl border border-[#13213D]/20 bg-[#F7F2E7] px-3 py-2 text-[14px]"
+                    className="flex-1 rounded-xl border border-[#002655]/20 bg-[#F1F7F4] px-3 py-2 text-[14px]"
                   />
                   <button
                     type="button"
@@ -197,7 +197,7 @@ export function OnboardingModal() {
                         setSkillsHave
                       )
                     }
-                    className="px-4 py-2 rounded-xl bg-[#E9DFCC] hover:bg-[#F4B63F] text-[13px] font-medium cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#DCEEE6] hover:bg-[#F2B711] text-[13px] font-medium cursor-pointer"
                   >
                     Add
                   </button>
@@ -224,8 +224,8 @@ export function OnboardingModal() {
                         }
                         className={`px-3 py-1.5 rounded-full text-[13px] border transition-colors cursor-pointer ${
                           active
-                            ? "bg-[#F4B63F] text-[#13213D] border-[#13213D]/30 font-medium"
-                            : "bg-[#F7F2E7] text-[#13213D] border-[#13213D]/15 hover:bg-[#E9DFCC]"
+                            ? "bg-[#F2B711] text-[#002655] border-[#002655]/30 font-medium"
+                            : "bg-[#F1F7F4] text-[#002655] border-[#002655]/15 hover:bg-[#DCEEE6]"
                         }`}
                       >
                         {goal}
@@ -239,7 +239,7 @@ export function OnboardingModal() {
                     value={customGoal}
                     onChange={(e) => setCustomGoal(e.target.value)}
                     placeholder="Add another learning goal"
-                    className="flex-1 rounded-xl border border-[#13213D]/20 bg-[#F7F2E7] px-3 py-2 text-[14px]"
+                    className="flex-1 rounded-xl border border-[#002655]/20 bg-[#F1F7F4] px-3 py-2 text-[14px]"
                   />
                   <button
                     type="button"
@@ -251,7 +251,7 @@ export function OnboardingModal() {
                         setLearningGoals
                       )
                     }
-                    className="px-4 py-2 rounded-xl bg-[#E9DFCC] hover:bg-[#F4B63F] text-[13px] font-medium cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#DCEEE6] hover:bg-[#F2B711] text-[13px] font-medium cursor-pointer"
                   >
                     Add
                   </button>
@@ -261,7 +261,7 @@ export function OnboardingModal() {
               {/* Level & Role */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[13px] text-[#4A5672] mb-1">
+                  <label className="block text-[13px] text-[#4B5D78] mb-1">
                     Level
                   </label>
                   <select
@@ -271,7 +271,7 @@ export function OnboardingModal() {
                         e.target.value as "student" | "junior" | "mid" | "senior"
                       )
                     }
-                    className="w-full rounded-xl border border-[#13213D]/20 bg-[#F7F2E7] px-3 py-2 text-[14px]"
+                    className="w-full rounded-xl border border-[#002655]/20 bg-[#F1F7F4] px-3 py-2 text-[14px]"
                   >
                     <option value="student">IT Student</option>
                     <option value="junior">Junior Dev</option>
@@ -281,19 +281,19 @@ export function OnboardingModal() {
                 </div>
 
                 <div>
-                  <label className="block text-[13px] text-[#4A5672] mb-1">
+                  <label className="block text-[13px] text-[#4B5D78] mb-1">
                     Current role
                   </label>
                   <input
                     type="text"
                     value={currentRole}
                     onChange={(e) => setCurrentRole(e.target.value)}
-                    className="w-full rounded-xl border border-[#13213D]/20 bg-[#F7F2E7] px-3 py-2 text-[14px]"
+                    className="w-full rounded-xl border border-[#002655]/20 bg-[#F1F7F4] px-3 py-2 text-[14px]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[13px] text-[#4A5672] mb-1">
+                  <label className="block text-[13px] text-[#4B5D78] mb-1">
                     Hours / week
                   </label>
                   <input
@@ -304,7 +304,7 @@ export function OnboardingModal() {
                     onChange={(e) =>
                       setWeeklyHours(Math.max(1, Number(e.target.value)))
                     }
-                    className="w-full rounded-xl border border-[#13213D]/20 bg-[#F7F2E7] px-3 py-2 text-[14px] font-mono-data"
+                    className="w-full rounded-xl border border-[#002655]/20 bg-[#F1F7F4] px-3 py-2 text-[14px] font-mono-data"
                   />
                 </div>
               </div>
@@ -312,7 +312,7 @@ export function OnboardingModal() {
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full rounded-full bg-[#1E4AA0] hover:bg-[#13213D] text-[#F7F2E7] py-3 text-[15px] font-medium transition-colors cursor-pointer disabled:opacity-50"
+                className="w-full rounded-full bg-[#037A4E] hover:bg-[#002655] text-[#F1F7F4] py-3 text-[15px] font-medium transition-colors cursor-pointer disabled:opacity-50"
               >
                 {saving ? "Saving your roadmap..." : "Save skills & enter studio"}
               </button>

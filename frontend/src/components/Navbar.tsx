@@ -62,7 +62,7 @@ export function Navbar({ onOpenEnroll }: NavbarProps) {
         aria-label="Primary navigation"
         className={`mx-auto max-w-[1360px] flex items-center justify-between rounded-full px-4 md:px-6 py-2.5 transition-all duration-500 pointer-events-auto ${
           scrolled
-            ? "bg-[#F7F2E7] border border-[#13213D]/12 shadow-[0_8px_28px_rgba(19,33,61,0.08)]"
+            ? "bg-[#F1F7F4] border border-[#002655]/12 shadow-[0_8px_28px_rgba(0,38,85,0.08)]"
             : "bg-transparent border border-transparent"
         }`}
       >
@@ -82,27 +82,27 @@ export function Navbar({ onOpenEnroll }: NavbarProps) {
             animate={{ rotate: logoHovered || prefersReduced ? 0 : -8 }}
             transition={{ duration: 0.45, ease: EXPO_EASE }}
           >
-            <circle cx="14" cy="9" r="5" fill="#F4B63F" />
+            <circle cx="14" cy="9" r="5" fill="#F2B711" />
             <path
               d="M3 16.5C6.5 14.5 9.5 14.5 13 16.5C16.5 18.5 19.5 18.5 25 16.5"
-              stroke="#1E4AA0"
+              stroke="#037A4E"
               strokeWidth="1.8"
               strokeLinecap="round"
             />
             <path
               d="M5 20.5C8.5 18.5 11.5 18.5 15 20.5C18.5 22.5 21 22 24 20.5"
-              stroke="#8FB0DD"
+              stroke="#7FDDBE"
               strokeWidth="1.5"
               strokeLinecap="round"
             />
           </motion.svg>
-          <span className="font-display text-[19px] tracking-[-0.02em] text-[#13213D]">
+          <span className="font-display text-[19px] tracking-[-0.02em] text-[#002655]">
             Lumen &amp; Slate
           </span>
         </Link>
 
         {/* Center: Links */}
-        <div className="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#13213D]">
+        <div className="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#002655]">
           <Link href="/courses" className="link-sweep py-0.5">
             Courses
           </Link>
@@ -110,7 +110,7 @@ export function Navbar({ onOpenEnroll }: NavbarProps) {
             My Roadmap
           </Link>
           <Link href="/explain" className="link-sweep py-0.5">
-            Explain in Darija
+            Explain
           </Link>
           <Link href="/review" className="link-sweep py-0.5">
             Daily Review
@@ -126,7 +126,7 @@ export function Navbar({ onOpenEnroll }: NavbarProps) {
         {/* Right: Sun Arc Clock + Enroll Pill */}
         <div className="flex items-center gap-4">
           <div
-            className="hidden sm:flex items-center gap-2.5 text-[13px] text-[#13213D]"
+            className="hidden sm:flex items-center gap-2.5 text-[13px] text-[#002655]"
             aria-label={`Studio time ${timeFormatted}, ${timeLabel}`}
           >
             <svg
@@ -138,7 +138,7 @@ export function Navbar({ onOpenEnroll }: NavbarProps) {
             >
               <path
                 d="M4 15 A 12 10 0 0 1 28 15"
-                stroke="#13213D"
+                stroke="#002655"
                 strokeOpacity="0.3"
                 strokeWidth="1.2"
                 strokeDasharray="2 2.5"
@@ -147,13 +147,13 @@ export function Navbar({ onOpenEnroll }: NavbarProps) {
                 cx={dotX}
                 cy={dotY}
                 r="3"
-                fill={isCoralDot ? "#E2683C" : "#F4B63F"}
+                fill={isCoralDot ? "#E5533D" : "#F2B711"}
               />
             </svg>
             <span className="font-mono-data text-[13px] font-medium tabular-nums">
               {timeFormatted}
             </span>
-            <span className="text-[#4A5672] text-[13px] hidden lg:inline">
+            <span className="text-[#4B5D78] text-[13px] hidden lg:inline">
               {timeLabel}
             </span>
           </div>
@@ -163,7 +163,7 @@ export function Navbar({ onOpenEnroll }: NavbarProps) {
               href={
                 user.role === "teacher" ? "/studio/teacher" : "/studio/student"
               }
-              className="rounded-full border border-[#13213D]/20 bg-[#F7F2E7] hover:bg-[#E9DFCC] text-[#13213D] px-3.5 py-2 text-[13px] md:text-[14px] font-medium transition-colors"
+              className="rounded-full border border-[#002655]/20 bg-[#F1F7F4] hover:bg-[#DCEEE6] text-[#002655] px-3.5 py-2 text-[13px] md:text-[14px] font-medium transition-colors"
             >
               My Studio
             </Link>
@@ -171,7 +171,7 @@ export function Navbar({ onOpenEnroll }: NavbarProps) {
             <button
               type="button"
               onClick={openAuthModal}
-              className="rounded-full border border-[#13213D]/20 bg-[#F7F2E7] hover:bg-[#E9DFCC] text-[#13213D] px-3.5 py-2 text-[13px] md:text-[14px] font-medium cursor-pointer transition-colors"
+              className="rounded-full border border-[#002655]/20 bg-[#F1F7F4] hover:bg-[#DCEEE6] text-[#002655] px-3.5 py-2 text-[13px] md:text-[14px] font-medium cursor-pointer transition-colors"
             >
               Sign in
             </button>
@@ -182,11 +182,11 @@ export function Navbar({ onOpenEnroll }: NavbarProps) {
             onClick={onOpenEnroll}
             onMouseEnter={() => setCtaHovered(true)}
             onMouseLeave={() => setCtaHovered(false)}
-            className="relative overflow-hidden rounded-full bg-[#1E4AA0] text-[#F7F2E7] px-4 py-2 text-[14px] font-medium cursor-pointer transition-colors"
+            className="relative overflow-hidden rounded-full bg-[#037A4E] text-[#F1F7F4] px-4 py-2 text-[14px] font-medium cursor-pointer transition-colors"
           >
             <motion.span
               aria-hidden="true"
-              className="absolute inset-0 bg-[#13213D]"
+              className="absolute inset-0 bg-[#002655]"
               initial={{ y: "102%" }}
               animate={{ y: ctaHovered ? "0%" : "102%" }}
               transition={{ duration: 0.4, ease: EXPO_EASE }}

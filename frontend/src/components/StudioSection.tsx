@@ -28,7 +28,7 @@ function BrushHighlight({
     <span ref={ref} className="relative inline-block">
       <motion.span
         aria-hidden="true"
-        className="absolute left-[-0.04em] right-[-0.04em] bottom-[0.06em] h-[0.42em] bg-[#F4B63F]/80 -z-10 rounded-sm origin-left"
+        className="absolute left-[-0.04em] right-[-0.04em] bottom-[0.06em] h-[0.42em] bg-[#F2B711]/80 -z-10 rounded-sm origin-left"
         initial={prefersReduced ? { scaleX: 1 } : { scaleX: 0 }}
         animate={isInView || prefersReduced ? { scaleX: 1 } : { scaleX: 0 }}
         transition={{ duration: 0.85, delay, ease: EXPO_EASE }}
@@ -58,9 +58,9 @@ function AzulejoTile({
   const col = index % 4;
   const diagonalDelay = (row + col) * 0.06;
 
-  const primary = glazed ? "#E2683C" : "#1E4AA0";
-  const secondary = glazed ? "#F4B63F" : "#8FB0DD";
-  const bg = glazed ? "#FFF4DF" : "#FFFAF0";
+  const primary = glazed ? "#E5533D" : "#037A4E";
+  const secondary = glazed ? "#F2B711" : "#7FDDBE";
+  const bg = glazed ? "#FFF4DF" : "#FFFFFF";
 
   return (
     <motion.button
@@ -79,7 +79,7 @@ function AzulejoTile({
           : { scale: 0.6, opacity: 0 }
       }
       transition={{ duration: 0.6, delay: diagonalDelay, ease: EXPO_EASE }}
-      className="aspect-square w-full rounded-[6px] overflow-hidden border border-[#13213D]/10 cursor-pointer shadow-[0_2px_8px_rgba(19,33,61,0.05)] focus-visible:z-10"
+      className="aspect-square w-full rounded-[6px] overflow-hidden border border-[#002655]/10 cursor-pointer shadow-[0_2px_8px_rgba(0,38,85,0.05)] focus-visible:z-10"
       style={{ backgroundColor: bg }}
     >
       <motion.svg
@@ -141,7 +141,7 @@ export function StudioSection() {
           {/* Left: Editorial statement + paragraphs + 3 facts */}
           <div className="lg:col-span-6 space-y-8">
             <RevealBlock>
-              <h2 className="font-display text-[clamp(1.9rem,3.3vw,3.15rem)] leading-[1.12] tracking-[-0.025em] text-[#13213D]">
+              <h2 className="font-display text-[clamp(1.9rem,3.3vw,3.15rem)] leading-[1.12] tracking-[-0.025em] text-[#002655]">
                 An independent AI school built for deep mastery,{" "}
                 <BrushHighlight delay={0.1}>
                   taught live with real models
@@ -153,7 +153,7 @@ export function StudioSection() {
 
             <RevealBlock
               delay={0.12}
-              className="space-y-4 text-[16px] md:text-[18px] leading-[1.65] text-[#4A5672] max-w-[540px]"
+              className="space-y-4 text-[16px] md:text-[18px] leading-[1.65] text-[#4B5D78] max-w-[540px]"
             >
               <p>
                 Elena and Tomás founded Lumen &amp; Slate to replace shallow AI
@@ -170,14 +170,14 @@ export function StudioSection() {
 
             <RevealBlock
               delay={0.2}
-              className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-[#13213D]/12"
+              className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-[#002655]/12"
             >
               {STUDIO_FACTS.map((fact) => (
                 <div key={fact.value}>
-                  <p className="font-display text-[44px] leading-none text-[#1E4AA0] mb-2">
+                  <p className="font-display text-[44px] leading-none text-[#037A4E] mb-2">
                     {fact.value}
                   </p>
-                  <p className="text-[14px] leading-[1.45] text-[#4A5672]">
+                  <p className="text-[14px] leading-[1.45] text-[#4B5D78]">
                     {fact.caption}
                   </p>
                 </div>
@@ -187,7 +187,7 @@ export function StudioSection() {
 
           {/* Right: Interactive 4x4 Azulejo Tile Wall */}
           <div className="lg:col-span-5 lg:col-start-8">
-            <div className="grid grid-cols-4 gap-2 sm:gap-2.5 p-3 sm:p-4 rounded-2xl bg-[#F7F2E7] border border-[#13213D]/10 shadow-[0_14px_40px_rgba(19,33,61,0.06)]">
+            <div className="grid grid-cols-4 gap-2 sm:gap-2.5 p-3 sm:p-4 rounded-2xl bg-[#F1F7F4] border border-[#002655]/10 shadow-[0_14px_40px_rgba(0,38,85,0.06)]">
               {rotations.map((rot, idx) => (
                 <AzulejoTile
                   key={idx}
@@ -199,12 +199,12 @@ export function StudioSection() {
                 />
               ))}
             </div>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[13px] text-[#4A5672]">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[13px] text-[#4B5D78]">
               <span>Hover to turn a tile, click to glaze it yellow.</span>
               <button
                 type="button"
                 onClick={resetWall}
-                className="link-sweep font-medium text-[#1E4AA0] cursor-pointer"
+                className="link-sweep font-medium text-[#037A4E] cursor-pointer"
               >
                 Reset wall
               </button>

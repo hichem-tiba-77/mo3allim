@@ -29,7 +29,7 @@ export function RoleGuard({ allowedRole, children }: RoleGuardProps) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F4F0E6] flex items-center justify-center text-[#13213D] font-mono-data text-[14px]">
+      <div className="min-h-screen bg-[#F7FAF9] flex items-center justify-center text-[#002655] font-mono-data text-[14px]">
         Verifying studio session...
       </div>
     );
@@ -37,14 +37,14 @@ export function RoleGuard({ allowedRole, children }: RoleGuardProps) {
 
   if (!user || user.role !== allowedRole) {
     return (
-      <div className="min-h-screen bg-[#F4F0E6] flex flex-col items-center justify-center p-6 text-center text-[#13213D]">
-        <p className="font-mono-data text-[13px] text-[#E2683C] mb-2">
+      <div className="min-h-screen bg-[#F7FAF9] flex flex-col items-center justify-center p-6 text-center text-[#002655]">
+        <p className="font-mono-data text-[13px] text-[#E5533D] mb-2">
           403 · Restricted Studio Route
         </p>
         <h1 className="font-display text-[32px] mb-2">
           Redirecting to your workspace...
         </h1>
-        <p className="text-[15px] text-[#4A5672]">
+        <p className="text-[15px] text-[#4B5D78]">
           This route is reserved for {allowedRole === "teacher" ? "teachers" : "IT students & devs"}.
         </p>
       </div>

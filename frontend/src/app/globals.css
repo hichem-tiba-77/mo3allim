@@ -3,36 +3,36 @@
 @import "shadcn/tailwind.css";
 
 :root {
-  --limewash: #F7F2E7;
-  --linen: #E9DFCC;
-  --azulejo: #1E4AA0;
-  --azulejo-soft: #8FB0DD;
-  --ink: #13213D;
-  --ink-soft: #4A5672;
-  --sun: #F4B63F;
-  --coral: #E2683C;
-  --night: #0D1C3B;
-  --night-deep: #0A1630;
-  --paper: #FFFAF0;
-  --dawn-veil: #C9D4E4;
+  --limewash: #F1F7F4;
+  --linen: #DCEEE6;
+  --azulejo: #037A4E;
+  --azulejo-soft: #7FDDBE;
+  --ink: #002655;
+  --ink-soft: #4B5D78;
+  --sun: #F2B711;
+  --coral: #E5533D;
+  --night: #001A3D;
+  --night-deep: #00132E;
+  --paper: #FFFFFF;
+  --dawn-veil: #CFE3DA;
 
-  --background: #F4F0E6;
-  --foreground: #13213D;
-  --card: #F7F2E7;
-  --card-foreground: #13213D;
-  --popover: #FFFAF0;
-  --popover-foreground: #13213D;
-  --primary: #1E4AA0;
-  --primary-foreground: #F7F2E7;
-  --secondary: #E9DFCC;
-  --secondary-foreground: #13213D;
-  --muted: #E9DFCC;
-  --muted-foreground: #4A5672;
-  --accent: #F4B63F;
-  --accent-foreground: #13213D;
-  --border: rgba(19, 33, 61, 0.14);
-  --input: rgba(19, 33, 61, 0.18);
-  --ring: #1E4AA0;
+  --background: #F7FAF9;
+  --foreground: #002655;
+  --card: #F1F7F4;
+  --card-foreground: #002655;
+  --popover: #FFFFFF;
+  --popover-foreground: #002655;
+  --primary: #037A4E;
+  --primary-foreground: #F1F7F4;
+  --secondary: #DCEEE6;
+  --secondary-foreground: #002655;
+  --muted: #DCEEE6;
+  --muted-foreground: #4B5D78;
+  --accent: #F2B711;
+  --accent-foreground: #002655;
+  --border: rgba(0, 38, 85, 0.14);
+  --input: rgba(0, 38, 85, 0.18);
+  --ring: #037A4E;
   --radius: 0.75rem;
 }
 
@@ -82,7 +82,7 @@
 /* Paper grain texture */
 .paper-surface {
   background-color: var(--paper);
-  background-image: radial-gradient(rgba(19, 33, 61, 0.05) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(0, 38, 85, 0.05) 1px, transparent 1px);
   background-size: 5px 5px;
 }
 
@@ -110,7 +110,7 @@
   position: absolute;
   inset: 0;
   background: inherit;
-  border: 2px dotted rgba(255, 250, 240, 0.85);
+  border: 2px dotted rgba(255, 255, 255, 0.85);
   pointer-events: none;
 }
 

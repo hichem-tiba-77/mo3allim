@@ -42,20 +42,20 @@ export function DaySlowlySection() {
         <motion.div
           animate={{ backgroundColor: active.bgColor }}
           transition={{ duration: 1.1, ease: EXPO_EASE }}
-          className="rounded-[28px] p-6 sm:p-10 md:p-14 border border-[#13213D]/10 shadow-[0_20px_60px_rgba(19,33,61,0.06)]"
+          className="rounded-[28px] p-6 sm:p-10 md:p-14 border border-[#002655]/10 shadow-[0_20px_60px_rgba(0,38,85,0.06)]"
         >
           {/* Header + Sun Trajectory */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-6 space-y-5">
               <RevealHeadline
-                className="text-[clamp(2.6rem,5.4vw,5rem)] text-[#13213D]"
+                className="text-[clamp(2.6rem,5.4vw,5rem)] text-[#002655]"
                 lines={[
                   { text: "Learn AI," },
                   { text: "slowly", accent: true, italic: true },
                 ]}
               />
               <RevealBlock delay={0.1}>
-                <p className="text-[16px] md:text-[18px] leading-[1.6] text-[#4A5672] max-w-[460px]">
+                <p className="text-[16px] md:text-[18px] leading-[1.6] text-[#4B5D78] max-w-[460px]">
                   Nothing here is rushed into a weekend hype cycle. This is how
                   a Tuesday in our AI studio cohort unfolds from dawn to dusk.
                 </p>
@@ -77,7 +77,7 @@ export function DaySlowlySection() {
                     y1="150"
                     x2="580"
                     y2="150"
-                    stroke="#1E4AA0"
+                    stroke="#037A4E"
                     strokeWidth="1.5"
                     strokeOpacity="0.45"
                   />
@@ -86,7 +86,7 @@ export function DaySlowlySection() {
                   <path
                     d={arcPath}
                     fill="none"
-                    stroke="#1E4AA0"
+                    stroke="#037A4E"
                     strokeOpacity="0.35"
                     strokeWidth="1.5"
                     strokeDasharray="5 6"
@@ -96,7 +96,7 @@ export function DaySlowlySection() {
                   <motion.path
                     d={arcPath}
                     fill="none"
-                    stroke="#1E4AA0"
+                    stroke="#037A4E"
                     strokeWidth="2"
                     pathLength={1}
                     initial={{ pathLength: ratio }}
@@ -114,7 +114,7 @@ export function DaySlowlySection() {
                         x={tx}
                         y="170"
                         textAnchor="middle"
-                        className="font-mono-data text-[11px] fill-[#4A5672]"
+                        className="font-mono-data text-[11px] fill-[#4B5D78]"
                       >
                         {h.toString().padStart(2, "0")}:00
                       </text>
@@ -142,7 +142,7 @@ export function DaySlowlySection() {
                       x="0"
                       y="-38"
                       textAnchor="middle"
-                      className="font-mono-data text-[13px] font-medium fill-[#13213D]"
+                      className="font-mono-data text-[13px] font-medium fill-[#002655]"
                     >
                       {active.time}
                     </text>
@@ -154,7 +154,7 @@ export function DaySlowlySection() {
 
           {/* 5 Moments + Sticky Desktop Photo */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-6 divide-y divide-[#13213D]/12 border-y border-[#13213D]/12">
+            <div className="lg:col-span-6 divide-y divide-[#002655]/12 border-y border-[#002655]/12">
               {LEARNING_MOMENTS.map((moment, idx) => {
                 const isActive = idx === activeIdx;
                 return (
@@ -167,7 +167,7 @@ export function DaySlowlySection() {
                       onFocus={() => setActiveIdx(idx)}
                       className="w-full text-left flex items-baseline gap-5 cursor-pointer group"
                     >
-                      <span className="font-mono-data text-[14px] text-[#1E4AA0] shrink-0">
+                      <span className="font-mono-data text-[14px] text-[#037A4E] shrink-0">
                         {moment.time}
                       </span>
                       <motion.span
@@ -176,7 +176,7 @@ export function DaySlowlySection() {
                           opacity: isActive ? 1 : 0.45,
                         }}
                         transition={{ duration: 0.4, ease: EXPO_EASE }}
-                        className="font-display text-[24px] md:text-[28px] text-[#13213D]"
+                        className="font-display text-[24px] md:text-[28px] text-[#002655]"
                       >
                         {moment.title}
                       </motion.span>
@@ -191,7 +191,7 @@ export function DaySlowlySection() {
                           transition={{ duration: 0.4, ease: EXPO_EASE }}
                           className="overflow-hidden"
                         >
-                          <p className="pt-3 pl-[62px] text-[15px] md:text-[16px] leading-[1.6] text-[#4A5672] max-w-[460px]">
+                          <p className="pt-3 pl-[62px] text-[15px] md:text-[16px] leading-[1.6] text-[#4B5D78] max-w-[460px]">
                             {moment.description}
                           </p>
                         </motion.div>
@@ -204,7 +204,7 @@ export function DaySlowlySection() {
 
             {/* Desktop Sticky Photo with radial sunlight clip reveal */}
             <div className="hidden lg:block lg:col-span-5 lg:col-start-8 sticky top-28">
-              <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-[#E9DFCC] shadow-[0_18px_48px_rgba(19,33,61,0.12)]">
+              <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-[#DCEEE6] shadow-[0_18px_48px_rgba(0,38,85,0.12)]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={active.id}

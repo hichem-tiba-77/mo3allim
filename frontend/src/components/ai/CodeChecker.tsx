@@ -12,7 +12,7 @@ export function CodeChecker({ courseId, exercise }: { courseId: number; exercise
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (!exercise) return <p className="text-[14px] text-[#4A5672]">Ma kayen hta exercice f had le cours.</p>;
+  if (!exercise) return <p className="text-[14px] text-[#4B5D78]">No exercise for this course yet.</p>;
 
   const check = async () => {
     const next = attempt + 1;
@@ -30,8 +30,8 @@ export function CodeChecker({ courseId, exercise }: { courseId: number; exercise
 
   return (
     <div>
-      <div className="rounded-xl bg-[#F7F2E7] border border-[#13213D]/10 p-3 text-[14px]" dir="auto">
-        <p className="font-mono-data text-[11px] text-[#1E4AA0] mb-1">EXERCICE</p>
+      <div className="rounded-xl bg-[#F1F7F4] border border-[#002655]/10 p-3 text-[14px]" dir="auto">
+        <p className="font-mono-data text-[11px] text-[#037A4E] mb-1">EXERCISE</p>
         {exercise}
       </div>
       <textarea
@@ -40,26 +40,26 @@ export function CodeChecker({ courseId, exercise }: { courseId: number; exercise
         onChange={(e) => setCode(e.target.value)}
         rows={8}
         placeholder="Paste your code / command here..."
-        className="mt-3 w-full rounded-xl border border-[#13213D]/20 bg-[#0D1C3B] text-[#F7F2E7] font-mono-data text-[13px] p-3 outline-none"
+        className="mt-3 w-full rounded-xl border border-[#002655]/20 bg-[#001A3D] text-[#F1F7F4] font-mono-data text-[13px] p-3 outline-none"
       />
       <button
         type="button"
         onClick={check}
         disabled={!code.trim() || loading}
-        className="mt-2 px-4 py-2 rounded-full bg-[#13213D] text-[#F7F2E7] text-[13px] disabled:opacity-40 cursor-pointer hover:bg-[#1E4AA0]"
+        className="mt-2 px-4 py-2 rounded-full bg-[#002655] text-[#F1F7F4] text-[13px] disabled:opacity-40 cursor-pointer hover:bg-[#037A4E]"
       >
-        {loading ? "Ostad ychouf el code..." : "Check my code"}
+        {loading ? "Reviewing your code..." : "Check my code"}
       </button>
       {error && <p className="mt-2 text-[13px] text-[#B4441E]">⚠️ {error}</p>}
       {grade && (
         <div
           className={`mt-3 rounded-lg p-3 text-[14px] border ${
-            grade.correct ? "bg-[#2E8B57]/10 border-[#2E8B57]/40" : "bg-[#F4B63F]/15 border-[#F4B63F]/60"
+            grade.correct ? "bg-[#03925D]/10 border-[#03925D]/40" : "bg-[#F2B711]/15 border-[#F2B711]/60"
           }`}
         >
-          <p className="font-medium">{grade.correct ? "✅ Code s7i7!" : `❌ Mazal (attempt ${attempt})`}</p>
+          <p className="font-medium">{grade.correct ? "✅ Your code works!" : `❌ Not quite (attempt ${attempt})`}</p>
           <AiText text={grade.feedback} className="mt-1" />
-          {grade.hint && <AiText text={`💡 ${grade.hint}`} className="mt-2 text-[#4A5672]" />}
+          {grade.hint && <AiText text={`💡 ${grade.hint}`} className="mt-2 text-[#4B5D78]" />}
           {grade.correct_answer_revealed && grade.correct_answer && (
             <AiText text={"✔️ Solution:\n```\n" + grade.correct_answer + "\n```"} className="mt-2" />
           )}
