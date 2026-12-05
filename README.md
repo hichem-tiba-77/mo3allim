@@ -52,3 +52,17 @@ Prompts: `backend-0usama/app/AI/Prompts.php`. Test all AI routes: `bash scripts/
 6. Rewind the video twice (or click **😕 Rani ma fhamtch hna**) → Ostad pops up with an explanation.
 7. **Daily Review** → your weak points from steps 3 and 5 → 5-minute quiz on them.
 8. Login `teacher@demo.dz` → Studio → Generate QCM → Save → "Where students get stuck" shows step 2's question.
+
+## AI engine (LLM optimization)
+Every request: **cache → smart router → RAG context → adaptive prompt → Gemini → token log**.
+
+| Feature | Where | Code |
+|---|---|---|
+| Smart LLM router (lite model for simple tasks, escalation to the full model on failure) | tag under each AI answer (`⚡ lite` / `🧠 full` / `💾 cached`) | `app/AI/Router.php` |
+| Answer cache (same first question on the same lesson = 0 tokens) | `💾 cached · 0 tokens` | `ai_cache` table, `AiController::chat` |
+| RAG + context control (TF-IDF over lesson chunks, top 3 sent; history capped to 6 turns) | `📍 lesson` chips, click to jump to that lesson | `app/AI/Retriever.php`, `GeminiService` |
+| Token & cost dashboard (savings vs. always-big-model, DZD per student per month) | `/ai-usage` ("AI Engine" in the navbar) | `ai_usage` table, `GET /api/ai/usage` |
+| Adaptive teaching (mastery per concept/lesson; beginner/advanced mode; strategy switch on "I still don't understand") | 🎯 mastery map on the course page, `🎯` tags on answers | `app/AI/Mastery.php`, `GET /api/ai/mastery` |
+
+Demo: on Docker › Volumes ask "what is a volume?" (lite), ask it again (cached, 0 tokens), ask a long "why ... difference ..." question (full model, sources), then "I still don't understand" (strategy switch). Open **AI Engine** to show the savings.
+Prices per 1M tokens live in `backend-0usama/config/services.php` (`gemini.prices`): check Google's pricing page before quoting them.
