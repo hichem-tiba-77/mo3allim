@@ -1,0 +1,11 @@
+# Secrets and local data (also covered by each app's own .gitignore)
+.env
+.env.local
+*.sqlite
+node_modules/
+vendor/
+.next/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
