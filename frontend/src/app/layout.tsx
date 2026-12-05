@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit, Figtree, Caveat, DM_Mono } from "next/font/google";
+import { Outfit, Figtree, Caveat, DM_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
 
@@ -8,6 +8,14 @@ const outfit = Outfit({
   weight: ["500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-display",
+  display: "swap",
+});
+
+// Arabic font for Darija (AI tutor, Teach-back): clean, modern, very readable on screens.
+const plexArabic = IBM_Plex_Sans_Arabic({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["arabic"],
+  variable: "--font-arabic",
   display: "swap",
 });
 
@@ -46,7 +54,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${figtree.variable} ${caveat.variable} ${dmMono.variable} h-full antialiased scroll-smooth`}
+      className={`${outfit.variable} ${plexArabic.variable} ${figtree.variable} ${caveat.variable} ${dmMono.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-[#F7FAF9] text-[#002655] selection:bg-[#F2B711] selection:text-[#002655]">
         <Providers>{children}</Providers>

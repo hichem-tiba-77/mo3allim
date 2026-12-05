@@ -17,10 +17,10 @@ interface Props {
 }
 
 export const AI_TABS = [
-  { id: "tutor", label: "🤖 Tutor" },
-  { id: "teach", label: "🎓 Teach it back" },
-  { id: "quiz", label: "📝 Quiz" },
-  { id: "code", label: "💻 Exercise" },
+  { id: "tutor", label: "Tutor" },
+  { id: "teach", label: "Teach it back" },
+  { id: "quiz", label: "Quiz" },
+  { id: "code", label: "Exercise" },
 ] as const;
 export type AiTab = (typeof AI_TABS)[number]["id"];
 
@@ -57,8 +57,8 @@ export function CourseAiPanel({ courseId, videoId, lessonTitle, exercise, tab: c
             extra={{ course_id: courseId, video_id: videoId }}
             resetKey={videoId}
             className="h-[460px]"
-            greeting="Hi! I'm your AI tutor for this lesson. Stuck on something? Ask me in English, French or Darija."
-            suggestions={["Explain this lesson simply", "Give me a concrete example", "What is a volume and why do we use it?"]}
+            greeting="سلام! أنا الـ tutor تاعك في هاد الدرس. كاين حاجة ما فهمتهاش؟ سقسيني بالدارجة ولا بالفرنسية، نفهمك بالدارجة."
+            suggestions={["فهمني هاد الدرس بالساهل", "عطيني مثال ملموس", "واش هي أهم حاجة في هاد الدرس؟"]}
           />
         </>
       )}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { Check } from "lucide-react";
 import { ai, QuizQuestion, StuckStats } from "@/lib/ai";
 import { ApiCourse } from "@/lib/api";
 
@@ -28,7 +29,7 @@ export function TeacherAiPanel({ courses }: { courses: ApiCourse[] }) {
     try {
       setDraft(await ai.generateQuiz(courseId, 4));
     } catch (e) {
-      setMsg("⚠️ " + (e as Error).message);
+      setMsg((e as Error).message);
     } finally {
       setLoading(false);
     }
@@ -38,10 +39,10 @@ export function TeacherAiPanel({ courses }: { courses: ApiCourse[] }) {
     if (courseId === "" || draft.length === 0) return;
     try {
       await ai.saveQuiz(courseId, draft);
-      setMsg(`✅ ${draft.length} questions saved. Students see them in the Quiz tab.`);
+      setMsg(`${draft.length} questions saved. Students see them in the Quiz tab.`);
       setDraft([]);
     } catch (e) {
-      setMsg("⚠️ " + (e as Error).message);
+      setMsg((e as Error).message);
     }
   };
 
@@ -68,7 +69,7 @@ export function TeacherAiPanel({ courses }: { courses: ApiCourse[] }) {
             disabled={loading || courseId === ""}
             className="px-4 py-2 rounded-full bg-[#037A4E] text-[#F1F7F4] text-[14px] disabled:opacity-40 cursor-pointer hover:bg-[#002655]"
           >
-            {loading ? "Generating..." : "✨ Generate"}
+            {loading ? "Generating..." : "Generate"}
           </button>
         </div>
         {msg && <p className="mt-3 text-[14px]">{msg}</p>}
@@ -81,14 +82,15 @@ export function TeacherAiPanel({ courses }: { courses: ApiCourse[] }) {
                 </p>
                 <ul className="mt-1 space-y-0.5">
                   {q.options.map((o, oi) => (
-                    <li key={oi} dir="auto" className={oi === q.correct_index ? "text-[#03925D] font-medium" : ""}>
-                      {oi === q.correct_index ? "✔" : "·"} {o}
+                    <li key={oi} dir="auto" className={`flex items-center gap-1.5 ${oi === q.correct_index ? "text-[#03925D] font-medium" : ""}`}>
+                      {oi === q.correct_index ? <Check size={14} className="shrink-0" /> : <span className="w-3.5 text-center">·</span>}
+                      <span>{o}</span>
                     </li>
                   ))}
                 </ul>
                 {q.explanation && (
                   <p dir="auto" className="mt-1 text-[13px] text-[#4B5D78]">
-                    💡 {q.explanation}
+                    Explanation: {q.explanation}
                   </p>
                 )}
               </div>
@@ -108,7 +110,7 @@ export function TeacherAiPanel({ courses }: { courses: ApiCourse[] }) {
         <div className="flex items-center justify-between">
           <h2 className="font-display text-[26px]">Where students get stuck</h2>
           <button type="button" onClick={loadStats} className="text-[13px] text-[#037A4E] cursor-pointer">
-            ↻ Refresh
+            Refresh
           </button>
         </div>
         <p className="text-[14px] text-[#4B5D78] mt-1">Questions asked to the AI tutor, per lesson.</p>

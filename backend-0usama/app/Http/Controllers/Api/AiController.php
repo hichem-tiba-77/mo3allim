@@ -225,7 +225,7 @@ class AiController extends Controller
                 'user_id' => $user->id,
                 'course_id' => $v['course_id'],
                 'section_title' => $context['section_title'] ?? null,
-                'question' => '🔁 Auto-detected: '.($context['signal'] ?? 'stuck').' around '.($context['at'] ?? '?'),
+                'question' => 'Auto-detected: '.($context['signal'] ?? 'stuck').' around '.($context['at'] ?? '?'),
             ]);
         }
         if ($mode === 'quiz') {
@@ -355,7 +355,7 @@ class AiController extends Controller
     {
         $p = $user?->learnerProfile;
         if (! $p) {
-            return ['language' => 'en'];
+            return ['language' => 'darija_arabic'];
         }
 
         return [
@@ -364,7 +364,7 @@ class AiController extends Controller
             'knows' => $p->skills_have,
             'goal' => $p->learning_goals,
             'hours_per_week' => $p->weekly_hours,
-            'language' => 'en',
+            'language' => 'darija_arabic',
         ];
     }
 

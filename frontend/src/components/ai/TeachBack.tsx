@@ -25,7 +25,7 @@ export function TeachBack({
   const [round, setRound] = useState(0);
 
   const studentTurns = history.filter((t) => t.role === "user").length;
-  const opener = `Hey! I'm Sami, a first-year student and I know nothing about "${lessonTitle ?? "this lesson"}" 😅. Can you explain it to me? What is it for?`;
+  const opener = `سلام! أنا سامي، طالب في L1 وما نعرف والو على "${(lessonTitle ?? "هاد الدرس").replace(/^\d+\s*·\s*/, "")}". تقدر تفهمني؟ واش هي الفايدة تاعو؟`;
 
   const evaluate = async () => {
     if (!videoId) return;
@@ -64,24 +64,24 @@ export function TeachBack({
         </div>
 
         {result.understood.length > 0 && (
-          <Block title="✅ You explained well" items={result.understood.map((u) => ({ t: u }))} />
+          <Block title="شرحت مليح" items={result.understood.map((u) => ({ t: u }))} />
         )}
         {result.gaps.length > 0 && (
-          <Block title="🕳️ You did not explain..." items={result.gaps.map((g) => ({ t: g.concept, d: g.why }))} />
+          <Block title="ما شرحتش..." items={result.gaps.map((g) => ({ t: g.concept, d: g.why }))} />
         )}
         {result.misconceptions.length > 0 && (
           <Block
-            title="⚠️ Not correct"
+            title="ماشي صحيح"
             items={result.misconceptions.map((m) => ({ t: m.concept, d: m.note }))}
             warn
           />
         )}
         <p dir="auto" className="rounded-lg bg-[#037A4E]/8 border border-[#037A4E]/20 p-3 text-[14px]">
-          👉 {result.advice}
+          {result.advice}
         </p>
         {(result.gaps.length > 0 || result.misconceptions.length > 0) && (
           <p className="text-[12px] font-mono-data text-[#037A4E]">
-            🧠 Saved these to your Daily Review.
+            تسجلو في الـ Daily Review تاعك باش تراجعهم.
           </p>
         )}
         <button
@@ -89,7 +89,7 @@ export function TeachBack({
           onClick={restart}
           className="px-4 py-2 rounded-full bg-[#002655] text-[#F1F7F4] text-[13px] cursor-pointer hover:bg-[#037A4E]"
         >
-          ↻ Teach Sami again
+          عاود فهم سامي
         </button>
       </div>
     );
@@ -98,7 +98,7 @@ export function TeachBack({
   return (
     <div>
       <p className="font-mono-data text-[12px] text-[#037A4E] mb-2">
-        Teach it back · explain the lesson to Sami, who knows nothing about it
+        فهم الدرس لسامي، هو ما يعرف والو عليه. كي تفهم غيرك، تفهم روحك.
       </p>
       <ChatBox
         key={`${videoId}-${round}`}
@@ -107,8 +107,8 @@ export function TeachBack({
         resetKey={`${videoId}-${round}`}
         opener={opener}
         onHistory={setHistory}
-        loadingText="Sami is thinking..."
-        placeholder="Explain it to Sami in your own words..."
+        loadingText="سامي راه يخمم..."
+        placeholder="فهم سامي بكلامك..."
         className="h-[400px]"
       />
       <div className="mt-3 flex items-center gap-3">
@@ -118,13 +118,13 @@ export function TeachBack({
           disabled={studentTurns < 1 || loading || !videoId}
           className="px-4 py-2 rounded-full bg-[#037A4E] text-[#F1F7F4] text-[13px] disabled:opacity-40 cursor-pointer hover:bg-[#002655]"
         >
-          {loading ? "Evaluating..." : "🎯 Evaluate me"}
+          {loading ? "راني نقيّم..." : "قيّمني"}
         </button>
         <span className="text-[12px] text-[#4B5D78]">
-          {studentTurns < 2 ? "Explain at least 2 times for a fair score" : `${studentTurns} explanations`}
+          {studentTurns < 2 ? "اشرح على الأقل زوج مرات باش يكون التقييم عادل" : `${studentTurns} شروحات`}
         </span>
       </div>
-      {error && <p className="mt-2 text-[13px] text-[#B4441E]">⚠️ {error}</p>}
+      {error && <p className="mt-2 text-[13px] text-[#B4441E]">{error}</p>}
     </div>
   );
 }

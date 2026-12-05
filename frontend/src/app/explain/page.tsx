@@ -112,7 +112,6 @@ export default function ExplainPage() {
     <SiteShell>
       <section className="pt-32 pb-24 px-5 md:px-10">
         <div className="mx-auto max-w-[920px]">
-          <p className="font-mono-data text-[12px] text-[#037A4E]">AI · Explain it simply</p>
           <h1 className="font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-tight">Explain it simply</h1>
           <p className="text-[16px] text-[#4B5D78] mt-2">
             Paste documentation, a French course paragraph or an error message, or upload a photo or a PDF (slides, a TP, a
@@ -237,7 +236,7 @@ export default function ExplainPage() {
           </div>
 
           {error && (
-            <p className="mt-4 rounded-xl bg-[#E5533D]/10 border border-[#E5533D]/40 text-[#B4441E] text-[14px] p-3">⚠️ {error}</p>
+            <p className="mt-4 rounded-xl bg-[#E5533D]/10 border border-[#E5533D]/40 text-[#B4441E] text-[14px] p-3">{error}</p>
           )}
           {answer && (
             <div className="mt-6 rounded-2xl bg-white p-6 border border-[#002655]/10 text-[15px]">

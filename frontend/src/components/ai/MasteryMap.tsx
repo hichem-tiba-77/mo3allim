@@ -32,7 +32,7 @@ export function MasteryMap({ courseId }: { courseId: number }) {
     <section className="rounded-2xl bg-white border border-[#002655]/10 p-5">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h3 className="font-display text-[18px]">🎯 My mastery map</h3>
+          <h3 className="font-display text-[18px]">My mastery map</h3>
           <p className="text-[12.5px] text-[#4B5D78]">
             Updated by quizzes, Teach-back, Daily Review, your questions and stuck moments. The tutor adapts to it.
           </p>

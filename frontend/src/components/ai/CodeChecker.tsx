@@ -50,18 +50,18 @@ export function CodeChecker({ courseId, exercise }: { courseId: number; exercise
       >
         {loading ? "Reviewing your code..." : "Check my code"}
       </button>
-      {error && <p className="mt-2 text-[13px] text-[#B4441E]">⚠️ {error}</p>}
+      {error && <p className="mt-2 text-[13px] text-[#B4441E]">{error}</p>}
       {grade && (
         <div
           className={`mt-3 rounded-lg p-3 text-[14px] border ${
             grade.correct ? "bg-[#03925D]/10 border-[#03925D]/40" : "bg-[#F2B711]/15 border-[#F2B711]/60"
           }`}
         >
-          <p className="font-medium">{grade.correct ? "✅ Your code works!" : `❌ Not quite (attempt ${attempt})`}</p>
+          <p className="font-medium">{grade.correct ? "Your code works!" : `Not quite (attempt ${attempt})`}</p>
           <AiText text={grade.feedback} className="mt-1" />
-          {grade.hint && <AiText text={`💡 ${grade.hint}`} className="mt-2 text-[#4B5D78]" />}
+          {grade.hint && <AiText text={`Hint: ${grade.hint}`} className="mt-2 text-[#4B5D78]" />}
           {grade.correct_answer_revealed && grade.correct_answer && (
-            <AiText text={"✔️ Solution:\n```\n" + grade.correct_answer + "\n```"} className="mt-2" />
+            <AiText text={"Solution:\n```\n" + grade.correct_answer + "\n```"} className="mt-2" />
           )}
         </div>
       )}

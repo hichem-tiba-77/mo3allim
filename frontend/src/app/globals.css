@@ -49,13 +49,13 @@
   }
 
   html {
-    font-family: var(--font-sans), system-ui, sans-serif;
+    font-family: var(--font-sans), var(--font-arabic), system-ui, sans-serif;
     color: var(--ink);
   }
 
   body {
     overflow-x: hidden;
-    font-family: var(--font-sans), system-ui, sans-serif;
+    font-family: var(--font-sans), var(--font-arabic), system-ui, sans-serif;
     color: var(--ink);
   }
 
@@ -68,7 +68,7 @@
 }
 
 .font-display {
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-display), var(--font-arabic), system-ui, sans-serif;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -210,4 +210,11 @@
   .animate-wave-12 {
     animation: none !important;
   }
+}
+
+/* Darija (Arabic script): Arabic font first, a bit larger and airier than Latin text. */
+.text-arabic {
+  font-family: var(--font-arabic), var(--font-sans), system-ui, sans-serif;
+  font-size: 1.06em;
+  line-height: 1.9;
 }

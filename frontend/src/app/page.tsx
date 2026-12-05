@@ -7,11 +7,13 @@ import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   BrainCircuit,
+  Check,
   GraduationCap,
   Languages,
   LifeBuoy,
   Map,
   MessageSquareText,
+  Play,
   RotateCcw,
   Sparkles,
   BarChart3,
@@ -53,10 +55,7 @@ export default function HomePage() {
 
           <div className="relative mx-auto max-w-[1200px] grid gap-14 lg:grid-cols-[1.05fr_0.95fr] items-center">
             <motion.div variants={fadeUp} {...(reduce ? {} : { initial: "hidden", animate: "show" })}>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#002655]/10 px-3.5 py-1.5 text-[13px] font-medium text-[#037A4E] shadow-sm">
-                <Sparkles size={14} /> AI tutoring built for Algerian IT students
-              </span>
-              <h1 className="mt-6 font-display text-[clamp(2.5rem,5.4vw,4.4rem)] leading-[1.03]">
+              <h1 className="font-display text-[clamp(2.5rem,5.4vw,4.4rem)] leading-[1.03]">
                 Learn IT with a tutor that <span className="brand-text-gradient">never lets you stay stuck.</span>
               </h1>
               <p className="mt-6 text-[18px] leading-relaxed text-[#4B5D78] max-w-[560px]">
@@ -79,9 +78,9 @@ export default function HomePage() {
                 </Link>
               </div>
               <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-[#4B5D78]">
-                <span>✓ Free courses available</span>
-                <span>✓ Pay in DZD with CIB / Edahabia</span>
-                <span>✓ Ask in English, French or Darija</span>
+                <span className="inline-flex items-center gap-1.5"><Check size={15} className="text-[#037A4E]" /> Free courses available</span>
+                <span className="inline-flex items-center gap-1.5"><Check size={15} className="text-[#037A4E]" /> Pay in DZD with CIB / Edahabia</span>
+                <span className="inline-flex items-center gap-1.5"><Check size={15} className="text-[#037A4E]" /> An AI tutor that speaks Darija</span>
               </div>
             </motion.div>
 
@@ -100,13 +99,15 @@ export default function HomePage() {
                   <span className="rounded-full bg-[#03BE89]/12 text-[#037A4E] text-[12px] font-semibold px-2.5 py-1">AI Tutor</span>
                 </div>
                 <div className="mt-4 rounded-2xl bg-[#001A3D] aspect-[16/8] flex items-center justify-center relative overflow-hidden">
-                  <span className="h-14 w-14 rounded-full bg-[#F2B711] flex items-center justify-center text-[#002655] text-[20px] pl-1">▶</span>
+                  <span className="h-14 w-14 rounded-full bg-[#F2B711] flex items-center justify-center text-[#002655] pl-0.5">
+                    <Play size={22} fill="currentColor" />
+                  </span>
                   <div className="absolute bottom-3 left-3 right-3 h-1.5 rounded-full bg-white/15">
                     <div className="h-full w-[58%] rounded-full bg-[#03BE89]" />
                   </div>
                 </div>
                 <div className="mt-4 rounded-2xl border-2 border-[#03BE89]/40 bg-[#03BE89]/6 p-3.5">
-                  <p className="text-[12px] font-mono-data text-[#037A4E]">🤖 Looks like you might be stuck at 3:42</p>
+                  <p className="text-[12px] font-mono-data text-[#037A4E]">Looks like you might be stuck at 3:42</p>
                   <p className="mt-1 text-[14px] leading-relaxed">
                     A container&apos;s files disappear when you delete it. A <b>volume</b> lives outside the container, so your
                     database survives. Clearer now?
@@ -154,7 +155,6 @@ export default function HomePage() {
         <section id="features" className="px-5 md:px-8 py-16 md:py-24">
           <div className="mx-auto max-w-[1200px]">
             <motion.div variants={fadeUp} {...anim} className="max-w-[680px]">
-              <p className="text-[13px] font-semibold tracking-[0.12em] text-[#037A4E] uppercase">What makes Mo3allim different</p>
               <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3rem)] leading-tight">
                 Not a chatbot next to a video. A tutor inside your course.
               </h2>
@@ -222,7 +222,6 @@ export default function HomePage() {
           <div className="mx-auto max-w-[1200px]">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-[13px] font-semibold tracking-[0.12em] text-[#037A4E] uppercase">Popular courses</p>
                 <h2 className="mt-3 font-display text-[clamp(1.8rem,3vw,2.5rem)]">Start with the essentials</h2>
               </div>
               <Link href="/courses" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#037A4E] hover:gap-2.5 transition-all">
@@ -244,7 +243,7 @@ export default function HomePage() {
                   <p className="mt-2 text-[14.5px] text-[#4B5D78] line-clamp-3 flex-1">{c.description}</p>
                   <div className="mt-5 flex items-center justify-between">
                     <span className={`font-display text-[17px] ${c.price === 0 ? "text-[#037A4E]" : ""}`}>{price(c.price)}</span>
-                    <span className="text-[13px] text-[#4B5D78]">🤖 AI tutor included</span>
+                    <span className="text-[13px] text-[#4B5D78]">AI tutor included</span>
                   </div>
                 </Link>
               ))}
@@ -259,7 +258,6 @@ export default function HomePage() {
         <section className="px-5 md:px-8 pb-16 md:pb-24">
           <div className="mx-auto max-w-[1200px] rounded-3xl bg-white border border-[#002655]/8 p-8 md:p-12 grid gap-10 lg:grid-cols-2 items-center">
             <div>
-              <p className="text-[13px] font-semibold tracking-[0.12em] text-[#037A4E] uppercase">For teachers</p>
               <h2 className="mt-3 font-display text-[clamp(1.8rem,3vw,2.5rem)] leading-tight">Teach once. See exactly where students get stuck.</h2>
               <p className="mt-4 text-[16.5px] text-[#4B5D78]">
                 Upload your lessons and set your price in DZD. The AI tutor answers students 24/7 from your content, and

@@ -111,7 +111,7 @@ export function SmartVideo({
             }}
             className="absolute top-3 right-3 px-3 py-1.5 rounded-full bg-[#FFFFFF]/90 text-[#002655] text-[12.5px] font-medium hover:bg-[#F2B711] cursor-pointer transition-colors"
           >
-            😕 I'm lost here
+            ما فهمتش هنا
           </button>
         )}
       </div>
@@ -120,7 +120,7 @@ export function SmartVideo({
         <div className="mt-4 rounded-2xl border-2 border-[#037A4E]/40 bg-[#FFFFFF] p-4 shadow-[0_12px_32px_rgba(3,122,78,0.15)]">
           <div className="flex items-center justify-between gap-3 mb-2">
             <p className="font-mono-data text-[12px] text-[#037A4E]">
-              🤖 Looks like you might be stuck at {nudge.at}
+              يبان بلي حبست هنا ({nudge.at})، خليني نعاونك
             </p>
             <button
               type="button"
@@ -132,9 +132,9 @@ export function SmartVideo({
             </button>
           </div>
           {!nudge.text && !nudge.error && (
-            <p className="text-[14px] text-[#4B5D78] font-mono-data animate-pulse">Looking at this part of the lesson...</p>
+            <p className="text-[14px] text-[#4B5D78] font-mono-data animate-pulse">راني نشوف هاد البارتي من الدرس...</p>
           )}
-          {nudge.error && <p className="text-[13px] text-[#B4441E]">⚠️ {nudge.error}</p>}
+          {nudge.error && <p className="text-[13px] text-[#B4441E]">{nudge.error}</p>}
           {nudge.text && (
             <>
               <AiText text={nudge.text} className="text-[15px]" />
@@ -144,7 +144,7 @@ export function SmartVideo({
                   onClick={() => setNudge(null)}
                   className="px-4 py-1.5 rounded-full bg-[#03925D] text-[#FFFFFF] text-[13px] cursor-pointer"
                 >
-                  👍 Got it, thanks
+                  فهمت، صحيت
                 </button>
                 {onAskMore && (
                   <button
@@ -155,7 +155,7 @@ export function SmartVideo({
                     }}
                     className="px-4 py-1.5 rounded-full border border-[#037A4E]/40 text-[#037A4E] text-[13px] cursor-pointer hover:bg-[#037A4E] hover:text-[#F1F7F4]"
                   >
-                    💬 Ask the tutor more
+                    سقسي الـ tutor أكثر
                   </button>
                 )}
               </div>

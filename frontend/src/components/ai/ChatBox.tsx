@@ -37,7 +37,7 @@ export function ChatBox({
   className = "",
   resetKey,
   onHistory,
-  loadingText = "Thinking...",
+  loadingText = "راني نخمم...",
   opener,
 }: ChatBoxProps) {
   const initial: ChatTurn[] = opener ? [{ role: "model", text: opener }] : [];
@@ -127,7 +127,7 @@ export function ChatBox({
         )}
         {error && (
           <div className="rounded-xl bg-[#E5533D]/10 border border-[#E5533D]/40 text-[#B4441E] text-[13px] p-3">
-            ⚠️ {error}
+            {error}
           </div>
         )}
         <div ref={endRef} />
@@ -144,7 +144,7 @@ export function ChatBox({
           dir="auto"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder={placeholder ?? "Ask anything about this lesson..."}
+          placeholder={placeholder ?? "سقسي على أي حاجة في هاد الدرس..."}
           className="flex-1 min-w-0 rounded-full border border-[#002655]/20 bg-[#FFFFFF] px-4 py-2.5 text-[14px] outline-none focus:border-[#037A4E]"
         />
         <button

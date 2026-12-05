@@ -41,7 +41,6 @@ export default function AiUsagePage() {
         <div className="mx-auto max-w-[1200px]">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[13px] font-semibold tracking-[0.12em] text-[#037A4E] uppercase">AI engine · live</p>
               <h1 className="mt-2 font-display text-[clamp(2.2rem,4.4vw,3.4rem)] leading-tight">Tokens &amp; cost dashboard</h1>
               <p className="mt-2 text-[16px] text-[#4B5D78] max-w-[640px]">
                 Every AI request is routed to the cheapest model that can handle it, answered from cache when possible, and
@@ -50,14 +49,14 @@ export default function AiUsagePage() {
             </div>
             {user && (
               <button type="button" onClick={load} className="rounded-xl border border-[#002655]/15 bg-white px-4 py-2 text-[14px] font-semibold cursor-pointer hover:border-[#002655]/30">
-                ↻ Refresh
+                Refresh
               </button>
             )}
           </div>
 
           {/* Pipeline */}
           <div className="mt-8 flex flex-wrap items-center gap-2 text-[13px] font-semibold">
-            {["💾 Cache", "🔀 Smart router", "📚 RAG context (top 3 chunks)", "🎯 Adaptive prompt", "🤖 Gemini", "📊 Token log"].map((s, i, a) => (
+            {["Cache", "Smart router", "RAG context (top 3 chunks)", "Adaptive prompt", "Gemini", "Token log"].map((s, i, a) => (
               <React.Fragment key={s}>
                 <span className="rounded-full bg-white border border-[#002655]/10 px-3 py-1.5">{s}</span>
                 {i < a.length - 1 && <span className="text-[#03925D]">→</span>}
@@ -70,7 +69,7 @@ export default function AiUsagePage() {
               Sign in to see the dashboard
             </button>
           )}
-          {error && <p className="mt-6 rounded-xl bg-[#E5533D]/10 border border-[#E5533D]/40 text-[#B4441E] p-3 text-[14px]">⚠️ {error}</p>}
+          {error && <p className="mt-6 rounded-xl bg-[#E5533D]/10 border border-[#E5533D]/40 text-[#B4441E] p-3 text-[14px]">{error}</p>}
 
           {d && (
             <>
@@ -89,7 +88,7 @@ export default function AiUsagePage() {
                     {d.by_model.map((m) => (
                       <div key={m.model}>
                         <div className="flex justify-between text-[13.5px]">
-                          <span className="font-medium">{m.model === "cache" ? "💾 Cache (no model call)" : m.model}</span>
+                          <span className="font-medium">{m.model === "cache" ? "Cache (no model call)" : m.model}</span>
                           <span className="font-mono-data text-[12.5px] text-[#4B5D78]">
                             {m.calls} req · {num(Number(m.tokens))} tok · {usd(Number(m.cost))}
                           </span>

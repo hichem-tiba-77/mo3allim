@@ -13,7 +13,7 @@ export function QuizPanel({ courseId }: { courseId: number }) {
     ai.getQuiz(courseId).then(setQuestions).catch((e) => setError((e as Error).message));
   }, [courseId]);
 
-  if (error) return <p className="text-[14px] text-[#B4441E]">⚠️ {error}</p>;
+  if (error) return <p className="text-[14px] text-[#B4441E]">{error}</p>;
   if (questions.length === 0) return <p className="text-[14px] text-[#4B5D78]">No quiz for this course yet.</p>;
 
   return (
@@ -84,23 +84,23 @@ function QuestionCard({ q, index }: { q: QuizQuestion; index: number }) {
         </button>
         {attempt > 0 && <span className="font-mono-data text-[12px] text-[#4B5D78]">attempt {attempt}</span>}
       </div>
-      {error && <p className="mt-2 text-[13px] text-[#B4441E]">⚠️ {error}</p>}
+      {error && <p className="mt-2 text-[13px] text-[#B4441E]">{error}</p>}
       {grade && (
         <div
           className={`mt-3 rounded-lg p-3 text-[14px] border ${
             grade.correct ? "bg-[#03925D]/10 border-[#03925D]/40" : "bg-[#F2B711]/15 border-[#F2B711]/60"
           }`}
         >
-          <p className="font-medium">{grade.correct ? "✅ Correct!" : "❌ Not this one"}</p>
+          <p className="font-medium">{grade.correct ? "Correct!" : "Not this one"}</p>
           <AiText text={grade.feedback} className="mt-1" />
-          {grade.hint && <AiText text={`💡 ${grade.hint}`} className="mt-2 text-[#4B5D78]" />}
+          {grade.hint && <AiText text={`Hint: ${grade.hint}`} className="mt-2 text-[#4B5D78]" />}
           {grade.misconception && (
             <p className="mt-2 text-[12px] font-mono-data text-[#037A4E]">
-              🧠 Saved &ldquo;{grade.misconception}&rdquo; to your Daily Review
+              Saved &ldquo;{grade.misconception}&rdquo; to your Daily Review
             </p>
           )}
           {grade.correct_answer_revealed && grade.correct_answer && !grade.correct && (
-            <AiText text={`✔️ Answer: **${grade.correct_answer}**`} className="mt-2" />
+            <AiText text={`Answer: **${grade.correct_answer}**`} className="mt-2" />
           )}
         </div>
       )}

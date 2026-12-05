@@ -67,7 +67,7 @@ function CourseVideoStudioContent() {
       });
   }, [courseId]);
 
-  // RAG sources: clicking "📍 lesson" in an AI answer jumps to that lesson.
+  // RAG sources: clicking a lesson badge in an AI answer jumps to that lesson.
   useEffect(() => {
     const want = new URLSearchParams(window.location.search).get("lesson");
     if (want) {
@@ -152,7 +152,7 @@ function CourseVideoStudioContent() {
               )}
 
               <p className="text-[14px] font-semibold tracking-wide text-[#037A4E] mt-4">
-                🤖 Your AI tutor has read this lesson. Ask it anything in the panel.
+                Your AI tutor has read this lesson. Ask it anything in the panel.
               </p>
               <div className="mt-6">
                 <MasteryMap courseId={Number(courseId)} />

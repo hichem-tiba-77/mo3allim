@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { MessageCircle, X } from "lucide-react";
 import { ChatBox } from "@/components/ai/ChatBox";
 
 /** Floating help bubble on every page (AI mode "guide", knows the course catalog). */
@@ -14,7 +15,7 @@ export function GuideBubble() {
           <div className="flex items-center justify-between mb-3">
             <div>
               <p className="font-display text-[18px] text-[#002655]">Mo3allim Guide</p>
-              <p className="font-mono-data text-[11px] text-[#4B5D78]">What to learn next? How to pay? Just ask.</p>
+              <p className="text-[12px] text-[#4B5D78]">واش نقرا من بعد؟ كيفاش نخلص؟ سقسيني برك.</p>
             </div>
             <button
               type="button"
@@ -28,17 +29,17 @@ export function GuideBubble() {
           <ChatBox
             mode="guide"
             className="h-[380px]"
-            suggestions={["I'm in L2 and want to start DevOps, where do I begin?", "Are there free courses?", "How do I pay with Edahabia?"]}
+            suggestions={["راني في L2 وحاب نبدا DevOps، منين نبدا؟", "كاين كورسات بلاش؟", "كيفاش نخلص بالـ Edahabia؟"]}
           />
         </div>
       )}
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="h-14 w-14 rounded-full bg-[#037A4E] text-[#F1F7F4] text-[24px] shadow-[0_12px_32px_rgba(3,122,78,0.45)] hover:bg-[#002655] transition-colors cursor-pointer"
+        className="h-14 w-14 rounded-full bg-[#037A4E] text-[#F1F7F4] flex items-center justify-center shadow-[0_12px_32px_rgba(3,122,78,0.45)] hover:bg-[#002655] transition-colors cursor-pointer"
         aria-label="Open AI guide"
       >
-        {open ? "×" : "💬"}
+        {open ? <X size={22} /> : <MessageCircle size={24} />}
       </button>
     </div>
   );

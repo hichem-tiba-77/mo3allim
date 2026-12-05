@@ -17,7 +17,7 @@ function CourseChip({ c }: { c: RoadmapCourse }) {
       href={`/courses/${c.id}`}
       className="inline-flex items-center gap-2 rounded-full border border-[#037A4E]/30 bg-[#FFFFFF] px-3 py-1.5 text-[13px] text-[#037A4E] hover:bg-[#037A4E] hover:text-[#F1F7F4] transition-colors"
     >
-      📘 {c.title} <span className="font-mono-data text-[11px] opacity-80">{price(c.price)}</span>
+      {c.title} <span className="font-mono-data text-[11px] opacity-80">{price(c.price)}</span>
     </Link>
   );
 }
@@ -48,7 +48,6 @@ export default function RoadmapPage() {
     <SiteShell>
       <section className="pt-32 pb-24 px-5 md:px-10">
         <div className="mx-auto max-w-[920px]">
-          <p className="font-mono-data text-[12px] text-[#037A4E]">AI · Personal learning path</p>
           <h1 className="font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-tight">My roadmap</h1>
           <p className="text-[16px] text-[#4B5D78] mt-2">
             A personal learning path built from your level, what you already know, your goal and the time you have each week.
@@ -72,7 +71,7 @@ export default function RoadmapPage() {
                 disabled={loading}
                 className="px-5 py-2.5 rounded-full bg-[#037A4E] text-[#F1F7F4] text-[15px] disabled:opacity-50 cursor-pointer hover:bg-[#002655]"
               >
-                {loading ? "Building your roadmap..." : roadmap ? "↻ Regenerate roadmap" : "✨ Generate my roadmap"}
+                {loading ? "Building your roadmap..." : roadmap ? "Regenerate roadmap" : "Generate my roadmap"}
               </button>
               <button
                 type="button"
@@ -86,7 +85,7 @@ export default function RoadmapPage() {
 
           {error && (
             <p className="mt-4 rounded-xl bg-[#E5533D]/10 border border-[#E5533D]/40 text-[#B4441E] text-[14px] p-3">
-              ⚠️ {error}
+              {error}
             </p>
           )}
 

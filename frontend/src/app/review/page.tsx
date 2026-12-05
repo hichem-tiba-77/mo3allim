@@ -54,7 +54,6 @@ export default function ReviewPage() {
     <SiteShell>
       <section className="pt-32 pb-24 px-5 md:px-10">
         <div className="mx-auto max-w-[980px]">
-          <p className="font-mono-data text-[12px] text-[#037A4E]">AI memory · spaced repetition</p>
           <h1 className="font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-tight">Review of the day</h1>
           <p className="text-[16px] text-[#4B5D78] mt-2">
             Your AI tutor remembers every mistake you make in quizzes and in &laquo;Teach it back&raquo;. Spend 5 minutes a day on
@@ -74,7 +73,7 @@ export default function ReviewPage() {
           {user && (
             <div className="mt-8 grid gap-6 lg:grid-cols-5">
               <aside className="lg:col-span-2 paper-surface rounded-2xl p-5 border border-[#002655]/14 h-fit">
-                <h2 className="font-display text-[22px]">🧠 My weak points</h2>
+                <h2 className="font-display text-[22px]">My weak points</h2>
                 {items.length === 0 && (
                   <p className="text-[14px] text-[#4B5D78] mt-2">
                     Nothing yet. Take a quiz or try &laquo;Teach it back&raquo; in a course, and your weak points will show up here.
@@ -91,7 +90,7 @@ export default function ReviewPage() {
                         </span>
                       </div>
                       <p className="text-[12px] text-[#4B5D78] mt-0.5">
-                        {m.source === "teachback" ? "🎓 teach-back" : "📝 quiz"}
+                        {m.source === "teachback" ? "teach-back" : "quiz"}
                         {m.course ? ` · ${m.course.title}` : ""} ·{" "}
                         <span className={whenLabel(m.next_review_at) === "due now" ? "text-[#037A4E] font-semibold" : ""}>
                           {whenLabel(m.next_review_at)}
@@ -102,7 +101,7 @@ export default function ReviewPage() {
                 </ul>
                 {mastered.length > 0 && (
                   <p className="mt-4 text-[13px] text-[#03925D]">
-                    ✅ Mastered: {mastered.map((m) => m.concept).join(", ")}
+                    Mastered: {mastered.map((m) => m.concept).join(", ")}
                   </p>
                 )}
               </aside>
@@ -129,7 +128,7 @@ export default function ReviewPage() {
                         <p className="text-[15px]">
                           {due.length > 0
                             ? `${due.length} weak point${due.length > 1 ? "s are" : " is"} due today. The AI builds a quiz just for you.`
-                            : `Nothing due today 👌${nextDue ? ` Next review ${whenLabel(new Date(nextDue).toISOString())}.` : ""}`}
+                            : `Nothing due today.${nextDue ? ` Next review ${whenLabel(new Date(nextDue).toISOString())}.` : ""}`}
                         </p>
                         <div className="mt-4 flex flex-wrap gap-3">
                           {due.length > 0 && (
@@ -139,7 +138,7 @@ export default function ReviewPage() {
                               disabled={loading}
                               className="px-5 py-2.5 rounded-xl brand-gradient text-white text-[15px] font-semibold disabled:opacity-50 cursor-pointer"
                             >
-                              {loading ? "Building your quiz..." : "▶ Start my 5-minute review"}
+                              {loading ? "Building your quiz..." : "Start my 5-minute review"}
                             </button>
                           )}
                           <button
@@ -153,7 +152,7 @@ export default function ReviewPage() {
                         </div>
                       </>
                     )}
-                    {error && <p className="mt-3 text-[13px] text-[#B4441E]">⚠️ {error}</p>}
+                    {error && <p className="mt-3 text-[13px] text-[#B4441E]">{error}</p>}
                   </div>
                 )}
                 {questions && questions.length > 0 && (
@@ -171,7 +170,7 @@ export default function ReviewPage() {
                     ))}
                     {answered >= questions.length && (
                       <div className="rounded-2xl bg-[#03BE89]/10 border border-[#03925D]/30 p-5">
-                        <p className="font-display text-[18px]">Review done ✅</p>
+                        <p className="font-display text-[18px]">Review done</p>
                         <p className="text-[14px] text-[#4B5D78] mt-1">
                           Correct answers come back in 1, 3 then 7 days. Three in a row and the weak point is mastered.
                         </p>
@@ -234,7 +233,7 @@ function ReviewCard({ q, index, onAnswered }: { q: ReviewQuestion; index: number
       </div>
       {choice !== null && (
         <div className="mt-3 text-[14px]">
-          <p className="font-medium">{correct ? "✅ Correct! Next review in a few days." : "❌ Not yet. You will see this again tomorrow."}</p>
+          <p className="font-medium">{correct ? "Correct! Next review in a few days." : "Not yet. You will see this again tomorrow."}</p>
           <AiText text={q.explanation} className="mt-1 text-[#4B5D78]" />
         </div>
       )}

@@ -80,7 +80,6 @@ export default function CoursesCatalogPage() {
           {/* Header */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
             <div className="lg:col-span-7 space-y-4">
-              <p className="text-[13px] font-semibold tracking-[0.12em] text-[#037A4E] uppercase">Course catalog</p>
               <h1 className="font-display text-[clamp(2.4rem,4.6vw,3.8rem)] leading-[1.05]">
                 Learn IT, <span className="brand-text-gradient">with a tutor in every lesson.</span>
               </h1>
@@ -197,7 +196,7 @@ export default function CoursesCatalogPage() {
                     <h2 className="font-display text-[22px] leading-snug text-[#002655] group-hover:text-[#037A4E] transition-colors">
                       <Link href={`/courses/${course.id}`}>{course.title}</Link>
                     </h2>
-                    <p className="mt-1 mb-3 text-[13px] text-[#037A4E] font-medium">🤖 AI tutor · Quiz · Code checker · Teach-back</p>
+                    <p className="mt-1 mb-3 text-[13px] text-[#037A4E] font-medium">AI tutor · Quiz · Code checker · Teach-back</p>
                     <p className="text-[15px] leading-[1.6] text-[#4B5D78] mb-5">
                       {course.description}
                     </p>
