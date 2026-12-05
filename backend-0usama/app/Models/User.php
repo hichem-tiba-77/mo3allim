@@ -28,6 +28,7 @@ class User extends Authenticatable
         'password',
         'role',
         'has_completed_onboarding',
+        'roadmap',
     ];
 
     /**
@@ -44,6 +45,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'has_completed_onboarding' => 'boolean',
+            'roadmap' => 'array',
         ];
     }
 

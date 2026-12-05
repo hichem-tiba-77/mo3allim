@@ -23,6 +23,9 @@ class Course extends Model
         'tags',
         'prerequisites',
         'is_published',
+        'track',
+        'language',
+        'exercise',
     ];
 
     protected function casts(): array
@@ -52,5 +55,15 @@ class Course extends Model
     public function videos(): HasMany
     {
         return $this->hasMany(CourseVideo::class)->orderBy('order_index');
+    }
+
+    public function questions(): HasMany
+    {
+        return $this->hasMany(QuizQuestion::class);
+    }
+
+    public function tutorQuestions(): HasMany
+    {
+        return $this->hasMany(TutorQuestion::class);
     }
 }

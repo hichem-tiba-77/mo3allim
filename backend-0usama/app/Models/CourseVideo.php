@@ -15,6 +15,7 @@ class CourseVideo extends Model
         'duration_seconds',
         'order_index',
         'is_preview',
+        'content',
     ];
 
     protected function casts(): array

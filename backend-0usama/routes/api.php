@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\Api\AiController;
 use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\CourseVideoController;
 use App\Http\Controllers\Api\LearnerOnboardingController;
+use App\Http\Controllers\Api\TeacherAiController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use Illuminate\Http\Request;
@@ -16,6 +18,8 @@ Route::post('/login', [AuthenticatedSessionController::class, 'store']);
 Route::get('/courses', [CourseController::class, 'index']);
 Route::get('/courses/{course}', [CourseController::class, 'show']);
 Route::get('/courses/{course}/videos', [CourseVideoController::class, 'index']);
+Route::get('/courses/{id}/quiz', [TeacherAiController::class, 'questions']);
+Route::get('/catalog', fn () => response()->json(AiController::catalog()));
 
 // Protected routes (Sanctum)
 Route::middleware(['auth:sanctum'])->group(function () {
@@ -32,6 +36,10 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
     Route::get('/my-courses', [CourseController::class, 'myCourses']);
 
+    // AI (6 modes) - see AI-kit-Darija-tutor.md
+    Route::post('/ai/chat', [AiController::class, 'chat'])->middleware('throttle:30,1');
+    Route::get('/ai/roadmap', [AiController::class, 'roadmap']);
+
     // Client-only routes (IT students & devs)
     Route::middleware(['role:client'])->group(function () {
         Route::get('/onboarding', [LearnerOnboardingController::class, 'show']);
@@ -47,5 +55,10 @@ Route::middleware(['auth:sanctum'])->group(function () {
         Route::delete('/courses/{course}', [CourseController::class, 'destroy']);
         Route::post('/courses/{course}/videos', [CourseVideoController::class, 'store']);
         Route::delete('/courses/{course}/videos/{video}', [CourseVideoController::class, 'destroy']);
+
+        // Teacher AI
+        Route::post('/teacher/courses/{id}/quiz/generate', [TeacherAiController::class, 'generateQuiz']);
+        Route::post('/teacher/courses/{id}/quiz', [TeacherAiController::class, 'saveQuiz']);
+        Route::get('/teacher/stats', [TeacherAiController::class, 'stats']);
     });
 });
