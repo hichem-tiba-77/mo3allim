@@ -73,8 +73,10 @@ export function AuthModal() {
           >
             <div className="flex items-start justify-between gap-4 mb-6">
               <div>
-                <p className="font-handwriting text-[22px] text-[#037A4E] leading-none">
-                  Welcome to the studio
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logo-mark.png" alt="" width={40} height={40} className="mb-3" />
+                <p className="text-[14px] font-semibold text-[#037A4E] leading-none">
+                  Welcome to Mo3allim
                 </p>
                 <h2 className="font-display text-[30px] leading-tight mt-1">
                   {mode === "login" ? "Sign in" : "Create account"}

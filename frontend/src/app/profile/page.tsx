@@ -23,13 +23,13 @@ const SKILL_OPTIONS = [
 ];
 
 const GOAL_OPTIONS = [
-  "AI Agents",
-  "LLM Engineering",
-  "RAG & Vector Search",
-  "AI Interfaces",
-  "Full-Stack AI",
-  "Evals & Guardrails",
-  "System Design",
+  "DevOps",
+  "Web Development",
+  "Cloud & Kubernetes",
+  "Networking",
+  "Cybersecurity",
+  "Data & AI",
+  "Get an internship",
 ];
 
 export default function ProfilePage() {
@@ -104,26 +104,25 @@ export default function ProfilePage() {
             <RevealHeadline
               className="text-[clamp(2.6rem,5.4vw,5rem)] text-[#002655]"
               lines={[
-                { text: "Your studio" },
-                { text: "profile & roadmap", accent: true, italic: true },
+                { text: "Your profile" },
+                { text: "skills & goals", accent: true, italic: true },
               ]}
             />
             <RevealBlock delay={0.1}>
               <p className="text-[16px] md:text-[18px] text-[#4B5D78] max-w-[540px]">
-                Manage your IT background, AI learning goals, and enrolled or
-                published studio cohorts.
+                Manage your IT background, your learning goals, and the courses you follow or teach.
               </p>
             </RevealBlock>
           </div>
 
           {loading ? (
             <div className="paper-surface rounded-2xl p-8 border border-[#002655]/12 font-mono-data text-[14px]">
-              Loading studio profile...
+              Loading your profile...
             </div>
           ) : !user ? (
             <div className="paper-surface rounded-2xl p-8 md:p-12 border border-[#002655]/12 max-w-[620px] space-y-5">
-              <p className="font-handwriting text-[26px] text-[#037A4E]">
-                Desk waiting for you
+              <p className="text-[14px] font-semibold tracking-wide text-[#037A4E]">
+                Welcome back
               </p>
               <h2 className="font-display text-[30px] text-[#002655]">
                 Sign in to view your profile
@@ -315,7 +314,7 @@ export default function ProfilePage() {
                     <p className="text-[15px] text-[#4B5D78]">
                       {user.role === "teacher"
                         ? "You haven’t published any courses yet. Head to Teacher Studio to create one."
-                        : "You aren’t enrolled in any tracks yet. Explore /courses to join a cohort."}
+                        : "You aren’t enrolled in any course yet. Explore the catalog to start a course."}
                     </p>
                   ) : (
                     <div className="space-y-3">

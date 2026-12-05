@@ -21,14 +21,14 @@ const SUGGESTED_SKILLS = [
 ];
 
 const SUGGESTED_GOALS = [
-  "AI Agents",
-  "LLM Engineering",
-  "RAG & Vector Search",
-  "AI Interfaces",
-  "Full-Stack AI",
-  "Evals & Guardrails",
-  "System Design",
-  "Fine-Tuning",
+  "DevOps",
+  "Web Development",
+  "Cloud & Kubernetes",
+  "Networking",
+  "Cybersecurity",
+  "Data & AI",
+  "Mobile Apps",
+  "Get an internship",
 ];
 
 export function OnboardingModal() {
@@ -122,11 +122,11 @@ export function OnboardingModal() {
           >
             <div className="flex items-start justify-between gap-4 mb-5">
               <div>
-                <p className="font-handwriting text-[24px] text-[#037A4E] leading-none">
-                  First-time studio setup
+                <p className="text-[14px] font-semibold tracking-wide text-[#037A4E] leading-none">
+                  Quick setup · 1 minute
                 </p>
                 <h2 className="font-display text-[30px] md:text-[34px] leading-tight mt-1">
-                  Tell us your stack &amp; AI goals
+                  Tell us your skills &amp; goals
                 </h2>
                 <p className="text-[14px] text-[#4B5D78] mt-1">
                   We save this to tailor your IT &amp; AI course roadmap.

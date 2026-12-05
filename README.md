@@ -1,6 +1,6 @@
-# Darija AI Tutor
+# Mo3allim: Learn · Build · Grow
 
-IT course marketplace for Algerian students with an AI tutor that speaks Algerian Darija (Gemini).
+IT course marketplace for Algerian students with an AI tutor inside every lesson (Gemini). The site and AI answer in English by default; the AI also understands French and Darija and replies in the language the student writes in.
 
 | Folder | What | Status |
 |---|---|---|
@@ -25,16 +25,16 @@ npm run dev
 ```
 PHP on this PC is portable: `C:\Users\azrhi\tools\php` (add it to PATH).
 
-Demo accounts (password `password`): `student@demo.dz` (no onboarding yet), `teacher@demo.dz` (owns all courses).
+Demo accounts (password `password`): `student@demo.dz` (no onboarding yet), `teacher@demo.dz` (owns all courses). Older accounts `student@lumenandslate.edu` / `elena@lumenandslate.edu` (password `password123`) are also seeded.
 
 ## AI features and where they live
 | Feature | Page | Backend |
 |---|---|---|
-| Darija tutor on each lesson | `/courses/{id}`, "AI Tutor" tab | `POST /api/ai/chat` mode `tutor` + `video_id` |
+| AI tutor on each lesson | `/courses/{id}`, "AI Tutor" tab | `POST /api/ai/chat` mode `tutor` + `video_id` |
 | Quiz with hints (answer revealed only at attempt 3) | `/courses/{id}`, "Quiz" tab | mode `grader` + `question_id` |
 | Code exercise checker | `/courses/{id}`, "Exercise" tab | mode `grader`, kind `code` |
 | Personal roadmap (after onboarding) | `/roadmap` | mode `roadmap` (reads learner profile), `GET /api/ai/roadmap` |
-| Explain in Darija | `/explain` | mode `explain` |
+| Explain it simply | `/explain` | mode `explain` |
 | Floating guide | 💬 bubble on every page | mode `guide` |
 | 🎓 **Teach it back**: student explains the lesson to "Sami" (AI plays a beginner), then gets a score, gaps and misconceptions | `/courses/{id}`, "Teach it back" tab | modes `teachback` + `teachback_eval` |
 | 🔁 **Proactive help**: 2 rewinds in 90s / 20s pause / "Rani ma fhamtch hna" → Ostad explains that moment unasked | video player on `/courses/{id}` | mode `nudge` (also logged in teacher stats) |
@@ -47,7 +47,7 @@ Prompts: `backend-0usama/app/AI/Prompts.php`. Test all AI routes: `bash scripts/
 1. Login `student@demo.dz` → onboarding (goal: DevOps) → redirected to **My Roadmap** → Generate → Linux → Git → Docker → Kubernetes.
 2. Open **Docker from zero** → lesson "04 · Volumes" → AI Tutor: "chno howa volume w 3lach nesta3mlouh?"
 3. Quiz tab → pick a wrong answer → hint, no answer.
-4. **Explain in Darija** → "Try a Docker error" → explanation + course suggestion.
+4. **Explain it simply** → "Try a Docker error" → explanation + course suggestion.
 5. Back on Docker: **Teach it back** tab → explain volumes badly ("volume howa copie ta3 el container") → Sami questions you → **Evaluate me** → score + gaps.
 6. Rewind the video twice (or click **😕 Rani ma fhamtch hna**) → Ostad pops up with an explanation.
 7. **Daily Review** → your weak points from steps 3 and 5 → 5-minute quiz on them.

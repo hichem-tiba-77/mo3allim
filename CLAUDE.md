@@ -1,6 +1,6 @@
-# Darija AI Tutor: hackathon project (education theme)
+# Mo3allim: hackathon project (education theme)
 
-IT course marketplace for Algerian students; every course has an AI tutor that speaks Algerian Darija.
+IT course marketplace for Algerian students; every course has an AI tutor. Brand: Mo3allim (logo in frontend/public/logo-*.png; navy #002655, green #03BE89/#03925D/#037A4E, yellow #F2B711; display font Outfit).
 **Time box: under 2 hours. A working demo beats completeness. No extra features beyond PLAN.md.**
 
 ## Layout (since the merge)
@@ -16,7 +16,7 @@ IT course marketplace for Algerian students; every course has an AI tutor that s
 - Gemini is called ONLY from Laravel. Key in `backend-0usama/.env` (`GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_FALLBACK_MODEL`).
 - Keep `AI-kit-Darija-tutor.md` and README.md in sync with the code.
 - Missing key / Gemini failure => HTTP 503 `{ok:false, error}`, and the UI shows the message. Never crash.
-- Darija default = Latin letters (3, 7, 9, 5); IT terms stay in English/French. Chat bubbles use `dir="auto"`.
+- Everything is English by default (UI, course content, AI). The AI mirrors the student's language if they write in French/Darija/Arabic. Chat bubbles use `dir="auto"`.
 
 ## Run
 See README.md (backend-0usama on :8000, frontend on :3000). `bash scripts/smoke.sh` tests the AI routes.

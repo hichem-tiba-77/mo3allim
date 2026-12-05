@@ -3,14 +3,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { SiteShell } from "@/components/SiteShell";
-import {
-  PerforatedStamp,
-  RevealBlock,
-  RevealHeadline,
-} from "@/components/motion-primitives";
+import { Search, Sparkles } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { api, ApiCourse } from "@/lib/api";
-import { COURSES } from "@/data/education";
 
 export default function CoursesCatalogPage() {
   const { user, courses: apiCourses, refreshCourses, openAuthModal } = useAuth();
@@ -32,31 +27,17 @@ export default function CoursesCatalogPage() {
     }
   }, [user, refreshCourses]);
 
-  // Use live Laravel courses when available, or gracefully fall back to curated studio tracks
-  const displayCourses: ApiCourse[] = useMemo(() => {
-    if (apiCourses.length > 0) return apiCourses;
-    return COURSES.map((c, idx) => ({
-      id: idx + 1,
-      teacher_id: 1,
-      title: c.subtitle,
-      slug: c.id,
-      subtitle: c.format,
-      description: c.note,
-      track_number: c.number,
-      level: "intermediate",
-      duration_weeks: parseInt(c.duration, 10) || 6,
-      max_seats: parseInt(c.seats, 10) || 12,
-      price: c.price,
-      tags: [c.title, "Applied AI"],
-      prerequisites: ["Git", "REST APIs"],
-      is_published: true,
-      teacher: { id: 1, name: c.mentor, email: "elena@lumenandslate.edu" },
-    }));
-  }, [apiCourses]);
+  const displayCourses: ApiCourse[] = apiCourses;
+  const [trackFilter, setTrackFilter] = useState<string>("all");
+  const tracks = useMemo(
+    () => Array.from(new Set(apiCourses.map((c) => c.track).filter(Boolean))) as string[],
+    [apiCourses]
+  );
 
   const filteredCourses = useMemo(() => {
     return displayCourses.filter((c) => {
       if (levelFilter !== "all" && c.level !== levelFilter) return false;
+      if (trackFilter !== "all" && c.track !== trackFilter) return false;
       if (onlyRecommended && (!c.match_score || c.match_score <= 0)) {
         return false;
       }
@@ -69,7 +50,7 @@ export default function CoursesCatalogPage() {
       }
       return true;
     });
-  }, [displayCourses, levelFilter, onlyRecommended, search]);
+  }, [displayCourses, levelFilter, trackFilter, onlyRecommended, search]);
 
   const handleEnroll = async (courseId: number) => {
     if (!user) {
@@ -98,48 +79,55 @@ export default function CoursesCatalogPage() {
         <div className="mx-auto max-w-[1360px] px-5 md:px-10">
           {/* Header */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
-            <div className="lg:col-span-7 space-y-5">
-              <RevealHeadline
-                className="text-[clamp(2.6rem,5.4vw,5rem)] text-[#002655]"
-                lines={[
-                  { text: "All studio tracks," },
-                  { text: "built for AI craft", accent: true, italic: true },
-                ]}
-              />
-              <RevealBlock delay={0.1}>
-                <p className="text-[16px] md:text-[18px] leading-[1.6] text-[#4B5D78] max-w-[540px]">
-                  Every cohort is capped for real code reviews, eval critiques,
-                  and calm mentorship. Filter by level or match against your
-                  saved IT stack.
-                </p>
-              </RevealBlock>
+            <div className="lg:col-span-7 space-y-4">
+              <p className="text-[13px] font-semibold tracking-[0.12em] text-[#037A4E] uppercase">Course catalog</p>
+              <h1 className="font-display text-[clamp(2.4rem,4.6vw,3.8rem)] leading-[1.05]">
+                Learn IT, <span className="brand-text-gradient">with a tutor in every lesson.</span>
+              </h1>
+              <p className="text-[17px] leading-[1.6] text-[#4B5D78] max-w-[560px]">
+                Every course comes with an AI tutor that knows the lessons, quizzes, a code checker and Teach-back.
+                Start with a free course, pay in DZD when you&apos;re ready.
+              </p>
             </div>
 
             <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-3">
               {user?.role === "teacher" && (
                 <Link
                   href="/studio/teacher"
-                  className="px-5 py-2.5 rounded-full bg-[#037A4E] text-[#F1F7F4] text-[14px] font-medium hover:bg-[#002655] transition-colors"
+                  className="px-5 py-2.5 rounded-xl brand-gradient text-white text-[14px] font-semibold hover:brightness-110 transition"
                 >
                   + Publish new course
                 </Link>
               )}
               <Link
-                href="/profile"
-                className="px-5 py-2.5 rounded-full border border-[#002655]/20 bg-[#F1F7F4] hover:bg-[#DCEEE6] text-[14px] font-medium transition-colors"
+                href={user ? "/roadmap" : "/profile"}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#002655]/15 bg-white hover:border-[#002655]/30 text-[14px] font-semibold transition"
               >
-                {user ? "View my profile" : "Sign in for recommendations"}
+                <Sparkles size={16} className="text-[#037A4E]" /> {user ? "My AI roadmap" : "Sign in for recommendations"}
               </Link>
             </div>
           </div>
 
           {/* Filters Bar */}
-          <div className="paper-surface rounded-2xl p-4 md:p-5 border border-[#002655]/12 mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="rounded-2xl bg-white p-4 md:p-5 border border-[#002655]/8 mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
+              {["all", ...tracks].map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTrackFilter(t)}
+                  className={`px-4 py-1.5 rounded-full text-[13px] font-semibold transition-colors cursor-pointer ${
+                    trackFilter === t ? "brand-gradient text-white" : "bg-white border border-[#002655]/12 text-[#002655] hover:border-[#002655]/30"
+                  }`}
+                >
+                  {t === "all" ? "All tracks" : t}
+                </button>
+              ))}
+              <span className="mx-1 h-5 w-px bg-[#002655]/15" aria-hidden />
               {(["all", "beginner", "intermediate", "advanced"] as const).map(
                 (lvl) => (
                   <button
-                    key={lvl}
+                    key={lvl === "all" ? "All levels" : lvl}
                     type="button"
                     onClick={() => setLevelFilter(lvl)}
                     className={`px-4 py-1.5 rounded-full text-[13px] font-medium capitalize transition-colors cursor-pointer ${
@@ -168,13 +156,17 @@ export default function CoursesCatalogPage() {
               )}
             </div>
 
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search AI agents, RAG, Laravel..."
-              className="w-full md:w-[280px] rounded-full border border-[#002655]/18 bg-[#F1F7F4] px-4 py-2 text-[14px] text-[#002655]"
-            />
+            <label className="relative w-full md:w-[280px]">
+              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4B5D78]" aria-hidden />
+              <span className="sr-only">Search courses</span>
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search Docker, Git, React..."
+                className="w-full rounded-xl border border-[#002655]/15 bg-white pl-10 pr-4 py-2.5 text-[14px] text-[#002655] outline-none focus:border-[#03925D] focus:ring-2 focus:ring-[#03BE89]/25"
+              />
+            </label>
           </div>
 
           {feedback && (
@@ -187,37 +179,25 @@ export default function CoursesCatalogPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {filteredCourses.map((course, idx) => {
               const isEnrolled = enrolledIds.includes(course.id);
-              const stampColors = ["#037A4E", "#E5533D", "#F2B711", "#002655"];
-              const stampColor = stampColors[idx % stampColors.length];
-
               return (
                 <article
                   key={course.id}
-                  className="paper-surface rounded-2xl p-6 border border-[#002655]/12 shadow-[0_14px_38px_rgba(0,38,85,0.07)] flex flex-col justify-between"
+                  className="group rounded-2xl bg-white p-6 border border-[#002655]/8 shadow-[0_1px_2px_rgba(0,38,85,0.04)] hover:shadow-[0_16px_40px_rgba(0,38,85,0.10)] hover:-translate-y-0.5 transition-all flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-4 mb-5">
-                      <div>
-                        <span className="font-mono-data text-[12px] text-[#4B5D78]">
-                          Track {course.track_number ?? `0${idx + 1}`} ·{" "}
-                          <span className="capitalize">{course.level}</span>
-                        </span>
-                        <h2 className="font-display text-[26px] leading-tight text-[#002655] mt-1">
-                          {course.title}
-                        </h2>
-                        {course.subtitle && (
-                          <p className="font-handwriting text-[22px] text-[#037A4E] leading-snug mt-0.5">
-                            {course.subtitle}
-                          </p>
-                        )}
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <div className="flex items-center gap-2 text-[12px] font-semibold">
+                        <span className="rounded-full bg-[#002655]/6 px-2.5 py-1">{course.track ?? "IT"}</span>
+                        <span className="rounded-full bg-[#002655]/6 px-2.5 py-1 capitalize">{course.level}</span>
                       </div>
-                      <PerforatedStamp
-                        color={stampColor}
-                        label={(course.price === 0 ? "Free" : `${course.price} DZD`)}
-                        sublabel={`${course.duration_weeks}W`}
-                      />
+                      <span className={`font-display text-[17px] ${course.price === 0 ? "text-[#037A4E]" : ""}`}>
+                        {course.price === 0 ? "Free" : `${course.price.toLocaleString("en-US")} DZD`}
+                      </span>
                     </div>
-
+                    <h2 className="font-display text-[22px] leading-snug text-[#002655] group-hover:text-[#037A4E] transition-colors">
+                      <Link href={`/courses/${course.id}`}>{course.title}</Link>
+                    </h2>
+                    <p className="mt-1 mb-3 text-[13px] text-[#037A4E] font-medium">🤖 AI tutor · Quiz · Code checker · Teach-back</p>
                     <p className="text-[15px] leading-[1.6] text-[#4B5D78] mb-5">
                       {course.description}
                     </p>
@@ -238,24 +218,22 @@ export default function CoursesCatalogPage() {
 
                   <div className="pt-4 border-t border-[#002655]/12 flex items-center justify-between gap-3">
                     <div className="text-[12px] text-[#4B5D78]">
-                      <span className="font-mono-data block">
-                        {course.learners_count ?? 0}/{course.max_seats} seats
-                      </span>
-                      <span>Mentor: {course.teacher?.name ?? "Elena M."}</span>
+                      <span className="block font-semibold text-[#002655]">{course.teacher?.name ?? "Mo3allim teacher"}</span>
+                      <span>{course.learners_count ?? 0} learners</span>
                     </div>
 
                     <div className="flex items-center gap-2">
                       <Link
                         href={`/courses/${course.id}`}
-                        className="px-4 py-2.5 rounded-full border border-[#002655]/20 bg-[#F1F7F4] hover:bg-[#DCEEE6] text-[#002655] text-[13px] font-medium transition-colors"
+                        className="px-4 py-2.5 rounded-xl border border-[#002655]/15 bg-white hover:border-[#002655]/30 text-[#002655] text-[13px] font-semibold transition"
                       >
-                        Watch videos
+                        Open
                       </Link>
                       <button
                         type="button"
                         disabled={isEnrolled}
                         onClick={() => handleEnroll(course.id)}
-                        className="px-5 py-2.5 rounded-full bg-[#037A4E] hover:bg-[#002655] text-[#F1F7F4] text-[13px] font-medium transition-colors cursor-pointer disabled:opacity-45"
+                        className="px-4 py-2.5 rounded-xl brand-gradient hover:brightness-110 text-white text-[13px] font-semibold transition cursor-pointer disabled:opacity-50"
                       >
                         {isEnrolled
                           ? "Enrolled"
@@ -269,6 +247,12 @@ export default function CoursesCatalogPage() {
               );
             })}
           </div>
+          {apiCourses.length === 0 && (
+            <p className="text-[15px] text-[#4B5D78]">Loading courses... (the backend must be running on port 8000)</p>
+          )}
+          {apiCourses.length > 0 && filteredCourses.length === 0 && (
+            <p className="text-[15px] text-[#4B5D78]">No course matches these filters.</p>
+          )}
         </div>
       </section>
     </SiteShell>

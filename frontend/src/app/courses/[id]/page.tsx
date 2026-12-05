@@ -82,9 +82,9 @@ function CourseVideoStudioContent() {
               <RevealHeadline
                 className="text-[clamp(2.2rem,4.5vw,4rem)] text-[#002655] mt-3"
                 lines={[
-                  { text: course?.title ?? "Studio Video Track" },
+                  { text: course?.title ?? "Course" },
                   {
-                    text: course?.subtitle ?? "Watch & build along",
+                    text: course?.subtitle ?? "Learn with your AI tutor",
                     accent: true,
                     italic: true,
                   },
@@ -93,8 +93,8 @@ function CourseVideoStudioContent() {
             </div>
 
             <div className="font-mono-data text-[13px] text-[#4B5D78] bg-[#F1F7F4] px-4 py-2 rounded-full border border-[#002655]/12">
-              {videos.length} lessons · Mentor:{" "}
-              {course?.teacher?.name ?? "Elena M."}
+              {videos.length} lessons · Teacher:{" "}
+              {course?.teacher?.name ?? "Mo3allim"}
             </div>
           </div>
 
@@ -129,9 +129,8 @@ function CourseVideoStudioContent() {
                 </p>
               )}
 
-              <p className="font-handwriting text-[23px] text-[#037A4E] mt-4">
-                Lesson notes &amp; transcript are indexed for your AI study
-                mentor.
+              <p className="text-[14px] font-semibold tracking-wide text-[#037A4E] mt-4">
+                🤖 Your AI tutor has read this lesson. Ask it anything in the panel.
               </p>
             </div>
 

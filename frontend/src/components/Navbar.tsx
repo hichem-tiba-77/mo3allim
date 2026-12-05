@@ -2,199 +2,154 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useScroll, useReducedMotion } from "framer-motion";
+import { Menu, X } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { Brand } from "@/components/Brand";
 import { EXPO_EASE } from "./motion-primitives";
 
 interface NavbarProps {
   onOpenEnroll: () => void;
 }
 
+const LINKS = [
+  { href: "/courses", label: "Courses" },
+  { href: "/roadmap", label: "My Roadmap" },
+  { href: "/review", label: "Daily Review" },
+  { href: "/explain", label: "Explain" },
+];
+
 export function Navbar({ onOpenEnroll }: NavbarProps) {
-  const { user, openAuthModal } = useAuth();
-  const { scrollY, scrollYProgress } = useScroll();
+  const { user, openAuthModal, logout } = useAuth();
+  const pathname = usePathname();
+  const { scrollY } = useScroll();
   const prefersReduced = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [logoHovered, setLogoHovered] = useState(false);
-  const [ctaHovered, setCtaHovered] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    const unsubY = scrollY.on("change", (latest) => {
-      setScrolled(latest > 40);
-    });
-    const unsubP = scrollYProgress.on("change", (latest) => {
-      setProgress(latest);
-    });
-    return () => {
-      unsubY();
-      unsubP();
-    };
-  }, [scrollY, scrollYProgress]);
+  useEffect(() => scrollY.on("change", (y) => setScrolled(y > 24)), [scrollY]);
+  useEffect(() => setMobileOpen(false), [pathname]);
 
-  // Linear time mapping: 6:48 (408 mins) to 20:36 (1236 mins), rounded to 5 minutes
-  const totalMinutes = Math.round((408 + progress * (1236 - 408)) / 5) * 5;
-  const hours = Math.floor(totalMinutes / 60);
-  const mins = totalMinutes % 60;
-  const timeFormatted = `${hours}:${mins.toString().padStart(2, "0")}`;
-
-  let timeLabel = "Dusk";
-  if (totalMinutes < 10 * 60) timeLabel = "Morning";
-  else if (totalMinutes < 14 * 60) timeLabel = "Midday";
-  else if (totalMinutes < 18 * 60) timeLabel = "Afternoon";
-  else if (totalMinutes < 19 * 60 + 54) timeLabel = "Golden hour";
-
-  const isCoralDot = totalMinutes >= 18 * 60 + 30;
-
-  // Sun position along dashed arc: x from 3 to 29, arc y from 14 up to 3 and down to 14
-  const angle = Math.PI * (1 - progress);
-  const dotX = 16 + Math.cos(angle) * 12;
-  const dotY = 15 - Math.sin(angle) * 10;
+  const studioHref = user?.role === "teacher" ? "/studio/teacher" : "/studio/student";
+  const isActive = (href: string) => pathname === href || (href !== "/" && pathname?.startsWith(href));
 
   return (
     <motion.header
-      initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: -16 }}
+      initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1.6, ease: EXPO_EASE }}
-      className="fixed top-3 left-0 right-0 z-40 px-4 md:px-10 pointer-events-none"
+      transition={{ duration: 0.8, ease: EXPO_EASE }}
+      className="fixed top-3 left-0 right-0 z-40 px-3 md:px-8"
     >
       <nav
         aria-label="Primary navigation"
-        className={`mx-auto max-w-[1360px] flex items-center justify-between rounded-full px-4 md:px-6 py-2.5 transition-all duration-500 pointer-events-auto ${
-          scrolled
-            ? "bg-[#F1F7F4] border border-[#002655]/12 shadow-[0_8px_28px_rgba(0,38,85,0.08)]"
-            : "bg-transparent border border-transparent"
+        className={`mx-auto max-w-[1280px] flex items-center justify-between rounded-2xl px-4 md:px-5 py-2.5 transition-all duration-300 ${
+          scrolled || mobileOpen
+            ? "bg-white/90 backdrop-blur-md border border-[#002655]/10 shadow-[0_8px_30px_rgba(0,38,85,0.08)]"
+            : "bg-white/60 backdrop-blur-sm border border-transparent"
         }`}
       >
-        {/* Left: Logo + Brand */}
-        <Link
-          href="/"
-          onMouseEnter={() => setLogoHovered(true)}
-          onMouseLeave={() => setLogoHovered(false)}
-          className="flex items-center gap-2.5 group rounded-full pr-2"
-        >
-          <motion.svg
-            width="28"
-            height="24"
-            viewBox="0 0 28 24"
-            fill="none"
-            aria-hidden="true"
-            animate={{ rotate: logoHovered || prefersReduced ? 0 : -8 }}
-            transition={{ duration: 0.45, ease: EXPO_EASE }}
-          >
-            <circle cx="14" cy="9" r="5" fill="#F2B711" />
-            <path
-              d="M3 16.5C6.5 14.5 9.5 14.5 13 16.5C16.5 18.5 19.5 18.5 25 16.5"
-              stroke="#037A4E"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-            <path
-              d="M5 20.5C8.5 18.5 11.5 18.5 15 20.5C18.5 22.5 21 22 24 20.5"
-              stroke="#7FDDBE"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </motion.svg>
-          <span className="font-display text-[19px] tracking-[-0.02em] text-[#002655]">
-            Lumen &amp; Slate
-          </span>
+        <Link href="/" aria-label="Mo3allim home" className="rounded-lg">
+          <Brand size={34} />
         </Link>
 
-        {/* Center: Links */}
-        <div className="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#002655]">
-          <Link href="/courses" className="link-sweep py-0.5">
-            Courses
-          </Link>
-          <Link href="/roadmap" className="link-sweep py-0.5">
-            My Roadmap
-          </Link>
-          <Link href="/explain" className="link-sweep py-0.5">
-            Explain
-          </Link>
-          <Link href="/review" className="link-sweep py-0.5">
-            Daily Review
-          </Link>
-          <Link href="/profile" className="link-sweep py-0.5">
-            Profile
-          </Link>
-          <Link href="/#letters" className="link-sweep py-0.5">
-            Letters
-          </Link>
+        <div className="hidden lg:flex items-center gap-1 text-[14.5px] font-medium">
+          {LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`px-3.5 py-2 rounded-xl transition-colors ${
+                isActive(l.href)
+                  ? "bg-[#03BE89]/12 text-[#037A4E]"
+                  : "text-[#002655] hover:bg-[#002655]/5"
+              }`}
+            >
+              {l.label}
+            </Link>
+          ))}
         </div>
 
-        {/* Right: Sun Arc Clock + Enroll Pill */}
-        <div className="flex items-center gap-4">
-          <div
-            className="hidden sm:flex items-center gap-2.5 text-[13px] text-[#002655]"
-            aria-label={`Studio time ${timeFormatted}, ${timeLabel}`}
-          >
-            <svg
-              width="32"
-              height="18"
-              viewBox="0 0 32 18"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M4 15 A 12 10 0 0 1 28 15"
-                stroke="#002655"
-                strokeOpacity="0.3"
-                strokeWidth="1.2"
-                strokeDasharray="2 2.5"
-              />
-              <circle
-                cx={dotX}
-                cy={dotY}
-                r="3"
-                fill={isCoralDot ? "#E5533D" : "#F2B711"}
-              />
-            </svg>
-            <span className="font-mono-data text-[13px] font-medium tabular-nums">
-              {timeFormatted}
-            </span>
-            <span className="text-[#4B5D78] text-[13px] hidden lg:inline">
-              {timeLabel}
-            </span>
-          </div>
-
+        <div className="flex items-center gap-2">
           {user ? (
-            <Link
-              href={
-                user.role === "teacher" ? "/studio/teacher" : "/studio/student"
-              }
-              className="rounded-full border border-[#002655]/20 bg-[#F1F7F4] hover:bg-[#DCEEE6] text-[#002655] px-3.5 py-2 text-[13px] md:text-[14px] font-medium transition-colors"
-            >
-              My Studio
-            </Link>
+            <>
+              <Link
+                href={studioHref}
+                className="hidden sm:inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-[14px] font-medium text-[#002655] hover:bg-[#002655]/5 transition-colors"
+              >
+                <span className="h-7 w-7 rounded-full brand-gradient text-white text-[12px] font-bold flex items-center justify-center">
+                  {user.name.slice(0, 1).toUpperCase()}
+                </span>
+                {user.role === "teacher" ? "Teacher studio" : "My space"}
+              </Link>
+              <button
+                type="button"
+                onClick={logout}
+                className="hidden md:inline-flex rounded-xl px-3 py-2 text-[14px] text-[#4B5D78] hover:text-[#002655] hover:bg-[#002655]/5 cursor-pointer transition-colors"
+              >
+                Sign out
+              </button>
+            </>
           ) : (
             <button
               type="button"
               onClick={openAuthModal}
-              className="rounded-full border border-[#002655]/20 bg-[#F1F7F4] hover:bg-[#DCEEE6] text-[#002655] px-3.5 py-2 text-[13px] md:text-[14px] font-medium cursor-pointer transition-colors"
+              className="rounded-xl px-3.5 py-2 text-[14px] font-medium text-[#002655] hover:bg-[#002655]/5 cursor-pointer transition-colors"
             >
               Sign in
             </button>
           )}
 
+          {!user && (
+            <button
+              type="button"
+              onClick={onOpenEnroll}
+              className="hidden sm:inline-flex rounded-xl brand-gradient text-white px-4 py-2 text-[14px] font-semibold shadow-[0_6px_18px_rgba(3,146,93,0.35)] hover:brightness-110 cursor-pointer transition"
+            >
+              Start learning free
+            </button>
+          )}
+
           <button
             type="button"
-            onClick={onOpenEnroll}
-            onMouseEnter={() => setCtaHovered(true)}
-            onMouseLeave={() => setCtaHovered(false)}
-            className="relative overflow-hidden rounded-full bg-[#037A4E] text-[#F1F7F4] px-4 py-2 text-[14px] font-medium cursor-pointer transition-colors"
+            onClick={() => setMobileOpen((o) => !o)}
+            className="lg:hidden h-10 w-10 rounded-xl flex items-center justify-center text-[#002655] hover:bg-[#002655]/5 cursor-pointer"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
           >
-            <motion.span
-              aria-hidden="true"
-              className="absolute inset-0 bg-[#002655]"
-              initial={{ y: "102%" }}
-              animate={{ y: ctaHovered ? "0%" : "102%" }}
-              transition={{ duration: 0.4, ease: EXPO_EASE }}
-            />
-            <span className="relative z-10">Enroll in a cohort</span>
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </nav>
+
+      {mobileOpen && (
+        <div className="lg:hidden mx-auto max-w-[1280px] mt-2 rounded-2xl bg-white border border-[#002655]/10 shadow-[0_12px_40px_rgba(0,38,85,0.12)] p-2">
+          {LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`block px-4 py-3 rounded-xl text-[15px] font-medium ${
+                isActive(l.href) ? "bg-[#03BE89]/12 text-[#037A4E]" : "text-[#002655] hover:bg-[#002655]/5"
+              }`}
+            >
+              {l.label}
+            </Link>
+          ))}
+          {user && (
+            <>
+              <Link href={studioHref} className="block px-4 py-3 rounded-xl text-[15px] font-medium text-[#002655] hover:bg-[#002655]/5">
+                {user.role === "teacher" ? "Teacher studio" : "My space"}
+              </Link>
+              <button
+                type="button"
+                onClick={logout}
+                className="w-full text-left px-4 py-3 rounded-xl text-[15px] text-[#4B5D78] hover:bg-[#002655]/5 cursor-pointer"
+              >
+                Sign out
+              </button>
+            </>
+          )}
+        </div>
+      )}
     </motion.header>
   );
 }

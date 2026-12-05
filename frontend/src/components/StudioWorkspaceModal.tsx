@@ -229,7 +229,7 @@ export function StudioWorkspaceModal() {
                   </h3>
                   {myCourses.length === 0 ? (
                     <p className="text-[14px] text-[#4B5D78]">
-                      You haven’t enrolled in a cohort yet. Pick a recommended
+                      You haven’t enrolled in a course yet. Pick a recommended
                       track below.
                     </p>
                   ) : (

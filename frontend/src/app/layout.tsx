@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Young_Serif, Figtree, Caveat, DM_Mono } from "next/font/google";
+import { Outfit, Figtree, Caveat, DM_Mono } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
 
-const youngSerif = Young_Serif({
-  weight: "400",
+// Display font: rounded geometric sans, close to the Mo3allim wordmark.
+const outfit = Outfit({
+  weight: ["500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
@@ -32,9 +33,9 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lumen & Slate — Learn & Build with AI",
+  title: "Mo3allim — Learn · Build · Grow",
   description:
-    "Nine studio-led AI courses built around deep focus, live mentorship, and unhurried engineering craft.",
+    "IT courses for Algerian students with an AI tutor that knows every lesson, notices when you're stuck, and remembers your mistakes until you master them.",
 };
 
 export default function RootLayout({
@@ -45,7 +46,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${youngSerif.variable} ${figtree.variable} ${caveat.variable} ${dmMono.variable} h-full antialiased scroll-smooth`}
+      className={`${outfit.variable} ${figtree.variable} ${caveat.variable} ${dmMono.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-[#F7FAF9] text-[#002655] selection:bg-[#F2B711] selection:text-[#002655]">
         <Providers>{children}</Providers>
