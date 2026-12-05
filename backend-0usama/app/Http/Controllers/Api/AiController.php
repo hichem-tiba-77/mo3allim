@@ -6,6 +6,7 @@ use App\AI\Prompts;
 use App\Http\Controllers\Controller;
 use App\Models\Course;
 use App\Models\CourseVideo;
+use App\Models\Misconception;
 use App\Models\QuizQuestion;
 use App\Models\TutorQuestion;
 use App\Services\GeminiService;
@@ -24,7 +25,7 @@ class AiController extends Controller
     public function chat(Request $request): JsonResponse
     {
         $v = $request->validate([
-            'mode' => 'required|in:tutor,guide,explain,roadmap,grader,quiz',
+            'mode' => 'required|in:tutor,guide,explain,roadmap,grader,quiz,teachback,teachback_eval,nudge',
             'message' => 'nullable|string|max:8000',
             'context' => 'nullable|array',
             'history' => 'nullable|array|max:20',
@@ -44,7 +45,7 @@ class AiController extends Controller
 
         // Default language from nothing -> Darija Latin (prompts handle it).
         // Fill context from the DB when ids are given, so the frontend only sends ids.
-        if ($mode === 'tutor' && $videoId) {
+        if (in_array($mode, ['tutor', 'teachback', 'teachback_eval', 'nudge'], true) && $videoId) {
             $video = CourseVideo::with('course')->find($videoId);
             $context = array_merge([
                 'course_title' => $video->course->title,
@@ -53,8 +54,19 @@ class AiController extends Controller
             ], $context);
             $v['course_id'] ??= $video->course_id;
         }
+        // Student memory: past confusions, so the tutor can say "remember when you mixed up X?".
+        if (in_array($mode, ['tutor', 'nudge'], true) && $user) {
+            $context['memory'] = Misconception::memoryFor($user->id);
+        }
+        if ($mode === 'teachback_eval') {
+            $message = 'Evaluate my explanation now.';
+        }
+        if ($mode === 'nudge') {
+            $message = 'I did not ask anything, but I seem stuck on this part. Help me proactively.';
+        }
         if ($mode === 'grader' && ! empty($v['question_id'])) {
             $q = QuizQuestion::find($v['question_id']);
+            $v['course_id'] ??= $q->course_id;
             $context = array_merge($context, [
                 'kind' => 'qcm',
                 'question' => $q->question,
@@ -107,6 +119,29 @@ class AiController extends Controller
         }
         if ($mode === 'grader') {
             $result = $this->normalizeGrade($result, $context);
+            if (! $result['correct'] && $result['misconception'] && $user) {
+                Misconception::remember($user->id, $v['course_id'] ?? null, $result['misconception'], $result['feedback'], 'quiz');
+            }
+        }
+        if ($mode === 'teachback_eval') {
+            $result = $this->normalizeTeachback($result);
+            if ($user) {
+                foreach ($result['misconceptions'] as $m) {
+                    Misconception::remember($user->id, $v['course_id'] ?? null, $m['concept'], $m['note'], 'teachback');
+                }
+                foreach ($result['gaps'] as $g) {
+                    Misconception::remember($user->id, $v['course_id'] ?? null, $g['concept'], $g['why'], 'teachback');
+                }
+            }
+        }
+        if ($mode === 'nudge' && ! empty($v['course_id']) && $user) {
+            // Shows up in the teacher's "where students get stuck" table.
+            TutorQuestion::create([
+                'user_id' => $user->id,
+                'course_id' => $v['course_id'],
+                'section_title' => $context['section_title'] ?? null,
+                'question' => '🔁 Auto-detected: '.($context['signal'] ?? 'stuck').' around '.($context['at'] ?? '?'),
+            ]);
         }
         if ($mode === 'quiz') {
             $result = ['questions' => self::normalizeQuiz($result['questions'] ?? [])];
@@ -216,7 +251,88 @@ class AiController extends Controller
             'hint' => $correct ? '' : (string) ($g['hint'] ?? ''),
             'correct_answer_revealed' => $revealed,
             'correct_answer' => $revealed ? $answer : null,
+            'misconception' => $correct ? null : (is_string($g['misconception'] ?? null) && $g['misconception'] !== 'null' ? $g['misconception'] : null),
         ];
+    }
+
+    private function normalizeTeachback(array $r): array
+    {
+        $pairs = fn ($list, $a, $b) => array_values(array_filter(array_map(fn ($x) => [
+            'concept' => (string) ($x['concept'] ?? ''), $b => (string) ($x[$b] ?? ''),
+        ], array_slice((array) $list, 0, 4)), fn ($x) => $x['concept'] !== ''));
+
+        return [
+            'score' => max(0, min(100, (int) ($r['score'] ?? 0))),
+            'verdict' => (string) ($r['verdict'] ?? ''),
+            'understood' => array_values(array_map('strval', array_slice((array) ($r['understood'] ?? []), 0, 5))),
+            'gaps' => $pairs($r['gaps'] ?? [], 'concept', 'why'),
+            'misconceptions' => $pairs($r['misconceptions'] ?? [], 'concept', 'note'),
+            'advice' => (string) ($r['advice'] ?? ''),
+        ];
+    }
+
+    /** GET /api/ai/memory: the student's weak points (unresolved first). */
+    public function memory(Request $request): JsonResponse
+    {
+        $items = Misconception::with('course:id,title')->where('user_id', $request->user()->id)
+            ->orderByRaw('resolved_at IS NOT NULL')->orderByDesc('times_seen')->latest()->get();
+
+        return response()->json(['ok' => true, 'items' => $items]);
+    }
+
+    /** GET /api/ai/review: today's review quiz, one AI call covering up to 5 due weak points. */
+    public function review(Request $request): JsonResponse
+    {
+        $due = Misconception::with('course:id,title')->where('user_id', $request->user()->id)
+            ->whereNull('resolved_at')
+            ->where(fn ($q) => $q->whereNull('next_review_at')->orWhere('next_review_at', '<=', now()))
+            ->orderByDesc('times_seen')->limit(5)->get();
+
+        if ($due->isEmpty()) {
+            return response()->json(['ok' => true, 'questions' => [], 'due' => 0]);
+        }
+
+        $context = ['weak_points' => $due->map(fn ($m) => [
+            'id' => $m->id, 'concept' => $m->concept, 'note' => $m->note, 'course' => $m->course?->title,
+        ])->all()];
+
+        try {
+            $data = $this->gemini->generate(Prompts::system('review', $context, '[]'), 'Generate my review quiz now.', [], true);
+        } catch (RuntimeException $e) {
+            return response()->json(['ok' => false, 'error' => $e->getMessage()], 503);
+        }
+
+        $ids = $due->pluck('concept', 'id');
+        $questions = [];
+        foreach (($data['questions'] ?? []) as $q) {
+            $id = (int) ($q['misconception_id'] ?? 0);
+            $norm = self::normalizeQuiz([$q]);
+            if ($ids->has($id) && $norm) {
+                $questions[] = ['misconception_id' => $id, 'concept' => $ids[$id]] + $norm[0];
+            }
+        }
+
+        return response()->json(['ok' => true, 'questions' => $questions, 'due' => $due->count()]);
+    }
+
+    /** POST /api/ai/review/answer {misconception_id, correct}: spaced repetition (1, 3, 7 days; 3 in a row = mastered). */
+    public function reviewAnswer(Request $request): JsonResponse
+    {
+        $v = $request->validate(['misconception_id' => 'required|integer', 'correct' => 'required|boolean']);
+        $m = Misconception::where('user_id', $request->user()->id)->findOrFail($v['misconception_id']);
+
+        if ($v['correct']) {
+            $streak = $m->streak + 1;
+            $m->update([
+                'streak' => $streak,
+                'next_review_at' => now()->addDays([1, 3, 7][min($streak - 1, 2)]),
+                'resolved_at' => $streak >= 3 ? now() : null,
+            ]);
+        } else {
+            $m->update(['streak' => 0, 'times_seen' => $m->times_seen + 1, 'next_review_at' => now()->addDay()]);
+        }
+
+        return response()->json(['ok' => true, 'item' => $m->fresh()]);
     }
 
     public static function normalizeQuiz(array $questions): array

@@ -4,28 +4,36 @@ import React, { useState } from "react";
 import { ChatBox } from "@/components/ai/ChatBox";
 import { QuizPanel } from "@/components/ai/QuizPanel";
 import { CodeChecker } from "@/components/ai/CodeChecker";
+import { TeachBack } from "@/components/ai/TeachBack";
 
 interface Props {
   courseId: number;
   videoId?: number;
   lessonTitle?: string;
   exercise?: string | null;
+  /** Optional controlled tab (the video nudge can switch to the tutor). */
+  tab?: AiTab;
+  onTabChange?: (tab: AiTab) => void;
 }
 
-const TABS = [
-  { id: "tutor", label: "🤖 AI Tutor" },
+export const AI_TABS = [
+  { id: "tutor", label: "🤖 Tutor" },
+  { id: "teach", label: "🎓 Teach it back" },
   { id: "quiz", label: "📝 Quiz" },
   { id: "code", label: "💻 Exercise" },
 ] as const;
+export type AiTab = (typeof AI_TABS)[number]["id"];
 
-/** Right-hand AI panel on the course page: Darija tutor for the current lesson, QCM, code checker. */
-export function CourseAiPanel({ courseId, videoId, lessonTitle, exercise }: Props) {
-  const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("tutor");
+/** Right-hand AI panel on the course page. */
+export function CourseAiPanel({ courseId, videoId, lessonTitle, exercise, tab: controlled, onTabChange }: Props) {
+  const [local, setLocal] = useState<AiTab>("tutor");
+  const tab = controlled ?? local;
+  const setTab = (t: AiTab) => (onTabChange ? onTabChange(t) : setLocal(t));
 
   return (
-    <div className="paper-surface rounded-2xl p-5 md:p-6 border border-[#13213D]/14 flex flex-col">
-      <div className="flex gap-2 mb-4">
-        {TABS.map((t) => (
+    <div id="ai-panel" className="paper-surface rounded-2xl p-5 md:p-6 border border-[#13213D]/14 flex flex-col">
+      <div className="flex flex-wrap gap-2 mb-4">
+        {AI_TABS.map((t) => (
           <button
             key={t.id}
             type="button"
@@ -42,7 +50,7 @@ export function CourseAiPanel({ courseId, videoId, lessonTitle, exercise }: Prop
       {tab === "tutor" && (
         <>
           <p className="font-mono-data text-[12px] text-[#1E4AA0] mb-2">
-            Ostad · ya3ref &laquo;{lessonTitle ?? "this lesson"}&raquo; · yahder Darija
+            Ostad · ya3ref &laquo;{lessonTitle ?? "this lesson"}&raquo; · yahder Darija · yetfakar ghaltatek
           </p>
           <ChatBox
             mode="tutor"
@@ -54,6 +62,7 @@ export function CourseAiPanel({ courseId, videoId, lessonTitle, exercise }: Prop
           />
         </>
       )}
+      {tab === "teach" && <TeachBack courseId={courseId} videoId={videoId} lessonTitle={lessonTitle} />}
       {tab === "quiz" && (
         <div className="max-h-[560px] overflow-y-auto pr-1">
           <QuizPanel courseId={courseId} />

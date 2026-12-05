@@ -39,6 +39,9 @@ Route::middleware(['auth:sanctum'])->group(function () {
     // AI (6 modes) - see AI-kit-Darija-tutor.md
     Route::post('/ai/chat', [AiController::class, 'chat'])->middleware('throttle:30,1');
     Route::get('/ai/roadmap', [AiController::class, 'roadmap']);
+    Route::get('/ai/memory', [AiController::class, 'memory']);
+    Route::get('/ai/review', [AiController::class, 'review']);
+    Route::post('/ai/review/answer', [AiController::class, 'reviewAnswer']);
 
     // Client-only routes (IT students & devs)
     Route::middleware(['role:client'])->group(function () {

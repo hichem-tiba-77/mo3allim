@@ -6,7 +6,8 @@ import { useParams } from "next/navigation";
 import { SiteShell } from "@/components/SiteShell";
 import { RevealHeadline } from "@/components/motion-primitives";
 import { api, ApiCourse, ApiCourseVideo } from "@/lib/api";
-import { CourseAiPanel } from "@/components/ai/CourseAiPanel";
+import { AiTab, CourseAiPanel } from "@/components/ai/CourseAiPanel";
+import { SmartVideo } from "@/components/ai/SmartVideo";
 
 const FALLBACK_VIDEOS: ApiCourseVideo[] = [
   {
@@ -48,6 +49,7 @@ function CourseVideoStudioContent() {
   const [course, setCourse] = useState<ApiCourse | null>(null);
   const [videos, setVideos] = useState<ApiCourseVideo[]>(FALLBACK_VIDEOS);
   const [activeIdx, setActiveIdx] = useState(0);
+  const [aiTab, setAiTab] = useState<AiTab>("tutor");
 
   useEffect(() => {
     api
@@ -99,15 +101,15 @@ function CourseVideoStudioContent() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Video Player Card */}
             <div className="lg:col-span-7 paper-surface rounded-2xl p-4 md:p-6 border border-[#13213D]/14 shadow-[0_18px_48px_rgba(19,33,61,0.08)]">
-              <div className="rounded-xl overflow-hidden bg-[#0D1C3B] aspect-video">
-                <video
-                  key={activeVideo.video_url}
-                  src={activeVideo.video_url}
-                  controls
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              <SmartVideo
+                src={activeVideo.video_url}
+                courseId={Number(courseId)}
+                videoId={activeVideo.id}
+                onAskMore={() => {
+                  setAiTab("tutor");
+                  document.getElementById("ai-panel")?.scrollIntoView({ behavior: "smooth" });
+                }}
+              />
 
               <div className="mt-5 flex flex-wrap items-baseline justify-between gap-3">
                 <h2 className="font-display text-[26px] text-[#13213D]">
@@ -140,6 +142,8 @@ function CourseVideoStudioContent() {
               videoId={activeVideo.id}
               lessonTitle={activeVideo.title}
               exercise={course?.exercise}
+              tab={aiTab}
+              onTabChange={setAiTab}
             />
             <aside className="paper-surface rounded-2xl p-5 md:p-6 border border-[#13213D]/14 space-y-3">
               <h3 className="font-display text-[22px] text-[#13213D] mb-2">

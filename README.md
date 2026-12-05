@@ -36,6 +36,9 @@ Demo accounts (password `password`): `student@demo.dz` (no onboarding yet), `tea
 | Personal roadmap (after onboarding) | `/roadmap` | mode `roadmap` (reads learner profile), `GET /api/ai/roadmap` |
 | Explain in Darija | `/explain` | mode `explain` |
 | Floating guide | 💬 bubble on every page | mode `guide` |
+| 🎓 **Teach it back**: student explains the lesson to "Sami" (AI plays a beginner), then gets a score, gaps and misconceptions | `/courses/{id}`, "Teach it back" tab | modes `teachback` + `teachback_eval` |
+| 🔁 **Proactive help**: 2 rewinds in 90s / 20s pause / "Rani ma fhamtch hna" → Ostad explains that moment unasked | video player on `/courses/{id}` | mode `nudge` (also logged in teacher stats) |
+| 🧠 **Mistake memory + Daily Review**: wrong quiz answers & teach-back gaps saved; tutor recalls them; spaced-repetition quiz (1/3/7 days, 3 in a row = mastered) | `/review` | `GET /api/ai/memory`, `GET /api/ai/review`, `POST /api/ai/review/answer` |
 | Generate QCM + "where students get stuck" | `/studio/teacher` | `/api/teacher/courses/{id}/quiz/generate`, `/quiz`, `/api/teacher/stats` |
 
 Prompts: `backend-0usama/app/AI/Prompts.php`. Test all AI routes: `bash scripts/smoke.sh`.
@@ -45,4 +48,7 @@ Prompts: `backend-0usama/app/AI/Prompts.php`. Test all AI routes: `bash scripts/
 2. Open **Docker from zero** → lesson "04 · Volumes" → AI Tutor: "chno howa volume w 3lach nesta3mlouh?"
 3. Quiz tab → pick a wrong answer → hint, no answer.
 4. **Explain in Darija** → "Try a Docker error" → explanation + course suggestion.
-5. Login `teacher@demo.dz` → Studio → Generate QCM → Save → "Where students get stuck" shows step 2's question.
+5. Back on Docker: **Teach it back** tab → explain volumes badly ("volume howa copie ta3 el container") → Sami questions you → **Evaluate me** → score + gaps.
+6. Rewind the video twice (or click **😕 Rani ma fhamtch hna**) → Ostad pops up with an explanation.
+7. **Daily Review** → your weak points from steps 3 and 5 → 5-minute quiz on them.
+8. Login `teacher@demo.dz` → Studio → Generate QCM → Save → "Where students get stuck" shows step 2's question.

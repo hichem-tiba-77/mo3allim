@@ -2,7 +2,16 @@ import { API_BASE_URL, getStoredToken } from "@/lib/api";
 
 /** Client for the AI endpoints (see AI-kit-Darija-tutor.md). Gemini is only called by Laravel. */
 
-export type AiMode = "tutor" | "guide" | "explain" | "roadmap" | "grader" | "quiz";
+export type AiMode =
+  | "tutor"
+  | "guide"
+  | "explain"
+  | "roadmap"
+  | "grader"
+  | "quiz"
+  | "teachback"
+  | "teachback_eval"
+  | "nudge";
 export interface ChatTurn {
   role: "user" | "model";
   text: string;
@@ -32,6 +41,34 @@ export interface Grade {
   hint: string;
   correct_answer_revealed: boolean;
   correct_answer: string | null;
+  misconception?: string | null;
+}
+export interface TeachbackResult {
+  score: number;
+  verdict: string;
+  understood: string[];
+  gaps: { concept: string; why: string }[];
+  misconceptions: { concept: string; note: string }[];
+  advice: string;
+}
+export interface WeakPoint {
+  id: number;
+  concept: string;
+  note: string | null;
+  source: "quiz" | "teachback";
+  times_seen: number;
+  streak: number;
+  next_review_at: string | null;
+  resolved_at: string | null;
+  course?: { id: number; title: string } | null;
+}
+export interface ReviewQuestion {
+  misconception_id: number;
+  concept: string;
+  question: string;
+  options: string[];
+  correct_index: number;
+  explanation: string;
 }
 export interface QuizQuestion {
   id?: number;
@@ -102,6 +139,23 @@ export const ai = {
 
   getQuiz: (courseId: number) =>
     call<{ questions: QuizQuestion[] }>(`/courses/${courseId}/quiz`).then((r) => r.questions),
+
+  // Teach-back: evaluate the conversation where the student explained the lesson
+  evaluateTeachback: (videoId: number, courseId: number, history: ChatTurn[]) =>
+    ai.json<TeachbackResult>({ mode: "teachback_eval", video_id: videoId, course_id: courseId, history }),
+
+  // Proactive help when the player detects the student is stuck
+  nudge: (videoId: number, courseId: number, context: { signal: string; at: string; position_pct: number }) =>
+    ai.ask({ mode: "nudge", video_id: videoId, course_id: courseId, context }),
+
+  // Misconception memory + spaced repetition
+  memory: () => call<{ items: WeakPoint[] }>("/ai/memory").then((r) => r.items),
+  review: () => call<{ questions: ReviewQuestion[]; due: number }>("/ai/review"),
+  reviewAnswer: (misconceptionId: number, correct: boolean) =>
+    call<{ item: WeakPoint }>("/ai/review/answer", {
+      method: "POST",
+      body: JSON.stringify({ misconception_id: misconceptionId, correct }),
+    }),
 
   // Teacher
   generateQuiz: (courseId: number, count = 4) =>

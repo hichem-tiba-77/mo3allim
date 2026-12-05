@@ -94,6 +94,11 @@ function QuestionCard({ q, index }: { q: QuizQuestion; index: number }) {
           <p className="font-medium">{grade.correct ? "✅ Sa7a!" : "❌ Machi hadi"}</p>
           <AiText text={grade.feedback} className="mt-1" />
           {grade.hint && <AiText text={`💡 ${grade.hint}`} className="mt-2 text-[#4A5672]" />}
+          {grade.misconception && (
+            <p className="mt-2 text-[12px] font-mono-data text-[#1E4AA0]">
+              🧠 Ostad saved &ldquo;{grade.misconception}&rdquo; to your Daily Review
+            </p>
+          )}
           {grade.correct_answer_revealed && grade.correct_answer && !grade.correct && (
             <AiText text={`✔️ El jawab: **${grade.correct_answer}**`} className="mt-2" />
           )}

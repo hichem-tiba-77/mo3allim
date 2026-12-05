@@ -60,6 +60,9 @@ class GeminiService
                     Log::warning('Gemini connection failed', ['model' => $m, 'error' => $e->getMessage()]);
                     $res = null;
                 }
+                if ($res && $res->status() === 404) {
+                    continue 2; // model retired / unknown: go straight to the fallback model
+                }
                 if ($res && ! in_array($res->status(), [429, 500, 502, 503, 504], true)) {
                     break 2;
                 }
