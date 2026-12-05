@@ -39,6 +39,11 @@ class AiController extends Controller
             'video_id' => 'nullable|integer|exists:course_videos,id',
             'section_id' => 'nullable|integer|exists:course_videos,id', // alias of video_id
             'question_id' => 'nullable|integer|exists:quiz_questions,id',
+            // Photos / PDF for "Explain it simply" (base64, sent inline to Gemini).
+            'attachments' => 'nullable|array|max:4',
+            'attachments.*.mime' => 'required|string|in:image/png,image/jpeg,image/webp,image/heic,image/heif,application/pdf',
+            'attachments.*.data' => 'required|string|max:20000000',
+            'attachments.*.name' => 'nullable|string|max:200',
         ]);
 
         $mode = $v['mode'];
@@ -61,6 +66,10 @@ class AiController extends Controller
         // Student memory: past confusions, so the tutor can say "remember when you mixed up X?".
         if (in_array($mode, ['tutor', 'nudge'], true) && $user) {
             $context['memory'] = Misconception::memoryFor($user->id);
+        }
+        $attachments = $mode === 'explain' ? ($v['attachments'] ?? []) : [];
+        if ($attachments && $message === '') {
+            $message = 'Explain the attached file(s) simply, step by step.';
         }
         if ($mode === 'teachback_eval') {
             $message = 'Evaluate my explanation now.';
@@ -127,7 +136,7 @@ class AiController extends Controller
 
         // ── Answer cache (first question of a conversation, nothing personal in the prompt) ──
         $cacheKey = null;
-        if (in_array($mode, ['tutor', 'explain'], true) && empty($history) && empty($context['memory']) && ! $adaptTags) {
+        if (in_array($mode, ['tutor', 'explain'], true) && empty($history) && empty($context['memory']) && ! $adaptTags && ! $attachments) {
             $norm = preg_replace('/[^\p{L}\p{N} ]+/u', '', mb_strtolower(preg_replace('/\s+/', ' ', $message)));
             $cacheKey = sha1($mode.'|'.($videoId ?? '-').'|'.trim($norm));
             $hit = DB::table('ai_cache')->where('key', $cacheKey)->first();
@@ -142,7 +151,7 @@ class AiController extends Controller
 
         try {
             try {
-                $result = $this->gemini->generate($system, $message, $history, $isJson, $model);
+                $result = $this->gemini->generate($system, $message, $history, $isJson, $model, $attachments);
                 if ($model === Router::lite() && ! $isJson && mb_strlen((string) $result) < 40) {
                     throw new RuntimeException('lite answer too short');
                 }
@@ -153,12 +162,18 @@ class AiController extends Controller
                 // Escalation: the lite model failed, retry once on the big model.
                 $model = Router::full();
                 $reason = 'escalated: '.$reason;
-                $result = $this->gemini->generate($system, $message, $history, $isJson, $model);
+                $result = $this->gemini->generate($system, $message, $history, $isJson, $model, $attachments);
             }
         } catch (RuntimeException $e) {
             return response()->json(['ok' => false, 'error' => $e->getMessage()], 503);
         }
 
+        // Files have no text to search with: find the related lessons from the answer instead.
+        if ($attachments && is_string($result)) {
+            $sources = Retriever::sources(array_values(array_filter(
+                Retriever::search(mb_substr($message.' '.$result, 0, 3000), null, null, 3), fn ($c) => $c['score'] > 1
+            )));
+        }
         $gm = $this->gemini->lastMeta;
         $meta = $this->logUsage($user?->id, $mode, $gm['model'] ?? $model, $reason, $gm['prompt_tokens'] ?? 0, $gm['output_tokens'] ?? 0, $gm['latency_ms'] ?? 0, false);
         $meta['adapted'] = $adaptTags;
@@ -176,6 +191,15 @@ class AiController extends Controller
         }
         if ($mode === 'grader') {
             $result = $this->normalizeGrade($result, $context);
+            // Every wrong answer must become a weak point, even if the model gave no label.
+            if (! $result['correct'] && ! $result['misconception']) {
+                $result['misconception'] = ($context['kind'] ?? 'qcm') === 'code'
+                    ? 'Exercise: '.(Course::find($v['course_id'] ?? 0)?->title ?? 'code')
+                    : mb_strimwidth((string) ($context['question'] ?? 'Quiz question'), 0, 70, '...');
+            }
+            if ($result['correct'] && $user && ($context['kind'] ?? 'qcm') === 'qcm' && ! empty($context['question'])) {
+                Mastery::bump($user->id, $v['course_id'] ?? null, mb_strimwidth((string) $context['question'], 0, 70, '...'), 0.15);
+            }
             if (! $result['correct'] && $result['misconception'] && $user) {
                 Misconception::remember($user->id, $v['course_id'] ?? null, $result['misconception'], $result['feedback'], 'quiz');
             }
@@ -427,9 +451,10 @@ class AiController extends Controller
     /** GET /api/ai/review: today's review quiz, one AI call covering up to 5 due weak points. */
     public function review(Request $request): JsonResponse
     {
+        // ?all=1 = practice every open weak point now, even if not due yet.
         $due = Misconception::with('course:id,title')->where('user_id', $request->user()->id)
             ->whereNull('resolved_at')
-            ->where(fn ($q) => $q->whereNull('next_review_at')->orWhere('next_review_at', '<=', now()))
+            ->when(! $request->boolean('all'), fn ($w) => $w->where(fn ($q) => $q->whereNull('next_review_at')->orWhere('next_review_at', '<=', now())))
             ->orderByDesc('times_seen')->limit(5)->get();
 
         if ($due->isEmpty()) {
@@ -447,13 +472,21 @@ class AiController extends Controller
         }
 
         $ids = $due->pluck('concept', 'id');
+        $order = $due->pluck('id')->values();
         $questions = [];
-        foreach (($data['questions'] ?? []) as $q) {
+        foreach (array_values($data['questions'] ?? []) as $i => $q) {
             $id = (int) ($q['misconception_id'] ?? 0);
+            if (! $ids->has($id)) {
+                $id = (int) ($order[$i] ?? 0); // the model mangled the id: match by order
+            }
             $norm = self::normalizeQuiz([$q]);
             if ($ids->has($id) && $norm) {
                 $questions[] = ['misconception_id' => $id, 'concept' => $ids[$id]] + $norm[0];
             }
+        }
+
+        if (! $questions && $due->isNotEmpty()) {
+            return response()->json(['ok' => false, 'error' => 'The AI could not build your review quiz. Please try again.'], 503);
         }
 
         return response()->json(['ok' => true, 'questions' => $questions, 'due' => $due->count()]);

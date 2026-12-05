@@ -209,6 +209,7 @@ TXT;
         return <<<TXT
 MODE: EXPLAIN IT SIMPLY
 The student pastes something (English or French): documentation, an error message, a terminal output, or a course paragraph.
+The student may also attach photos (a screenshot of an error, a photo of a whiteboard, handwritten notes, slides) or a PDF (course chapter, TP, exam). Read them carefully; if it is long, explain the main ideas and the hardest parts first. If something in a photo is unreadable, say so.
 
 DO
 1. Say in one line what it is (doc / error / log...).

@@ -20,11 +20,14 @@ export default function ReviewPage() {
     if (user) loadMemory();
   }, [user]);
 
-  const start = async () => {
+  const [answered, setAnswered] = useState(0);
+
+  const start = async (all = false) => {
     setLoading(true);
     setError(null);
+    setAnswered(0);
     try {
-      const r = await ai.review();
+      const r = await ai.review(all);
       setQuestions(r.questions);
     } catch (e) {
       setError((e as Error).message);
@@ -35,6 +38,17 @@ export default function ReviewPage() {
 
   const open = items.filter((i) => !i.resolved_at);
   const mastered = items.filter((i) => i.resolved_at);
+  const now = Date.now();
+  const due = open.filter((i) => !i.next_review_at || Date.parse(i.next_review_at) <= now);
+  const nextDue = open
+    .filter((i) => i.next_review_at && Date.parse(i.next_review_at) > now)
+    .map((i) => Date.parse(i.next_review_at as string))
+    .sort((a, b) => a - b)[0];
+  const whenLabel = (iso: string | null) => {
+    if (!iso || Date.parse(iso) <= now) return "due now";
+    const days = Math.ceil((Date.parse(iso) - now) / 86_400_000);
+    return days <= 1 ? "due tomorrow" : `due in ${days} days`;
+  };
 
   return (
     <SiteShell>
@@ -78,7 +92,10 @@ export default function ReviewPage() {
                       </div>
                       <p className="text-[12px] text-[#4B5D78] mt-0.5">
                         {m.source === "teachback" ? "🎓 teach-back" : "📝 quiz"}
-                        {m.course ? ` · ${m.course.title}` : ""}
+                        {m.course ? ` · ${m.course.title}` : ""} ·{" "}
+                        <span className={whenLabel(m.next_review_at) === "due now" ? "text-[#037A4E] font-semibold" : ""}>
+                          {whenLabel(m.next_review_at)}
+                        </span>
                       </p>
                     </li>
                   ))}
@@ -91,32 +108,82 @@ export default function ReviewPage() {
               </aside>
 
               <div className="lg:col-span-3">
-                {questions === null && (
+                {(questions === null || questions.length === 0) && (
                   <div className="paper-surface rounded-2xl p-6 border border-[#002655]/14">
-                    <p className="text-[15px]">
-                      {open.length > 0
-                        ? `You have ${open.length} weak point${open.length > 1 ? "s" : ""} to review. The AI builds a quiz just for you.`
-                        : "Nothing to review today 👌"}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={start}
-                      disabled={loading || open.length === 0}
-                      className="mt-4 px-5 py-2.5 rounded-full bg-[#037A4E] text-[#F1F7F4] text-[15px] disabled:opacity-40 cursor-pointer hover:bg-[#002655]"
-                    >
-                      {loading ? "Building your quiz..." : "▶ Start my 5-minute review"}
-                    </button>
+                    {open.length === 0 ? (
+                      <>
+                        <p className="text-[15px] font-medium">No weak points yet.</p>
+                        <p className="text-[14px] text-[#4B5D78] mt-1">
+                          Answer a quiz question wrong or try &laquo;Teach it back&raquo; in a course: every mistake you make is saved
+                          here and comes back until you master it.
+                        </p>
+                        <Link
+                          href="/courses/3"
+                          className="mt-4 inline-block px-5 py-2.5 rounded-xl brand-gradient text-white text-[15px] font-semibold"
+                        >
+                          Take a quiz in Docker from zero
+                        </Link>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-[15px]">
+                          {due.length > 0
+                            ? `${due.length} weak point${due.length > 1 ? "s are" : " is"} due today. The AI builds a quiz just for you.`
+                            : `Nothing due today 👌${nextDue ? ` Next review ${whenLabel(new Date(nextDue).toISOString())}.` : ""}`}
+                        </p>
+                        <div className="mt-4 flex flex-wrap gap-3">
+                          {due.length > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => start(false)}
+                              disabled={loading}
+                              className="px-5 py-2.5 rounded-xl brand-gradient text-white text-[15px] font-semibold disabled:opacity-50 cursor-pointer"
+                            >
+                              {loading ? "Building your quiz..." : "▶ Start my 5-minute review"}
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => start(true)}
+                            disabled={loading}
+                            className="px-5 py-2.5 rounded-xl border border-[#002655]/15 bg-white text-[15px] font-semibold disabled:opacity-50 cursor-pointer hover:border-[#002655]/30"
+                          >
+                            {loading && due.length === 0 ? "Building your quiz..." : `Practice all ${open.length} weak point${open.length > 1 ? "s" : ""} now`}
+                          </button>
+                        </div>
+                      </>
+                    )}
                     {error && <p className="mt-3 text-[13px] text-[#B4441E]">⚠️ {error}</p>}
                   </div>
-                )}
-                {questions !== null && questions.length === 0 && (
-                  <p className="text-[15px]">Nothing due right now. Come back tomorrow 👌</p>
                 )}
                 {questions && questions.length > 0 && (
                   <div className="space-y-4">
                     {questions.map((q, i) => (
-                      <ReviewCard key={`${q.misconception_id}-${i}`} q={q} index={i} onAnswered={loadMemory} />
+                      <ReviewCard
+                        key={`${q.misconception_id}-${i}`}
+                        q={q}
+                        index={i}
+                        onAnswered={() => {
+                          setAnswered((n) => n + 1);
+                          loadMemory();
+                        }}
+                      />
                     ))}
+                    {answered >= questions.length && (
+                      <div className="rounded-2xl bg-[#03BE89]/10 border border-[#03925D]/30 p-5">
+                        <p className="font-display text-[18px]">Review done ✅</p>
+                        <p className="text-[14px] text-[#4B5D78] mt-1">
+                          Correct answers come back in 1, 3 then 7 days. Three in a row and the weak point is mastered.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => setQuestions(null)}
+                          className="mt-3 px-4 py-2 rounded-xl bg-white border border-[#002655]/15 text-[14px] font-semibold cursor-pointer"
+                        >
+                          Back to my weak points
+                        </button>
+                      </div>
+                    )}
                     <Link href="/courses" className="inline-block text-[14px] text-[#037A4E] link-sweep">
                       ← Back to my courses
                     </Link>

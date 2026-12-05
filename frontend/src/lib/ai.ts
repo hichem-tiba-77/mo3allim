@@ -174,6 +174,8 @@ export interface ChatRequest {
   course_id?: number;
   video_id?: number;
   question_id?: number;
+  /** Photos / PDF (base64) for the Explain mode. */
+  attachments?: { mime: string; data: string; name?: string }[];
 }
 
 export const ai = {
@@ -218,7 +220,7 @@ export const ai = {
 
   // Misconception memory + spaced repetition
   memory: () => call<{ items: WeakPoint[] }>("/ai/memory").then((r) => r.items),
-  review: () => call<{ questions: ReviewQuestion[]; due: number }>("/ai/review"),
+  review: (all = false) => call<{ questions: ReviewQuestion[]; due: number }>(`/ai/review${all ? "?all=1" : ""}`),
   reviewAnswer: (misconceptionId: number, correct: boolean) =>
     call<{ item: WeakPoint }>("/ai/review/answer", {
       method: "POST",

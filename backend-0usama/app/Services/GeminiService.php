@@ -15,7 +15,7 @@ class GeminiService
     /** Meta of the last call: model actually used, tokens, latency. */
     public array $lastMeta = [];
 
-    public function generate(string $system, string $message, array $history = [], bool $json = false, ?string $model = null): string|array
+    public function generate(string $system, string $message, array $history = [], bool $json = false, ?string $model = null, array $attachments = []): string|array
     {
         $key = config('services.gemini.key');
         $model = $model ?: config('services.gemini.model', 'gemini-2.5-flash');
@@ -37,7 +37,12 @@ class GeminiService
                 'parts' => [['text' => $text]],
             ];
         }
-        $contents[] = ['role' => 'user', 'parts' => [['text' => $message]]];
+        $parts = [];
+        foreach ($attachments as $a) { // photos / PDF sent inline (multimodal)
+            $parts[] = ['inlineData' => ['mimeType' => $a['mime'], 'data' => preg_replace('/^data:[^,]+,/', '', $a['data'])]];
+        }
+        $parts[] = ['text' => $message];
+        $contents[] = ['role' => 'user', 'parts' => $parts];
 
         $generationConfig = ['temperature' => $json ? 0.4 : 0.7, 'maxOutputTokens' => 2048];
         if ($json) {
@@ -56,7 +61,7 @@ class GeminiService
             for ($try = 1; $try <= 2; $try++) {
                 $used = $m;
                 try {
-                    $res = Http::timeout(45)
+                    $res = Http::timeout($attachments ? 90 : 45)
                         ->withHeaders(['x-goog-api-key' => $key])
                         ->post("https://generativelanguage.googleapis.com/v1beta/models/{$m}:generateContent", [
                             'systemInstruction' => ['parts' => [['text' => $system]]],
