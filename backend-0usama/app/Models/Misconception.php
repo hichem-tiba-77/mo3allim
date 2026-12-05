@@ -22,6 +22,7 @@ class Misconception extends Model
         if ($concept === '') {
             return;
         }
+        \App\AI\Mastery::bump($userId, $courseId, $concept, -0.25);
         $m = self::where('user_id', $userId)->whereRaw('LOWER(concept) = ?', [mb_strtolower($concept)])->first();
         if ($m) {
             $m->update([

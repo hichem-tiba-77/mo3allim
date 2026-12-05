@@ -3,7 +3,9 @@
 import React, { useState } from "react";
 import { SiteShell } from "@/components/SiteShell";
 import { useAuth } from "@/context/AuthContext";
-import { ai } from "@/lib/ai";
+import { ai, AiAnswer } from "@/lib/ai";
+import { AiMetaLine } from "@/components/ai/AiMetaLine";
+import { openLesson } from "@/components/ai/ChatBox";
 import { AiText } from "@/components/ai/AiText";
 
 const EXAMPLE =
@@ -12,7 +14,7 @@ const EXAMPLE =
 export default function ExplainPage() {
   const { user, openAuthModal } = useAuth();
   const [text, setText] = useState("");
-  const [answer, setAnswer] = useState<string | null>(null);
+  const [answer, setAnswer] = useState<AiAnswer | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -22,7 +24,7 @@ export default function ExplainPage() {
     setError(null);
     setAnswer(null);
     try {
-      setAnswer(await ai.ask({ mode: "explain", message: text }));
+      setAnswer(await ai.askFull({ mode: "explain", message: text }));
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -73,7 +75,11 @@ export default function ExplainPage() {
           )}
           {answer && (
             <div className="mt-6 paper-surface rounded-2xl p-6 border border-[#002655]/14 text-[15px]">
-              <AiText text={answer} />
+              <AiText text={answer.reply} />
+              {answer.sources && answer.sources.length > 0 && (
+                <p className="mt-4 text-[13px] font-semibold text-[#037A4E]">Related lessons on Mo3allim:</p>
+              )}
+              <AiMetaLine meta={answer.meta} sources={answer.sources} onSource={openLesson} />
             </div>
           )}
         </div>

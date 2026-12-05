@@ -35,7 +35,7 @@ TXT;
         return $base . match ($mode) {
             'tutor' => self::tutor($context),
             'guide' => self::guide($catalogJson),
-            'explain' => self::explain($catalogJson),
+            'explain' => self::explain($catalogJson, $context['excerpts'] ?? ''),
             'roadmap' => self::roadmap($catalogJson),
             'grader' => self::grader($context),
             'quiz' => self::quiz($context),
@@ -158,19 +158,20 @@ TXT;
         $course = $c['course_title'] ?? 'unknown course';
         $section = $c['section_title'] ?? 'unknown section';
         $content = $c['section_content'] ?? '';
+        $source = ! empty($c['excerpts'])
+            ? "COURSE EXCERPTS (retrieved for this question, your source of truth):\n\"\"\"\n{$c['excerpts']}\n\"\"\""
+            : "SECTION CONTENT (your source of truth):\n\"\"\"\n{$content}\n\"\"\"";
 
         return <<<TXT
 MODE: COURSE TUTOR
 The student is following the course "{$course}" and is currently on the section "{$section}".
 The section may be written in French or English; the student may not fully understand that language.
 
-SECTION CONTENT (your source of truth):
-"""
-{$content}
-"""
+{$source}
 
 RULES
-- Answer the student's question using the section content first. Explain it simply in your own words, not a word-by-word translation.
+- Answer the student's question using the excerpts first (they were retrieved from the course for this question).
+- If the excerpts do not cover the question, start your answer with "⚠️ Not covered in this course:" and answer briefly from general knowledge. Explain it simply in your own words, not a word-by-word translation.
 - Give one small concrete example (command, code, or analogy).
 - If the question is outside this section, answer briefly and say which part of the course (or another topic) covers it.
 - End with ONE short question to check the student understood (e.g. "Quick check: what does -v do in docker run?").
@@ -201,8 +202,10 @@ RULES
 TXT;
     }
 
-    private static function explain(string $catalog): string
+    private static function explain(string $catalog, string $excerpts = ''): string
     {
+        $related = $excerpts !== '' ? "\nRELATED COURSE LESSONS (retrieved; prefer pointing to these exact lessons):\n{$excerpts}\n" : '';
+
         return <<<TXT
 MODE: EXPLAIN IT SIMPLY
 The student pastes something (English or French): documentation, an error message, a terminal output, or a course paragraph.
@@ -216,6 +219,7 @@ DO
 
 COURSE CATALOG (JSON):
 {$catalog}
+{$related}
 TXT;
     }
 

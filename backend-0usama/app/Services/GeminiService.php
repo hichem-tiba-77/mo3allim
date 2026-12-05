@@ -12,18 +12,23 @@ use RuntimeException;
  */
 class GeminiService
 {
-    public function generate(string $system, string $message, array $history = [], bool $json = false): string|array
+    /** Meta of the last call: model actually used, tokens, latency. */
+    public array $lastMeta = [];
+
+    public function generate(string $system, string $message, array $history = [], bool $json = false, ?string $model = null): string|array
     {
         $key = config('services.gemini.key');
-        $model = config('services.gemini.model', 'gemini-2.5-flash');
+        $model = $model ?: config('services.gemini.model', 'gemini-2.5-flash');
+        $started = microtime(true);
 
         if (empty($key)) {
             throw new RuntimeException('AI is not configured: GEMINI_API_KEY is empty in backend/.env.');
         }
 
         $contents = [];
-        foreach (array_slice($history, -10) as $turn) {
-            $text = trim((string) ($turn['text'] ?? ''));
+        // Context control: only the last 6 turns, each capped, to keep the prompt small.
+        foreach (array_slice($history, -6) as $turn) {
+            $text = mb_substr(trim((string) ($turn['text'] ?? '')), 0, 1200);
             if ($text === '') {
                 continue;
             }
@@ -44,10 +49,12 @@ class GeminiService
         }
 
         // Demo safety: retry transient errors (429/5xx), then fall back to a lighter model.
-        $models = array_unique(array_filter([$model, config('services.gemini.fallback_model')]));
+        $models = array_values(array_unique(array_filter([$model, config('services.gemini.fallback_model'), config('services.gemini.model')])));
+        $used = $model;
         $res = null;
         foreach ($models as $m) {
             for ($try = 1; $try <= 2; $try++) {
+                $used = $m;
                 try {
                     $res = Http::timeout(45)
                         ->withHeaders(['x-goog-api-key' => $key])
@@ -85,6 +92,13 @@ class GeminiService
             $reason = $res->json('candidates.0.finishReason') ?? $res->json('promptFeedback.blockReason') ?? 'empty';
             throw new RuntimeException("AI is unavailable: empty answer from Gemini ({$reason}).");
         }
+
+        $this->lastMeta = [
+            'model' => $used,
+            'prompt_tokens' => (int) $res->json('usageMetadata.promptTokenCount', 0),
+            'output_tokens' => (int) $res->json('usageMetadata.candidatesTokenCount', 0) + (int) $res->json('usageMetadata.thoughtsTokenCount', 0),
+            'latency_ms' => (int) round((microtime(true) - $started) * 1000),
+        ];
 
         // Gemini sometimes slips Arabic letters into Latin Darija: drop them when the student wrote in Latin.
         if (str_contains($system, 'LANGUAGE PREFERENCE: darija_latin') && ! preg_match('/\p{Arabic}/u', $message)) {

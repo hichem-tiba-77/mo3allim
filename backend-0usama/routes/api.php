@@ -42,6 +42,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('/ai/memory', [AiController::class, 'memory']);
     Route::get('/ai/review', [AiController::class, 'review']);
     Route::post('/ai/review/answer', [AiController::class, 'reviewAnswer']);
+    Route::get('/ai/mastery', [AiController::class, 'mastery']);
+    Route::get('/ai/usage', [AiController::class, 'usage']);
 
     // Client-only routes (IT students & devs)
     Route::middleware(['role:client'])->group(function () {

@@ -7,6 +7,8 @@ import { SiteShell } from "@/components/SiteShell";
 import { RevealHeadline } from "@/components/motion-primitives";
 import { api, ApiCourse, ApiCourseVideo } from "@/lib/api";
 import { AiTab, CourseAiPanel } from "@/components/ai/CourseAiPanel";
+import { MasteryMap } from "@/components/ai/MasteryMap";
+import type { AiSource } from "@/lib/ai";
 import { SmartVideo } from "@/components/ai/SmartVideo";
 
 const FALLBACK_VIDEOS: ApiCourseVideo[] = [
@@ -64,6 +66,26 @@ function CourseVideoStudioContent() {
         // Keep fallback vibe videos if backend is offline
       });
   }, [courseId]);
+
+  // RAG sources: clicking "📍 lesson" in an AI answer jumps to that lesson.
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get("lesson");
+    if (want) {
+      const i = videos.findIndex((v) => String(v.id) === want);
+      if (i >= 0) setActiveIdx(i);
+    }
+    const onOpen = (e: Event) => {
+      const src = (e as CustomEvent<AiSource>).detail;
+      const i = videos.findIndex((v) => v.id === src.video_id);
+      if (i >= 0) {
+        e.preventDefault();
+        setActiveIdx(i);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+    window.addEventListener("lesson:open", onOpen);
+    return () => window.removeEventListener("lesson:open", onOpen);
+  }, [videos]);
 
   const activeVideo = videos[activeIdx] ?? videos[0];
 
@@ -132,9 +154,10 @@ function CourseVideoStudioContent() {
               <p className="text-[14px] font-semibold tracking-wide text-[#037A4E] mt-4">
                 🤖 Your AI tutor has read this lesson. Ask it anything in the panel.
               </p>
+              <div className="mt-6">
+                <MasteryMap courseId={Number(courseId)} />
+              </div>
             </div>
-
-            {/* Playlist Sidebar */}
             <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
             <CourseAiPanel
               courseId={Number(courseId)}

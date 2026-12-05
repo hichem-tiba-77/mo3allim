@@ -28,7 +28,7 @@ export function FooterSection({ footerRef, onOpenEnroll }: FooterSectionProps) {
         </div>
         <FooterCol title="Learn" links={[["/courses", "All courses"], ["/roadmap", "My roadmap"], ["/review", "Daily review"], ["/explain", "Explain it simply"]]} />
         <FooterCol title="Tracks" links={[["/courses", "DevOps"], ["/courses", "Web"], ["/courses", "Networking"]]} />
-        <FooterCol title="Teach" links={[["/studio/teacher", "Teacher studio"], ["/studio/teacher", "AI quiz generator"], ["/studio/teacher", "Student insights"]]} />
+        <FooterCol title="Teach" links={[["/studio/teacher", "Teacher studio"], ["/studio/teacher", "AI quiz generator"], ["/studio/teacher", "Student insights"], ["/ai-usage", "AI tokens & cost"]]} />
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-[1200px] px-5 md:px-8 py-5 flex flex-wrap items-center justify-between gap-3 text-[13px] text-white/50">

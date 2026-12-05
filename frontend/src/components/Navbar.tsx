@@ -18,6 +18,7 @@ const LINKS = [
   { href: "/roadmap", label: "My Roadmap" },
   { href: "/review", label: "Daily Review" },
   { href: "/explain", label: "Explain" },
+  { href: "/ai-usage", label: "AI Engine" },
 ];
 
 export function Navbar({ onOpenEnroll }: NavbarProps) {

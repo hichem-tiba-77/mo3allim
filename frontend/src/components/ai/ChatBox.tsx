@@ -1,7 +1,14 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ai, AiMode, ChatTurn } from "@/lib/ai";
+import { ai, AiMeta, AiMode, AiSource, ChatTurn } from "@/lib/ai";
+import { AiMetaLine } from "@/components/ai/AiMetaLine";
+
+/** Open a lesson cited by the AI (the course page listens; other pages navigate). */
+export function openLesson(s: AiSource) {
+  const ev = new CustomEvent("lesson:open", { detail: s, cancelable: true });
+  if (window.dispatchEvent(ev)) window.location.href = `/courses/${s.course_id}?lesson=${s.video_id}`;
+}
 import { AiText } from "@/components/ai/AiText";
 
 interface ChatBoxProps {
@@ -38,10 +45,12 @@ export function ChatBox({
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [metas, setMetas] = useState<Record<number, { meta?: AiMeta; sources?: AiSource[] }>>({});
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setHistory(opener ? [{ role: "model", text: opener }] : []);
+    setMetas({});
     setError(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resetKey]);
@@ -64,8 +73,9 @@ export function ChatBox({
     setHistory([...before, { role: "user", text: message }]);
     setLoading(true);
     try {
-      const reply = await ai.ask({ mode, message, history: before, ...extra });
-      setHistory((h) => [...h, { role: "model", text: reply }]);
+      const res = await ai.askFull({ mode, message, history: before, ...extra });
+      setMetas((m) => ({ ...m, [before.length + 1]: { meta: res.meta, sources: res.sources } }));
+      setHistory((h) => [...h, { role: "model", text: res.reply }]);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -106,6 +116,9 @@ export function ChatBox({
               }`}
             >
               <AiText text={t.text} />
+              {t.role === "model" && metas[i] && (
+                <AiMetaLine meta={metas[i].meta} sources={metas[i].sources} onSource={openLesson} />
+              )}
             </div>
           </div>
         ))}

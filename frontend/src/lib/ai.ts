@@ -84,6 +84,62 @@ export interface StuckStats {
   sections: { section_title: string; questions: number; latest: string[] }[];
 }
 
+/** Router / token meta returned with every AI answer. */
+export interface AiMeta {
+  model: string;
+  reason: string;
+  cached: boolean;
+  prompt_tokens: number;
+  output_tokens: number;
+  latency_ms: number;
+  cost_usd: number;
+  adapted?: string[];
+}
+export interface AiSource {
+  video_id: number;
+  course_id: number;
+  course_title: string;
+  lesson: string;
+}
+export interface AiAnswer {
+  reply: string;
+  meta?: AiMeta;
+  sources?: AiSource[];
+}
+export interface MasteryItem {
+  concept: string;
+  score: number;
+  evidence: number;
+  level: "weak" | "learning" | "mastered";
+  course_id: number | null;
+}
+export interface UsageStats {
+  calls: number;
+  prompt_tokens: number;
+  output_tokens: number;
+  cost_usd: number;
+  baseline_cost_usd: number;
+  savings_pct: number;
+  cache_hit_pct: number;
+  lite_pct: number;
+  avg_latency_ms: number;
+  cost_per_student_month_dzd: number;
+  usd_to_dzd: number;
+  by_mode: { mode: string; calls: number; tokens: number; cost: number; cached: number }[];
+  by_model: { model: string; calls: number; tokens: number; cost: number }[];
+  recent: {
+    mode: string;
+    model: string;
+    route_reason: string;
+    prompt_tokens: number;
+    output_tokens: number;
+    latency_ms: number;
+    cached: number | boolean;
+    cost_usd: number;
+    created_at: string;
+  }[];
+}
+
 async function call<T>(path: string, options: RequestInit = {}): Promise<T> {
   const token = getStoredToken();
   const res = await fetch(`${API_BASE_URL}${path}`, {
@@ -103,6 +159,10 @@ async function call<T>(path: string, options: RequestInit = {}): Promise<T> {
         (data.errors ? Object.values(data.errors).flat().join(" ") : `AI error (${res.status})`)
     );
   }
+  // Learning signals changed: let the mastery map refresh itself.
+  if (path === "/ai/chat" || path.startsWith("/ai/review/answer")) {
+    if (typeof window !== "undefined") window.dispatchEvent(new Event("mastery:changed"));
+  }
   return data as T;
 }
 
@@ -120,6 +180,14 @@ export const ai = {
   /** Text modes (tutor, guide, explain): returns the reply string. */
   ask: (req: ChatRequest) =>
     call<{ reply: string }>("/ai/chat", { method: "POST", body: JSON.stringify(req) }).then((r) => r.reply),
+
+  /** Text modes with router meta + RAG sources. */
+  askFull: (req: ChatRequest) =>
+    call<AiAnswer>("/ai/chat", { method: "POST", body: JSON.stringify(req) }),
+
+  mastery: (courseId?: number) =>
+    call<{ items: MasteryItem[] }>(`/ai/mastery${courseId ? `?course_id=${courseId}` : ""}`).then((r) => r.items),
+  usage: () => call<{ data: UsageStats }>("/ai/usage").then((r) => r.data),
 
   /** JSON modes (roadmap, grader, quiz): returns `data`. */
   json: <T>(req: ChatRequest) =>

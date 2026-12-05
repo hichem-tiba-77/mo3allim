@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\AI\Mastery;
 use App\AI\Prompts;
+use App\AI\Retriever;
+use App\AI\Router;
 use App\Http\Controllers\Controller;
 use App\Models\Course;
 use App\Models\CourseVideo;
@@ -12,6 +15,7 @@ use App\Models\TutorQuestion;
 use App\Services\GeminiService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 /**
@@ -96,23 +100,76 @@ class AiController extends Controller
             return response()->json(['ok' => false, 'error' => 'Message is empty.'], 422);
         }
 
-        $system = Prompts::system($mode, $context, json_encode(self::catalog(), JSON_UNESCAPED_UNICODE));
+        // ── RAG: retrieve only the relevant chunks instead of sending whole lessons ──
+        $sources = [];
+        if ($mode === 'tutor' && ! empty($v['course_id'])) {
+            $chunks = Retriever::search($message, $v['course_id'], $videoId, 3);
+            $context['excerpts'] = Retriever::format($chunks);
+            $sources = Retriever::sources($chunks);
+        }
+        if ($mode === 'explain') {
+            $chunks = array_values(array_filter(Retriever::search($message, null, null, 3), fn ($c) => $c['score'] > 1));
+            $context['excerpts'] = Retriever::format($chunks);
+            $sources = Retriever::sources($chunks);
+        }
+
+        // ── Adaptive teaching: how to teach THIS student right now ──
+        $history = $v['history'] ?? [];
+        [$adaptive, $adaptTags] = in_array($mode, ['tutor', 'nudge', 'explain'], true)
+            ? Mastery::directive($user?->id, $v['course_id'] ?? null, $context['section_title'] ?? null, $message, $history)
+            : ['', []];
+
+        $system = Prompts::system($mode, $context, json_encode(self::catalog(), JSON_UNESCAPED_UNICODE)).$adaptive;
         $isJson = in_array($mode, Prompts::JSON_MODES, true);
 
+        // ── Smart router ──
+        [$model, $reason] = Router::pick($mode, $message, $context);
+
+        // ── Answer cache (first question of a conversation, nothing personal in the prompt) ──
+        $cacheKey = null;
+        if (in_array($mode, ['tutor', 'explain'], true) && empty($history) && empty($context['memory']) && ! $adaptTags) {
+            $norm = preg_replace('/[^\p{L}\p{N} ]+/u', '', mb_strtolower(preg_replace('/\s+/', ' ', $message)));
+            $cacheKey = sha1($mode.'|'.($videoId ?? '-').'|'.trim($norm));
+            $hit = DB::table('ai_cache')->where('key', $cacheKey)->first();
+            if ($hit) {
+                DB::table('ai_cache')->where('id', $hit->id)->increment('hits');
+                $meta = $this->logUsage($user?->id, $mode, 'cache', 'cache hit', $hit->prompt_tokens, $hit->output_tokens, 3, true);
+                $this->afterAnswer($mode, $user, $v, $context, $message);
+
+                return response()->json(['ok' => true, 'mode' => $mode, 'reply' => $hit->payload, 'meta' => $meta + ['adapted' => $adaptTags], 'sources' => $sources]);
+            }
+        }
+
         try {
-            $result = $this->gemini->generate($system, $message, $v['history'] ?? [], $isJson);
+            try {
+                $result = $this->gemini->generate($system, $message, $history, $isJson, $model);
+                if ($model === Router::lite() && ! $isJson && mb_strlen((string) $result) < 40) {
+                    throw new RuntimeException('lite answer too short');
+                }
+            } catch (RuntimeException $e) {
+                if ($model !== Router::lite()) {
+                    throw $e;
+                }
+                // Escalation: the lite model failed, retry once on the big model.
+                $model = Router::full();
+                $reason = 'escalated: '.$reason;
+                $result = $this->gemini->generate($system, $message, $history, $isJson, $model);
+            }
         } catch (RuntimeException $e) {
             return response()->json(['ok' => false, 'error' => $e->getMessage()], 503);
         }
 
-        if ($mode === 'tutor' && ! empty($v['course_id']) && $user) {
-            TutorQuestion::create([
-                'user_id' => $user->id,
-                'course_id' => $v['course_id'],
-                'section_title' => $context['section_title'] ?? null,
-                'question' => $message,
+        $gm = $this->gemini->lastMeta;
+        $meta = $this->logUsage($user?->id, $mode, $gm['model'] ?? $model, $reason, $gm['prompt_tokens'] ?? 0, $gm['output_tokens'] ?? 0, $gm['latency_ms'] ?? 0, false);
+        $meta['adapted'] = $adaptTags;
+        if ($cacheKey && is_string($result)) {
+            DB::table('ai_cache')->updateOrInsert(['key' => $cacheKey], [
+                'mode' => $mode, 'payload' => $result, 'prompt_tokens' => $meta['prompt_tokens'],
+                'output_tokens' => $meta['output_tokens'], 'created_at' => now(), 'updated_at' => now(),
             ]);
         }
+        $this->afterAnswer($mode, $user, $v, $context, $message);
+
         if ($mode === 'roadmap') {
             $result = $this->normalizeRoadmap($result);
             $user?->update(['roadmap' => $result]);
@@ -126,6 +183,10 @@ class AiController extends Controller
         if ($mode === 'teachback_eval') {
             $result = $this->normalizeTeachback($result);
             if ($user) {
+                Mastery::blend($user->id, $v['course_id'] ?? null, $context['section_title'] ?? null, $result['score'] / 100);
+                foreach ($result['understood'] as $u) {
+                    Mastery::bump($user->id, $v['course_id'] ?? null, $u, 0.25);
+                }
                 foreach ($result['misconceptions'] as $m) {
                     Misconception::remember($user->id, $v['course_id'] ?? null, $m['concept'], $m['note'], 'teachback');
                 }
@@ -148,8 +209,91 @@ class AiController extends Controller
         }
 
         return $isJson
-            ? response()->json(['ok' => true, 'mode' => $mode, 'data' => $result])
-            : response()->json(['ok' => true, 'mode' => $mode, 'reply' => $result]);
+            ? response()->json(['ok' => true, 'mode' => $mode, 'data' => $result, 'meta' => $meta])
+            : response()->json(['ok' => true, 'mode' => $mode, 'reply' => $result, 'meta' => $meta, 'sources' => $sources]);
+    }
+
+    /** Learning signals from questions and stuck moments feed the mastery model. */
+    private function afterAnswer(string $mode, $user, array $v, array $context, string $message): void
+    {
+        if (! $user) {
+            return;
+        }
+        if ($mode === 'tutor' && ! empty($v['course_id'])) {
+            TutorQuestion::create([
+                'user_id' => $user->id, 'course_id' => $v['course_id'],
+                'section_title' => $context['section_title'] ?? null, 'question' => $message,
+            ]);
+        }
+        if (empty($context['section_title'])) {
+            return;
+        }
+        if ($mode === 'tutor') {
+            Mastery::bump($user->id, $v['course_id'] ?? null, $context['section_title'], -0.05);
+        }
+        if ($mode === 'nudge') {
+            Mastery::bump($user->id, $v['course_id'] ?? null, $context['section_title'], -0.15);
+        }
+    }
+
+    private function logUsage(?int $userId, string $mode, string $model, string $reason, int $in, int $out, int $ms, bool $cached): array
+    {
+        $cost = $cached ? 0.0 : Router::cost($model, $in, $out);
+        $baseline = Router::cost(Router::full(), $in, $out);
+        DB::table('ai_usage')->insert([
+            'user_id' => $userId, 'mode' => $mode, 'model' => $model, 'route_reason' => $reason,
+            'prompt_tokens' => $cached ? 0 : $in, 'output_tokens' => $cached ? 0 : $out, 'latency_ms' => $ms,
+            'cached' => $cached, 'cost_usd' => $cost, 'baseline_cost_usd' => $baseline,
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+
+        return [
+            'model' => $model, 'reason' => $reason, 'cached' => $cached,
+            'prompt_tokens' => $cached ? 0 : $in, 'output_tokens' => $cached ? 0 : $out,
+            'latency_ms' => $ms, 'cost_usd' => round($cost, 6),
+        ];
+    }
+
+    /** GET /api/ai/mastery?course_id= : the adaptive engine's view of the student. */
+    public function mastery(Request $request): JsonResponse
+    {
+        $courseId = $request->integer('course_id') ?: null;
+
+        return response()->json(['ok' => true, 'items' => Mastery::forUser($request->user()->id, $courseId)]);
+    }
+
+    /** GET /api/ai/usage : token + cost dashboard (platform-wide, for the demo). */
+    public function usage(): JsonResponse
+    {
+        $rows = DB::table('ai_usage');
+        $total = (clone $rows)->selectRaw('COUNT(*) calls, SUM(prompt_tokens) pin, SUM(output_tokens) pout, SUM(cost_usd) cost, SUM(baseline_cost_usd) base, SUM(cached) cached, AVG(CASE WHEN cached = 0 THEN latency_ms END) ms, COUNT(DISTINCT user_id) users')->first();
+        $byMode = (clone $rows)->selectRaw('mode, COUNT(*) calls, SUM(prompt_tokens + output_tokens) tokens, SUM(cost_usd) cost, SUM(cached) cached')->groupBy('mode')->orderByDesc('calls')->get();
+        $byModel = (clone $rows)->selectRaw('model, COUNT(*) calls, SUM(prompt_tokens + output_tokens) tokens, SUM(cost_usd) cost')->groupBy('model')->orderByDesc('calls')->get();
+        $recent = (clone $rows)->orderByDesc('id')->limit(12)->get(['mode', 'model', 'route_reason', 'prompt_tokens', 'output_tokens', 'latency_ms', 'cached', 'cost_usd', 'created_at']);
+        $days = max(1, (int) ceil((time() - strtotime((string) ((clone $rows)->min('created_at') ?? now()))) / 86400));
+
+        $calls = (int) ($total->calls ?? 0);
+        $cost = (float) ($total->cost ?? 0);
+        $base = (float) ($total->base ?? 0);
+        $users = max(1, (int) ($total->users ?? 1));
+        $rate = (float) config('services.gemini.usd_to_dzd', 135);
+
+        return response()->json(['ok' => true, 'data' => [
+            'calls' => $calls,
+            'prompt_tokens' => (int) $total->pin,
+            'output_tokens' => (int) $total->pout,
+            'cost_usd' => round($cost, 6),
+            'baseline_cost_usd' => round($base, 6),
+            'savings_pct' => $base > 0 ? round((1 - $cost / $base) * 100, 1) : 0,
+            'cache_hit_pct' => $calls ? round(((int) $total->cached / $calls) * 100, 1) : 0,
+            'lite_pct' => $calls ? round(((int) DB::table('ai_usage')->where('model', Router::lite())->count() / $calls) * 100, 1) : 0,
+            'avg_latency_ms' => (int) round((float) $total->ms),
+            'cost_per_student_month_dzd' => round($cost / $users / $days * 30 * $rate, 2),
+            'usd_to_dzd' => $rate,
+            'by_mode' => $byMode,
+            'by_model' => $byModel,
+            'recent' => $recent,
+        ]]);
     }
 
     /** GET /api/ai/roadmap: the last roadmap saved for the user (null if none). */
@@ -321,6 +465,7 @@ class AiController extends Controller
         $v = $request->validate(['misconception_id' => 'required|integer', 'correct' => 'required|boolean']);
         $m = Misconception::where('user_id', $request->user()->id)->findOrFail($v['misconception_id']);
 
+        Mastery::bump($request->user()->id, $m->course_id, $m->concept, $v['correct'] ? 0.2 : -0.1);
         if ($v['correct']) {
             $streak = $m->streak + 1;
             $m->update([

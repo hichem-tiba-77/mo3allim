@@ -39,6 +39,15 @@ return [
         'key' => env('GEMINI_API_KEY'),
         'model' => env('GEMINI_MODEL', 'gemini-2.5-flash'),
         'fallback_model' => env('GEMINI_FALLBACK_MODEL', 'gemini-3.5-flash-lite'),
+        // Smart router: cheap model for simple tasks.
+        'lite_model' => env('GEMINI_LITE_MODEL', 'gemini-3.5-flash-lite'),
+        // USD per 1M tokens [input, output]. Check https://ai.google.dev/pricing and update.
+        'prices' => [
+            'gemini-2.5-flash' => [0.30, 2.50],
+            'gemini-3.5-flash-lite' => [0.10, 0.40],
+            'default' => [0.30, 2.50],
+        ],
+        'usd_to_dzd' => (float) env('USD_TO_DZD', 135),
     ],
 
 ];
