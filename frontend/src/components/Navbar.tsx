@@ -106,8 +106,11 @@ export function Navbar({ onOpenEnroll }: NavbarProps) {
           <Link href="/courses" className="link-sweep py-0.5">
             Courses
           </Link>
-          <Link href="/#day-slowly" className="link-sweep py-0.5">
-            A Day Here
+          <Link href="/roadmap" className="link-sweep py-0.5">
+            My Roadmap
+          </Link>
+          <Link href="/explain" className="link-sweep py-0.5">
+            Explain in Darija
           </Link>
           <Link href="/profile" className="link-sweep py-0.5">
             Profile

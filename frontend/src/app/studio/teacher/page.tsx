@@ -6,6 +6,7 @@ import { useAuth } from "@/context/AuthContext";
 import { RoleGuard } from "@/components/RoleGuard";
 import { SiteShell } from "@/components/SiteShell";
 import { api, ApiCourse } from "@/lib/api";
+import { TeacherAiPanel } from "@/components/ai/TeacherAiPanel";
 
 function TeacherStudioView() {
   const { user, logout } = useAuth();
@@ -139,6 +140,8 @@ function TeacherStudioView() {
             </button>
           </div>
         </header>
+
+        <TeacherAiPanel courses={myCourses} />
 
         {message && (
           <div className="p-4 rounded-xl bg-[#F4B63F]/30 border border-[#F4B63F] text-[14px]">
@@ -295,7 +298,7 @@ function TeacherStudioView() {
               <div>
                 <h3 className="font-display text-[21px]">{c.title}</h3>
                 <p className="font-mono-data text-[12px] text-[#4A5672] mt-1">
-                  {c.learners_count ?? 0}/{c.max_seats} seats · €{c.price} ·{" "}
+                  {c.learners_count ?? 0}/{c.max_seats} seats · {c.price === 0 ? "Free" : `${c.price} DZD`} ·{" "}
                   {c.duration_weeks} wks
                 </p>
               </div>

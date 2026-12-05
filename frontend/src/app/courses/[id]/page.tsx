@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { SiteShell } from "@/components/SiteShell";
 import { RevealHeadline } from "@/components/motion-primitives";
 import { api, ApiCourse, ApiCourseVideo } from "@/lib/api";
+import { CourseAiPanel } from "@/components/ai/CourseAiPanel";
 
 const FALLBACK_VIDEOS: ApiCourseVideo[] = [
   {
@@ -97,7 +98,7 @@ function CourseVideoStudioContent() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Video Player Card */}
-            <div className="lg:col-span-8 paper-surface rounded-2xl p-4 md:p-6 border border-[#13213D]/14 shadow-[0_18px_48px_rgba(19,33,61,0.08)]">
+            <div className="lg:col-span-7 paper-surface rounded-2xl p-4 md:p-6 border border-[#13213D]/14 shadow-[0_18px_48px_rgba(19,33,61,0.08)]">
               <div className="rounded-xl overflow-hidden bg-[#0D1C3B] aspect-video">
                 <video
                   key={activeVideo.video_url}
@@ -117,9 +118,12 @@ function CourseVideoStudioContent() {
                 </span>
               </div>
 
-              {activeVideo.description && (
-                <p className="mt-3 text-[16px] leading-[1.65] text-[#4A5672]">
-                  {activeVideo.description}
+              {(activeVideo.content || activeVideo.description) && (
+                <p
+                  dir="auto"
+                  className="mt-3 text-[16px] leading-[1.7] text-[#4A5672] whitespace-pre-line"
+                >
+                  {activeVideo.content || activeVideo.description}
                 </p>
               )}
 
@@ -130,7 +134,14 @@ function CourseVideoStudioContent() {
             </div>
 
             {/* Playlist Sidebar */}
-            <aside className="lg:col-span-4 paper-surface rounded-2xl p-5 md:p-6 border border-[#13213D]/14 space-y-3">
+            <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
+            <CourseAiPanel
+              courseId={Number(courseId)}
+              videoId={activeVideo.id}
+              lessonTitle={activeVideo.title}
+              exercise={course?.exercise}
+            />
+            <aside className="paper-surface rounded-2xl p-5 md:p-6 border border-[#13213D]/14 space-y-3">
               <h3 className="font-display text-[22px] text-[#13213D] mb-2">
                 Studio playlist
               </h3>
@@ -158,6 +169,7 @@ function CourseVideoStudioContent() {
                 );
               })}
             </aside>
+            </div>
           </div>
         </div>
       </section>

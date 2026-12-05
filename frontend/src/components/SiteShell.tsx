@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
 import { FooterSection } from "@/components/FooterSection";
 import { useAuth } from "@/context/AuthContext";
+import { GuideBubble } from "@/components/ai/GuideBubble";
 
 interface SiteShellProps {
   children: React.ReactNode;
@@ -41,6 +42,7 @@ export function SiteShell({ children, onOpenEnroll }: SiteShellProps) {
       <Navbar onOpenEnroll={handleEnrollClick} />
       <main className="flex-1">{children}</main>
       <FooterSection footerRef={footerRef} onOpenEnroll={handleEnrollClick} />
+      <GuideBubble />
     </motion.div>
   );
 }

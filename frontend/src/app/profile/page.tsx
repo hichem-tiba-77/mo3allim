@@ -329,7 +329,7 @@ export default function ProfilePage() {
                               {c.title}
                             </h3>
                             <p className="font-mono-data text-[12px] text-[#4A5672]">
-                              {c.duration_weeks} weeks · {c.level} · €{c.price}
+                              {c.duration_weeks} weeks · {c.level} · {c.price === 0 ? "Free" : `${c.price} DZD`}
                             </p>
                           </div>
                           <Link

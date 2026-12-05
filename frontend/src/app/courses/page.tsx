@@ -213,7 +213,7 @@ export default function CoursesCatalogPage() {
                       </div>
                       <PerforatedStamp
                         color={stampColor}
-                        label={`€${course.price}`}
+                        label={(course.price === 0 ? "Free" : `${course.price} DZD`)}
                         sublabel={`${course.duration_weeks}W`}
                       />
                     </div>

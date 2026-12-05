@@ -164,7 +164,7 @@ function StudentStudioView() {
                     onClick={() => handleEnroll(c.id)}
                     className="shrink-0 px-5 py-2.5 rounded-full bg-[#1E4AA0] hover:bg-[#13213D] text-[#F7F2E7] text-[14px] font-medium cursor-pointer disabled:opacity-45"
                   >
-                    {enrolled ? "Enrolled" : `Enroll · €${c.price}`}
+                    {enrolled ? "Enrolled" : `Enroll · ${c.price === 0 ? "Free" : `${c.price} DZD`}`}
                   </button>
                 </div>
               );

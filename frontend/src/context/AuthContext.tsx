@@ -160,7 +160,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setRequiresOnboarding(false);
     setOnboardingModalOpen(false);
     await refreshCourses(true);
-    router.push("/courses");
+    router.push("/roadmap");
   };
 
   return (

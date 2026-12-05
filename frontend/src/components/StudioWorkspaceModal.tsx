@@ -283,7 +283,7 @@ export function StudioWorkspaceModal() {
                             onClick={() => handleEnroll(c.id)}
                             className="shrink-0 px-4 py-2 rounded-full bg-[#1E4AA0] hover:bg-[#13213D] text-[#F7F2E7] text-[13px] font-medium cursor-pointer disabled:opacity-45"
                           >
-                            {enrolled ? "Enrolled" : `Enroll · €${c.price}`}
+                            {enrolled ? "Enrolled" : `Enroll · ${c.price} DZD`}
                           </button>
                         </div>
                       );
@@ -366,7 +366,7 @@ export function StudioWorkspaceModal() {
                       min={0}
                       value={price}
                       onChange={(e) => setPrice(Number(e.target.value))}
-                      placeholder="Price (€)"
+                      placeholder="Price (DZD)"
                       className="rounded-xl border border-[#13213D]/20 bg-[#FFFAF0] px-3 py-2 text-[14px] font-mono-data"
                     />
                   </div>
@@ -399,8 +399,8 @@ export function StudioWorkspaceModal() {
                         <div>
                           <p className="font-display text-[20px]">{c.title}</p>
                           <p className="font-mono-data text-[12px] text-[#4A5672] mt-0.5">
-                            {c.learners_count ?? 0}/{c.max_seats} seats · €
-                            {c.price} · {c.duration_weeks} wks
+                            {c.learners_count ?? 0}/{c.max_seats} seats ·{" "}
+                            {c.price} DZD · {c.duration_weeks} wks
                           </p>
                         </div>
                         <button

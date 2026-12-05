@@ -319,7 +319,7 @@ export function EnrollmentBar({
                   {dayCount} {dayCount === 1 ? "day" : "days"} in studio
                 </span>
                 <span className="font-mono-data font-medium text-[#13213D]">
-                  from €{totalTuition}
+                  from {totalTuition} DZD
                 </span>
               </div>
             </motion.div>
@@ -520,7 +520,7 @@ export function EnrollmentBar({
                   exit={{ y: -10, opacity: 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  4 tracks open from €{totalTuition}
+                  4 tracks open from {totalTuition} DZD
                 </motion.span>
               )}
             </AnimatePresence>

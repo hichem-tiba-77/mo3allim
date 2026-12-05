@@ -126,7 +126,7 @@ export function CoursesSection({
                       </span>
                     </div>
                     <span className="font-mono-data text-[13px] text-[#4A5672]">
-                      from €{course.price}
+                      {course.price === 0 ? "Free" : `from ${course.price} DZD`}
                     </span>
                   </button>
                 );
@@ -135,7 +135,7 @@ export function CoursesSection({
 
             <p className="text-[14px] text-[#4A5672]">
               Four more foundational AI labs—evals, fine-tuning, voice, and
-              safety—open from €180.
+              safety—some tracks are free.
             </p>
           </div>
 
@@ -283,7 +283,7 @@ export function CoursesSection({
                             </div>
                             <PerforatedStamp
                               color={course.stampColor}
-                              label={`€${course.price}`}
+                              label={(course.price === 0 ? "Free" : `${course.price} DZD`)}
                               sublabel="TUITION"
                             />
                           </div>
@@ -308,7 +308,7 @@ export function CoursesSection({
                             <div className="border-b border-[#13213D]/15 pb-1 flex justify-between">
                               <span className="text-[#4A5672]">Tuition</span>
                               <span className="font-mono-data font-medium">
-                                €{course.price}
+                                {course.price === 0 ? "Free" : `${course.price} DZD`}
                               </span>
                             </div>
                           </div>

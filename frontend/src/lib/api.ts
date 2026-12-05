@@ -31,6 +31,7 @@ export interface ApiCourseVideo {
   duration_seconds: number;
   order_index: number;
   is_preview: boolean;
+  content?: string | null;
 }
 
 export interface ApiCourse {
@@ -48,6 +49,9 @@ export interface ApiCourse {
   tags: string[] | null;
   prerequisites: string[] | null;
   is_published: boolean;
+  track?: string | null;
+  language?: string | null;
+  exercise?: string | null;
   learners_count?: number;
   match_score?: number;
   teacher?: {
