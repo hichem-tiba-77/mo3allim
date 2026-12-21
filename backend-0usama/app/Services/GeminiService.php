@@ -18,7 +18,7 @@ class GeminiService
     public function generate(string $system, string $message, array $history = [], bool $json = false, ?string $model = null, array $attachments = []): string|array
     {
         $key = config('services.gemini.key');
-        $model = $model ?: config('services.gemini.model', 'gemini-2.5-flash');
+        $model = $model ?: config('services.gemini.model', 'gemini-helium');
         $started = microtime(true);
 
         if (empty($key)) {
@@ -48,9 +48,10 @@ class GeminiService
         if ($json) {
             $generationConfig['responseMimeType'] = 'application/json';
         }
-        // Keep latency low for the live demo: no long "thinking" on 2.5 models.
-        if (str_contains($model, '2.5-flash')) {
-            $generationConfig['thinkingConfig'] = ['thinkingBudget' => 0];
+        // Keep latency low, and keep the 2048 output tokens for the answer: thinking counts against them, and
+        // gemini-helium thinks at "high" by default. The lite fallback model accepts "minimal" too.
+        if ($model === 'gemini-helium') {
+            $generationConfig['thinkingConfig'] = ['thinkingLevel' => 'minimal'];
         }
 
         // Demo safety: retry transient errors (429/5xx), then fall back to a lighter model.

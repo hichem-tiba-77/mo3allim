@@ -10,7 +10,7 @@ class Router
 {
     public static function full(): string
     {
-        return config('services.gemini.model', 'gemini-2.5-flash');
+        return config('services.gemini.model', 'gemini-helium');
     }
 
     public static function lite(): string

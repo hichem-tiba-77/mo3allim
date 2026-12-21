@@ -119,7 +119,7 @@ npm run dev
 | File | Variable | Default | Meaning |
 |---|---|---|---|
 | `backend-0usama/.env` | `GEMINI_API_KEY` | (empty) | Required for every AI feature |
-| | `GEMINI_MODEL` | `gemini-2.5-flash` | Main ("full") model |
+| | `GEMINI_MODEL` | `gemini-helium` | Main ("full") model |
 | | `GEMINI_FALLBACK_MODEL` | `gemini-3.5-flash-lite` | Used when the main model fails |
 | | `GEMINI_LITE_MODEL` | `gemini-3.5-flash-lite` | Used by the router for simple tasks |
 | | `USD_TO_DZD` | `135` | Exchange rate for the cost dashboard |
