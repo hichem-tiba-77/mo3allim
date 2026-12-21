@@ -157,5 +157,10 @@ bash scripts/smoke.sh
 ## Credits
 Built during a hackathon. The base Laravel app (`backend-0usama/`) and the Next.js site were started by teammate **0usama**; the AI tutor, AI engine and AI screens were added on top.
 
+## Secret scan
+
+Once per clone: install [lefthook](https://github.com/evilmartians/lefthook) and [gitleaks](https://github.com/gitleaks/gitleaks), then run `lefthook install`.
+Every commit is then scanned, and blocked if it contains a secret. CI scans the whole history too.
+
 ## License
 [MIT](LICENSE)
